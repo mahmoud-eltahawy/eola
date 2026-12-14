@@ -1,0 +1,131 @@
+import { createEffect, createMemo, createSignal, For, Show, untrack } from 'solid-js';
+import type { JSX } from '@solidjs/web';
+import type { Quiz } from '~/content/types';
+import { fmtAll } from '~/core/markup';
+import { choicesOf, correctIndexOf, initialState, next, pick, prev, review, score, type QuizState } from './quizLogic';
+import { answerClass, answerIcon, answerKeyClass, BTN_BASE, BTN_GHOST, BTN_SOLID, type AnswerState } from './ui';
+
+export function QuizModal(props: { readonly quiz: Quiz; readonly onClose: () => void }): JSX.Element {
+  const total = (): number => props.quiz.questions.length;
+  // One-time read on purpose: a modal instance is created per open and its quiz never changes.
+  const [s, setS] = createSignal<QuizState>(initialState(untrack(total)));
+  const question = createMemo(() => props.quiz.questions[s().current]);
+  const picked = (): number | undefined => s().picks[s().current];
+  const tally = createMemo(() => score(s(), props.quiz));
+  const answered = (): number => s().picks.filter((p) => p !== undefined).length;
+
+  // Keyboard: Esc closes, 1-9 answer, Enter / arrows move on.
+  createEffect(
+    () => undefined, // no dependencies: attach the listener once
+    () => {
+      const onKey = (e: KeyboardEvent): void => {
+        if (e.key === 'Escape') { props.onClose(); return; }
+        const n = Number.parseInt(e.key, 10);
+        if (n >= 1 && n <= 9) setS((st) => pick(st, n - 1));
+        else if (e.key === 'Enter' || e.key === 'ArrowRight') setS((st) => next(st));
+        else if (e.key === 'ArrowLeft') setS((st) => prev(st));
+      };
+      document.addEventListener('keydown', onKey);
+      return () => { document.removeEventListener('keydown', onKey); };
+    },
+  );
+
+  const stateOf = (i: number, correctIdx: number): AnswerState => {
+    const p = picked();
+    if (p === undefined) return 'idle';
+    if (i === correctIdx) return 'correct';
+    return p === i ? 'wrong' : 'idle';
+  };
+
+  return (
+    <div
+      class="fixed inset-0 z-[100] flex items-center justify-center bg-[#05080c]/90 p-3 backdrop-blur-sm md:p-6"
+      onClick={(e) => { if (e.target === e.currentTarget) props.onClose(); }}
+    >
+      <div class="flex max-h-[calc(100vh-24px)] w-full max-w-[660px] flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_24px_72px_rgba(0,0,0,.65)] md:max-h-[calc(100vh-48px)]">
+        <div class="flex shrink-0 items-center justify-between gap-3 border-b border-line px-4 py-3 md:px-5 md:py-3.5">
+          <div class="text-[13.5px] font-medium text-muted">
+            {s().phase === 'results' ? 'النتيجة' : `سؤال ${s().current + 1} / ${total()}`}
+          </div>
+          <div class="rounded-xl bg-white/5 px-3 py-1 font-mono text-[12.5px] whitespace-nowrap text-muted">
+            <span class="font-semibold text-ok">✓ {tally().correct}</span><span class="text-fg"> / {answered()}</span>
+          </div>
+          <button
+            class="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/8 text-xl leading-none text-fg hover:bg-white/20"
+            aria-label="إغلاق"
+            onClick={() => { props.onClose(); }}
+          >
+            ×
+          </button>
+        </div>
+
+        <Show
+          when={s().phase === 'asking'}
+          fallback={
+            <div class="flex min-h-0 flex-1 flex-col items-center justify-center px-6 py-12 text-center">
+              <div class="mb-1.5 flex items-baseline gap-2.5 [direction:ltr]">
+                <span class={`font-mono text-[clamp(56px,9vw,80px)] leading-none font-bold tracking-tight ${tally().passed ? 'text-ok' : 'text-bad'}`}>
+                  {tally().correct}
+                </span>
+                <span class="font-mono text-[clamp(22px,3.5vw,32px)] font-semibold text-muted">/ {tally().total}</span>
+              </div>
+              <div class="mb-7 font-mono text-base tracking-wide text-muted">{tally().percent}%</div>
+              <div class="mb-8 max-w-[420px] text-[16.5px] leading-[1.85] text-[#c9d3df]">
+                {tally().percent === 100 ? 'ممتاز! أجبت على كل الأسئلة بشكل صحيح.'
+                  : tally().passed ? 'أحسنت! لقد استوعبت الفصل جيدًا.' : 'لا بأس. راجع الفصل ثم أعد المحاولة.'}
+              </div>
+              <div class="flex w-full flex-col gap-2.5 md:w-auto md:flex-row md:flex-wrap md:justify-center">
+                <Show when={tally().correct < tally().total}>
+                  <button class={`${BTN_BASE} ${BTN_GHOST}`} onClick={() => { setS((st) => review(st, props.quiz)); }}>مراجعة الأخطاء</button>
+                </Show>
+                <button class={`${BTN_BASE} ${BTN_GHOST}`} onClick={() => { setS(initialState(total())); }}>إعادة المحاولة</button>
+                <button class={`${BTN_BASE} ${BTN_SOLID}`} onClick={() => { props.onClose(); }}>رجوع إلى الدرس</button>
+              </div>
+            </div>
+          }
+        >
+          <Show when={question()}>
+            {(q) => (
+              <>
+                <div class="min-h-0 flex-1 overflow-y-auto px-4 py-[18px] md:px-6 md:py-[26px]">
+                  <div class="rich mb-5 text-[clamp(16px,2vw,18px)] leading-[1.75] font-medium" innerHTML={fmtAll(q().question)} />
+                  <div class="flex flex-col gap-2.5">
+                    <For each={choicesOf(q())}>
+                      {(text, i) => (
+                        <button
+                          class={answerClass(stateOf(i(), correctIndexOf(q())))}
+                          disabled={picked() !== undefined}
+                          onClick={() => { setS((st) => pick(st, i())); }}
+                        >
+                          <span class={answerKeyClass(stateOf(i(), correctIndexOf(q())))}>{String.fromCharCode(65 + i())}</span>
+                          <span class="rich flex-1 text-start leading-[1.6]" innerHTML={fmtAll(text)} />
+                          <span class="w-5 shrink-0 text-center text-lg leading-none font-bold">{answerIcon(stateOf(i(), correctIndexOf(q())))}</span>
+                        </button>
+                      )}
+                    </For>
+                  </div>
+                  <Show when={picked() !== undefined}>
+                    <div
+                      class="rich mt-5 rounded-lg border-s-[3px] border-accent bg-accent/8 px-[18px] py-3.5 text-sm leading-[1.85] text-[#c9d3df]"
+                      innerHTML={fmtAll(q().explanation)}
+                    />
+                  </Show>
+                </div>
+                <div class="flex shrink-0 justify-between gap-3 border-t border-line px-4 py-3 md:px-5 md:py-3.5">
+                  <button class={`${BTN_BASE} ${BTN_GHOST}`} disabled={s().current === 0} onClick={() => { setS((st) => prev(st)); }}>السابق</button>
+                  <button
+                    class={`${BTN_BASE} ${picked() === undefined ? BTN_GHOST : BTN_SOLID}`}
+                    disabled={picked() === undefined}
+                    onClick={() => { setS((st) => next(st)); }}
+                  >
+                    {s().current === total() - 1 ? 'عرض النتيجة' : 'التالي'}
+                  </button>
+                </div>
+              </>
+            )}
+          </Show>
+        </Show>
+      </div>
+    </div>
+  );
+}

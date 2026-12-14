@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b0f14;
+  --color-fg: #e6edf3;
+  --color-muted: #8b98ad;
+  --color-accent: #d4a656;
+  --color-accent-hover: #e0b464;
+  --color-gold: #e0b464;
+  --color-ok: #83c167;
+  --color-bad: #e06c75;
+  --color-panel: #131a24;
+  --color-line: #222c3a;
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Tahoma, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; overflow-x: hidden; scrollbar-gutter: stable; } /* the window scrolls: keeps position:sticky working */
+}
+
+/* Authored lesson / quiz HTML (innerHTML) cannot carry utility classes: style its tags here. */
+@layer components {
+  .rich p { @apply mb-3; }
+  .rich strong { @apply font-semibold text-white; }
+  .rich code { @apply rounded bg-white/7 px-1.5 font-mono text-[.9em] text-gold [direction:ltr] [unicode-bidi:isolate]; }
+  .rich .tip { @apply mt-3.5 rounded-lg border-s-[3px] border-accent bg-accent/8 px-4 py-2.5 text-[15px]; }
+}

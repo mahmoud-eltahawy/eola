@@ -1,0 +1,71 @@
+import { For, onCleanup, Show } from 'solid-js';
+import type { JSX } from '@solidjs/web';
+import { CURRICULUM } from '~/content/curriculum';
+import type { Chapter } from '~/content/types';
+import { fmtAll, termHtml } from '~/core/markup';
+import { BTN_BASE, BTN_GHOST, BTN_SOLID } from './ui';
+
+const SECTION = 'min-h-[48vh] py-[4vh] transition-opacity duration-300 md:min-h-[62vh] md:py-[6vh]';
+
+interface LessonProps {
+  readonly chapter: Chapter;
+  readonly active: number;
+  readonly onActive: (index: number) => void;
+  readonly onQuiz: () => void;
+}
+
+export function Lesson(props: LessonProps): JSX.Element {
+  // The section crossing the middle of the viewport drives the figure.
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const i = Number(e.target.getAttribute('data-index'));
+        if (Number.isInteger(i)) props.onActive(i);
+      }
+    },
+    { rootMargin: '-45% 0px -45% 0px' },
+  );
+  onCleanup(() => { io.disconnect(); });
+
+  const nextEntry = (): { readonly id: string } | undefined => {
+    const i = CURRICULUM.findIndex((c) => c.id === props.chapter.id);
+    const n = CURRICULUM[i + 1];
+    return n?.ready === true ? n : undefined;
+  };
+
+  return (
+    <article class="pb-[30vh] text-base leading-loose text-[#c9d3df] md:text-[17px]">
+      <header class="pt-[8vh] pb-[4vh]">
+        <div class="mb-2.5 text-[13px] tracking-[.14em] text-accent">{props.chapter.chapter}</div>
+        <h1 class="mb-3.5 text-[clamp(28px,3.4vw,40px)] leading-snug font-semibold text-white">{props.chapter.title}</h1>
+        <p class="rich" innerHTML={fmtAll(props.chapter.summary)} />
+      </header>
+
+      <For each={props.chapter.sections}>
+        {(s, i) => (
+          <section data-index={i()} class={`${SECTION} ${props.active === i() ? 'opacity-100' : 'opacity-40'}`} ref={(el) => { io.observe(el); }}>
+            <h2 class="mb-3 text-[22px] font-semibold text-white">{s.title}</h2>
+            <div class="rich" innerHTML={fmtAll(s.html)} />
+          </section>
+        )}
+      </For>
+
+      <Show when={props.chapter.glossary.length > 0}>
+        <details class="mt-[4vh] rounded-xl border border-line bg-white/3 px-5 py-3.5" open>
+          <summary class="cursor-pointer font-semibold text-accent">مصطلحات الفصل</summary>
+          <dl>
+            <For each={props.chapter.glossary}>
+              {(g) => (<><dt class="mt-2.5 font-semibold text-white" innerHTML={termHtml(g[0])} /><dd class="rich m-0 text-[15px]" innerHTML={fmtAll(g[1])} /></>)}
+            </For>
+          </dl>
+        </details>
+      </Show>
+
+      <footer class="flex flex-wrap gap-3 py-[6vh]">
+        <button class={`${BTN_BASE} ${BTN_SOLID}`} onClick={() => { props.onQuiz(); }}>اختبر فهمك</button>
+        <Show when={nextEntry()}>{(n) => <a class={`${BTN_BASE} ${BTN_GHOST}`} href={`?chapter=${n().id}`}>الفصل التالي ←</a>}</Show>
+      </footer>
+    </article>
+  );
+}

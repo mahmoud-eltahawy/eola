@@ -1,0 +1,26 @@
+import { describe, expect, test } from 'bun:test';
+import { det, morphKeys, progress, type Mat2 } from './math';
+
+const KEYS: readonly Mat2[] = [[1, 0, 0, 1], [2, 0, 0, 2], [3, 0, 0, 3], [4, 0, 0, 4]];
+
+describe('morphKeys', () => {
+  test('is safe for negative, huge and boundary times (regression: keys[-1])', () => {
+    for (const t of [-5, -0.001, 0, 4.2, 9.5, 100]) {
+      const m = morphKeys(KEYS, t);
+      expect(m).toHaveLength(4);
+      expect(m.every(Number.isFinite)).toBe(true);
+    }
+    expect(morphKeys(KEYS, -0.001)).toEqual([1, 0, 0, 1]);
+    expect(morphKeys(KEYS, 100)).toEqual([4, 0, 0, 4]);
+  });
+  test('works with a single key', () => {
+    expect(morphKeys([[5, 0, 0, 5]], 3)).toEqual([5, 0, 0, 5]);
+  });
+});
+
+test('det and progress', () => {
+  expect(det([3, 0, 0, 2])).toBe(6);
+  expect(det([0, 1, 1, 0])).toBe(-1);
+  expect(progress(5, 0, 10)).toBe(0.5);
+  expect(progress(-1, 0, 10)).toBe(0);
+});

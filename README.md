@@ -1,0 +1,88 @@
+# جوهر الجبر الخطي — Solid 2.0 + three.js + TypeScript (strict) on Bun
+
+```bash
+bun install
+bun run dev          # Vite dev server, run by Bun
+bun run check        # typecheck + eslint + bun test
+bun run build
+```
+
+## Architecture
+| Layer | Owns | Where |
+|---|---|---|
+| UI / layout | Solid 2.0 components, signals, async chapter loading (`<Loading>`) | `src/app` |
+| Canvas | three.js, render loop, camera, pointer input | `src/engine/stage.ts` (`Stage`) |
+| Scenes | typed `defineScene(...)` modules, pure functions of time | `src/content/chNN/scenes` |
+| Content | chapters = typed data (text, sections → scene objects, glossary, quiz) | `src/content/chNN` |
+| Core | `Result`, math, term dictionary, markup formatters | `src/core` |
+| Styling | Tailwind CSS v4 (`@tailwindcss/vite`), theme tokens in `src/styles/app.css` | components + `src/app/ui.ts` |
+
+Solid never touches three.js and three.js never touches Solid: `Figure.tsx` creates a `Stage` and calls
+`setScene` / `setParams` / `resize` / `dispose`.
+
+## Styling (Tailwind v4)
+* Utilities live in the TSX; the palette and fonts are `@theme` tokens (`bg-bg`, `text-accent`, `border-line`, `font-mono`…).
+* RTL-first: logical utilities (`ms-`, `border-s-`, `text-start/end`); forced-LTR islands use `[direction:ltr]`.
+* Conditional styles go through exhaustive `switch` helpers (`answerClass`, `answerKeyClass` in `app/ui.ts`), so a new state is a compile error.
+* Conflicting utilities are never combined in one string (`BTN_GHOST` vs `BTN_SOLID`), because Tailwind decides precedence, not class order.
+* Authored lesson HTML (`innerHTML`) cannot carry per-element utilities: it sits inside `.rich`, a small `@layer components`
+  block in `app.css`. The term subtitles and matrix brackets emitted by `core/markup.ts` carry utility classes in their strings
+  (Tailwind's scanner reads them).
+
+## Animation playback
+Each scene plays **once** (no looping) and ends on its final frame. While it is playing, page scrolling is locked
+(`overflow-hidden` on `<html>`, see `app/scrollLock.ts`) and a bar under the figure shows progress. Click pauses / resumes
+(a paused animation unlocks scrolling); once finished, click or the "↻" button replays it. Scenes with sliders are interactive
+and never lock; scenes you have already watched show their final frame when you scroll back; `prefers-reduced-motion`
+skips straight to the final frame. The timing rules are the pure `engine/clock.ts` (tested in `clock.test.ts`).
+
+## Strictness ("Rust style")
+* `tsconfig`: `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noPropertyAccessFromIndexSignature`,
+  `noImplicitReturns`, `noUnused*`, `verbatimModuleSyntax`, `erasableSyntaxOnly`.
+* ESLint (typescript-eslint strict-type-checked): no `any`, no `!`, no type assertions, no `throw` (return a `Result`),
+  exhaustive `switch`, boolean-only conditions, explicit return types.
+* The only allowed assertions are audited and annotated (`Html` minting in `core/markup.ts`, parameter bag in `engine/scene.ts`).
+* A scene's sliders are typed from its declaration: `controls: [control('a', …)]` makes `params.a: number` (a typo is a compile error).
+* Glossary keys are `TermKey`s; `{{term}}` keys inside text are verified by `content.test.ts`.
+
+## Adding a chapter
+1. `src/content/chNN/scenes/*.ts` with `defineScene({ id: 'chNN/name', … })`.
+2. `src/content/chNN/{index.ts,quiz.ts}` (copy `ch01`), reference scene objects in `sections`.
+3. Register the lazy loader in `src/content/curriculum.ts` and flip `ready: true`.
+
+## Not yet verified in the authoring environment (no network, no Bun)
+`bun install`, `vite build`, ESLint and the `.tsx` files were not executed by the author.
+Built for the stable Solid 2.0 line (`solid-js` / `@solidjs/web` ^2.0.0, released 2026-11-17) with `@solidjs/vite-plugin` ^3 (**requires Vite 8+**)
+(it replaces `vite-plugin-solid`, and `babel-preset-solid` is no longer needed).
+
+## Troubleshooting: `failed to load config … error when starting dev server: undefined`
+That message is Bun hiding the real error thrown while Vite loads `vite.config.ts` (a known Bun/Vite behaviour).
+1. `bun run doctor` imports each build dependency and the config one by one and prints the real error.
+2. `bun run dev` uses `--configLoader native`, so Bun itself loads the config and reports failures properly.
+3. Fallback: `bun run dev:node` runs Vite under Node (needs Node >= 20.19) while Bun still installs and runs the scripts.
+
+**Cause seen in the wild:** `SyntaxError: Export named 'Visitor' not found in module '…/vite/dist/node/index.js'` means
+Vite is too old: `@solidjs/vite-plugin` 3.x needs Vite 8 or newer. Fix: `rm -rf node_modules bun.lock && bun install`.
+
+## Type safety: what actually catches mistakes
+Vite (and `bun run dev`) **strips types and never checks them**, so a wrong Solid API shows up first in the browser.
+Mistakes are caught by the TypeScript language server in your editor and by `tsc`, so:
+* keep `bun run dev:types` (tsc watch) running in a second terminal, or run `bun run check` before committing;
+* `src/types-canary.ts` fails the type-check if Solid's types silently become `any` (which hides errors);
+* the editor must use the workspace TypeScript and be started at the project root (the folder containing `tsconfig.json`);
+  for Helix see below;
+* ESLint's `no-unsafe-*` rules (strict-type-checked) are a second net: they flag calls on `any`.
+
+## Helix
+`.helix/languages.toml` sets the workspace root to the folder containing `tsconfig.json` (so a missing `.git` does not matter)
+and wires `typescript-language-server`, ESLint and the Tailwind language server for `.ts` / `.tsx` / `.css`.
+```bash
+bun add -g typescript-language-server typescript vscode-langservers-extracted @tailwindcss/language-server
+cd la-app && hx --health typescript tsx css      # every server should show ✓ and a path
+hx src/app/Lesson.tsx                            # always launch from the project folder
+```
+* If hover / diagnostics look wrong: `:lsp-restart`, then `:log-open` to read the server's stderr.
+* tsserver only reports errors for files you have open. For whole-project errors keep `bun run dev:types` running in a second
+  terminal (or a Helix terminal pane), or run `bun run check`.
+* typescript-language-server uses the `typescript` from this project's `node_modules` when it finds one next to `tsconfig.json`;
+  an old global TypeScript would report the newer `tsconfig` options (`erasableSyntaxOnly`, …) as unknown.
