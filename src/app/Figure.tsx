@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, For, onCleanup, Show } from 'solid-js';
+import { createEffect, createSignal, For, onCleanup, Show } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import type { StageStatus } from '~/engine/clock';
 import { Stage } from '~/engine/stage';
@@ -38,21 +38,22 @@ function Controls(props: { readonly scene: Scene }): JSX.Element {
 
 /** Sticky figure: Solid owns the markup, the `Stage` (three.js) owns the pixels. */
 export function Figure(props: { readonly scene: Scene | undefined; readonly onSkipToNext: () => void }): JSX.Element {
-  const [host, setHost] = createSignal<HTMLDivElement | undefined>(undefined);
-  const [canvas, setCanvas] = createSignal<HTMLCanvasElement | undefined>(undefined);
   const [stage, setStage] = createSignal<Stage | undefined>(undefined);
   const [error, setError] = createSignal<string | undefined>(undefined);
   const [status, setStatus] = createSignal<StageStatus>({ phase: 'finished', fraction: 1 });
   const [skipVisible, setSkipVisible] = createSignal(false);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let hostEl: HTMLElement | undefined;
+  let canvasEl: HTMLCanvasElement | undefined;
+  let teardownStage: (() => void) | undefined;
+  let stopAttempts: (() => void) | undefined;
   let springTimer: ReturnType<typeof setTimeout> | undefined;
 
-  // Page scrolling is frozen only while an animation is actively playing (a paused one never traps the reader).
-  const locked = createMemo(() => status().phase === 'playing');
+  const animated = (): boolean => (props.scene?.controls.length ?? 1) === 0;
 
   /** The lesson wrapper that rubber-bands (see App.tsx). */
   const rubberRoot = (): HTMLElement | undefined => {
-    const root = host()?.closest('[data-rubber-root]');
+    const root = hostEl?.closest('[data-rubber-root]');
     return root instanceof HTMLElement ? root : undefined;
   };
 
@@ -85,38 +86,46 @@ export function Figure(props: { readonly scene: Scene | undefined; readonly onSk
     springTimer = setTimeout(() => { setShift(0, false); }, 420);
   };
 
-  createEffect(locked, (isLocked) => {
-    setScrollLocked(isLocked);
-    if (!isLocked) return;
-    const stop = watchScrollAttempts({
+  /** Freeze the page and start watching scroll attempts while an animation plays. */
+  const lock = (): void => {
+    setScrollLocked(true);
+    stopAttempts = watchScrollAttempts({
       onDrive: (shift) => { if (!reducedMotion) setShift(shift, false); },
       onRelease: () => { setShift(0, true); setSkipVisible(true); },
     });
-    return () => {
-      stop();
-      setShift(0, false);
-      setSkipVisible(false);
-    };
-  });
-  onCleanup(() => { setScrollLocked(false); clearSpring(); });
+  };
 
-  const animated = (): boolean => (props.scene?.controls.length ?? 1) === 0;
+  /** Release the lock and clear the rubber band / escape hatch. */
+  const unlock = (): void => {
+    stopAttempts?.();
+    stopAttempts = undefined;
+    setShift(0, false);
+    setSkipVisible(false);
+    setScrollLocked(false);
+  };
 
-  // Create the stage once both elements exist; the returned cleanup tears it down.
-  createEffect(
-    () => [host(), canvas()] as const,
-    ([h, c]) => {
-      if (h === undefined || c === undefined) return undefined;
-      const made = Stage.create(c, h, { onError: setError, onStatus: setStatus });
-      if (!made.ok) { setError(made.error); return undefined; }
-      const s = made.value;
-      setStage(s);
-      const ro = new ResizeObserver(() => { s.resize(); });
-      ro.observe(h);
-      return () => { ro.disconnect(); s.dispose(); setStage(undefined); };
-    },
-  );
+  // The Stage pushes its status: react to the playing ↔ not-playing edge where it happens.
+  const onStatus = (next: StageStatus): void => {
+    const wasPlaying = status().phase === 'playing';
+    const isPlaying = next.phase === 'playing';
+    setStatus(next);
+    if (isPlaying && !wasPlaying) lock();
+    else if (!isPlaying && wasPlaying) unlock();
+  };
 
+  // Create the stage as soon as both DOM elements exist (ref callbacks, in either order).
+  const mountStage = (): void => {
+    if (hostEl === undefined || canvasEl === undefined || teardownStage !== undefined) return;
+    const made = Stage.create(canvasEl, hostEl, { onError: setError, onStatus });
+    if (!made.ok) { setError(made.error); return; }
+    const s = made.value;
+    setStage(s);
+    const ro = new ResizeObserver(() => { s.resize(); });
+    ro.observe(hostEl);
+    teardownStage = () => { ro.disconnect(); s.dispose(); setStage(undefined); };
+  };
+
+  // Prop → three.js glue: the one place an effect is the right tool (Stage is not reactive).
   createEffect(
     () => [stage(), props.scene] as const,
     ([s, scene]) => { if (s !== undefined && scene !== undefined) s.setScene(scene); },
@@ -127,10 +136,17 @@ export function Figure(props: { readonly scene: Scene | undefined; readonly onSk
     ([s, values]) => { if (s !== undefined && values !== undefined) s.setParams(values); },
   );
 
+  onCleanup(() => {
+    stopAttempts?.();
+    teardownStage?.();
+    setScrollLocked(false);
+    clearSpring();
+  });
+
   return (
     <section class="sticky top-[52px] z-[5] -mx-1 h-[40vh] self-start md:top-[60px] md:mx-0 md:my-2 md:h-[calc(100vh-76px)]">
-      <div class="relative h-full overflow-hidden rounded-[14px] border border-line" ref={(el) => { setHost(el); }}>
-        <canvas class="absolute inset-0 block size-full cursor-grab touch-none" ref={(el) => { setCanvas(el); }} />
+      <div class="relative h-full overflow-hidden rounded-[14px] border border-line" ref={(el) => { hostEl = el; mountStage(); }}>
+        <canvas class="absolute inset-0 block size-full cursor-grab touch-none" ref={(el) => { canvasEl = el; mountStage(); }} />
         <Show when={props.scene}>{(s) => <div class="pointer-events-none absolute top-4 left-1/2 z-[6] -translate-x-1/2 rounded-[7px] bg-black/50 px-5 py-2 text-[15px] font-semibold tracking-wide whitespace-nowrap text-accent backdrop-blur-md">{s().title}</div>}</Show>
         <Show when={statusLabel(status()) !== ''}>
           <div class="pointer-events-none absolute start-3 bottom-3 z-[7] rounded-full bg-black/60 px-3 py-1 text-xs text-muted">

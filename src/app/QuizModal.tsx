@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, For, Show, untrack } from 'solid-js';
+import { createMemo, createSignal, For, onCleanup, Show, untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import type { Quiz } from '~/content/types';
 import { fmtAll } from '~/core/markup';
@@ -14,21 +14,16 @@ export function QuizModal(props: { readonly quiz: Quiz; readonly onClose: () => 
   const tally = createMemo(() => score(s(), props.quiz));
   const answered = (): number => s().picks.filter((p) => p !== undefined).length;
 
-  // Keyboard: Esc closes, 1-9 answer, Enter / arrows move on.
-  createEffect(
-    () => undefined, // no dependencies: attach the listener once
-    () => {
-      const onKey = (e: KeyboardEvent): void => {
-        if (e.key === 'Escape') { props.onClose(); return; }
-        const n = Number.parseInt(e.key, 10);
-        if (n >= 1 && n <= 9) setS((st) => pick(st, n - 1));
-        else if (e.key === 'Enter' || e.key === 'ArrowRight') setS((st) => next(st));
-        else if (e.key === 'ArrowLeft') setS((st) => prev(st));
-      };
-      document.addEventListener('keydown', onKey);
-      return () => { document.removeEventListener('keydown', onKey); };
-    },
-  );
+  // Keyboard: Esc closes, 1-9 answer, Enter / arrows move on. Lives as long as the modal does.
+  const onKey = (e: KeyboardEvent): void => {
+    if (e.key === 'Escape') { props.onClose(); return; }
+    const n = Number.parseInt(e.key, 10);
+    if (n >= 1 && n <= 9) setS((st) => pick(st, n - 1));
+    else if (e.key === 'Enter' || e.key === 'ArrowRight') setS((st) => next(st));
+    else if (e.key === 'ArrowLeft') setS((st) => prev(st));
+  };
+  document.addEventListener('keydown', onKey);
+  onCleanup(() => { document.removeEventListener('keydown', onKey); });
 
   const stateOf = (i: number, correctIdx: number): AnswerState => {
     const p = picked();

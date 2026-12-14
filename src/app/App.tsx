@@ -17,10 +17,8 @@ function ChapterView(props: { readonly chapter: Chapter }): JSX.Element {
   const skipToNext = (): void => {
     const next = document.querySelector(`[data-index="${active() + 1}"]`);
     if (!(next instanceof HTMLElement)) return;
-    requestAnimationFrame(() => {
-      const top = next.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.45;
-      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    });
+    const top = next.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.45;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   };
 
   return (
