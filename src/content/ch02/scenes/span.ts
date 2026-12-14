@@ -21,7 +21,7 @@ export default defineScene({
       for (let b = -8; b <= 8; b += 0.5) {
         const x = a * V[0] + b * wx;
         const y = a * V[1] + b * wy;
-        if (Math.abs(x) < 9 && Math.abs(y) < 9) dots.push([x - 0.05, y], [x + 0.05, y]);
+        if (Math.abs(x) < 8 && Math.abs(y) < 8) dots.push([x - 0.05, y], [x + 0.05, y]);
       }
     }
     drawSegments(g, dots, COL.accent, { alpha: 0.75 });

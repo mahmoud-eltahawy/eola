@@ -9,7 +9,7 @@ const TARGET = [5, 1] as const;
 
 export default defineScene({
   id: 'ch02/skewed', title: 'أساس آخر · Another basis', duration: 10, camera: '2d',
-  controls: [control('a', 'a', 0, -2, 3), control('b', 'b', 0, -3, 2)],
+  controls: [control('a', 'a', 0, -2, 2), control('b', 'b', 0, -3, 2)],
   draw(g, { params: { a, b } }) {
     drawGrid(g, { plane: 'xy', alpha: 0.3 });
 

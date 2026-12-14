@@ -7,6 +7,17 @@ import type { G, ParamValues, Scene } from './types';
 
 const HALF_HEIGHT = 8;
 
+/**
+ * Half-extents of the 2D ortho view for a given aspect ratio: the ±HALF_HEIGHT authoring box
+ * always fits, so a scene drawn within ±8 is visible on every screen shape (a narrow column
+ * shows more vertically instead of cropping horizontally).
+ */
+export function viewHalfExtents(aspect: number): { readonly halfW: number; readonly halfH: number } {
+  if (!(aspect > 0)) return { halfW: HALF_HEIGHT, halfH: HALF_HEIGHT };
+  const halfW = Math.max(HALF_HEIGHT, HALF_HEIGHT * aspect);
+  return { halfW, halfH: halfW / aspect };
+}
+
 interface Orbit { theta: number; phi: number; radius: number }
 interface SavedView { readonly panX: number; readonly panY: number; readonly zoom: number; readonly orbit: Orbit }
 interface Drag {
@@ -110,8 +121,11 @@ export class Stage {
     if (w === 0 || h === 0) return;
     this.#renderer.setSize(w, h, false);
     const a = w / h;
-    this.#cam2.left = -HALF_HEIGHT * a;
-    this.#cam2.right = HALF_HEIGHT * a;
+    const { halfW, halfH } = viewHalfExtents(a);
+    this.#cam2.left = -halfW;
+    this.#cam2.right = halfW;
+    this.#cam2.top = halfH;
+    this.#cam2.bottom = -halfH;
     this.#cam2.updateProjectionMatrix();
     this.#cam3.aspect = a;
     this.#cam3.updateProjectionMatrix();

@@ -12,7 +12,7 @@ bun run build
 |---|---|---|
 | UI / layout | Solid 2.0 components, signals, async chapter loading (`<Loading>`) | `src/app` |
 | Canvas | three.js, render loop, camera, pointer input | `src/engine/stage.ts` (`Stage`) |
-| Scenes | typed `defineScene(...)` modules, pure functions of time | `src/content/chNN/scenes` |
+| Scenes | typed `defineScene(...)` modules, pure functions of time; 2D content stays in the ±8 world box that is visible on every aspect ratio | `src/content/chNN/scenes` |
 | Content | chapters = markdown compiled to `compiled.ts` at build time + a scene map bound at load | `src/content/chNN` |
 | Core | `Result`, math, term dictionary, `Html` minting | `src/core` |
 | Authoring toolchain | markdown + LaTeX compiler (marked + MathJax), compile CLI and parsers | `scripts/content` |
