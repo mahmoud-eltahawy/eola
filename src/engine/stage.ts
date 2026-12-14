@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { COL } from '~/core/colors';
 import { clamp } from '~/core/math';
-import { advance, replay as replayClock, startClock, statusOf, toggle, type Clock, type StageStatus } from './clock';
+import { advance, finish, replay as replayClock, startClock, statusOf, toggle, type Clock, type StageStatus } from './clock';
 import { err, ok, type Result } from '~/core/result';
 import type { G, ParamValues, Scene } from './types';
 
@@ -88,6 +88,15 @@ export class Stage {
   replay(): void {
     if (this.#def === undefined) return;
     this.#clock = replayClock(this.#clock);
+    this.#emit();
+  }
+
+  /** Jump to the end of the current animation; the scene counts as watched and never replays by itself. */
+  skip(): void {
+    const def = this.#def;
+    if (def === undefined || this.#clock.finished) return;
+    this.#done.add(def.id);
+    this.#clock = finish(this.#clock);
     this.#emit();
   }
 

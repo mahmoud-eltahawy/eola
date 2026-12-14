@@ -31,10 +31,13 @@ Solid never touches three.js and three.js never touches Solid: `Figure.tsx` crea
 
 ## Animation playback
 Each scene plays **once** (no looping) and ends on its final frame. While it is playing, page scrolling is locked
-(`overflow-hidden` on `<html>`, see `app/scrollLock.ts`) and a bar under the figure shows progress. Click pauses / resumes
-(a paused animation unlocks scrolling); once finished, click or the "↻" button replays it. Scenes with sliders are interactive
-and never lock; scenes you have already watched show their final frame when you scroll back; `prefers-reduced-motion`
-skips straight to the final frame. The timing rules are the pure `engine/clock.ts` (tested in `clock.test.ts`).
+(`overflow-hidden` on `<html>`, see `app/scrollLock.ts`) and a bar under the figure shows progress. Trying to scroll anyway
+nudges the lesson like a rubber band (`rubberBandOffset`, damped and capped), it springs back, and a red "تخطَّ الحركة"
+button appears: it jumps to the final frame, marks the scene watched, unlocks scrolling and moves on to the next section.
+Click pauses / resumes (a paused animation unlocks scrolling); once finished, click or the "↻" button replays it. Scenes with
+sliders are interactive and never lock; scenes you have already watched show their final frame when you scroll back;
+`prefers-reduced-motion` skips straight to the final frame (and the bounce). The timing rules are the pure `engine/clock.ts`
+(tested in `clock.test.ts`).
 
 ## Strictness ("Rust style")
 * `tsconfig`: `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noPropertyAccessFromIndexSignature`,

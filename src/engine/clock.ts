@@ -29,6 +29,9 @@ export function advance(c: Clock, dt: number): Clock {
 
 export const toggle = (c: Clock): Clock => (c.finished ? c : { ...c, playing: !c.playing });
 
+/** Jump straight to the final frame (skipping the rest of the animation). */
+export const finish = (c: Clock): Clock => (c.finished ? c : { t: c.duration, duration: c.duration, playing: false, finished: true });
+
 export const replay = (c: Clock): Clock => startClock(c.duration, true);
 
 export function statusOf(c: Clock): StageStatus {

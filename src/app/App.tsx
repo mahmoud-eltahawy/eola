@@ -12,10 +12,21 @@ function ChapterView(props: { readonly chapter: Chapter }): JSX.Element {
   const [active, setActive] = createSignal(0);
   const [quizOpen, setQuizOpen] = createSignal(false);
   const scene = createMemo(() => props.chapter.sections[active()]?.scene);
+
+  // After a forced skip, land the next section in the reading band (just below the sticky figure on mobile).
+  const skipToNext = (): void => {
+    const next = document.querySelector(`[data-index="${active() + 1}"]`);
+    if (!(next instanceof HTMLElement)) return;
+    requestAnimationFrame(() => {
+      const top = next.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.45;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    });
+  };
+
   return (
     <>
-      <main class="mx-auto block max-w-340 px-4 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 md:px-6">
-        <Figure scene={scene()} />
+      <main data-rubber-root class="mx-auto block max-w-340 px-4 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 md:px-6">
+        <Figure scene={scene()} onSkipToNext={skipToNext} />
         <Lesson
           chapter={props.chapter}
           active={active()}

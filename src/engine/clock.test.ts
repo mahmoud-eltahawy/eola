@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { advance, replay, startClock, statusOf, toggle } from './clock';
+import { advance, finish, replay, startClock, statusOf, toggle } from './clock';
 
 describe('clock', () => {
   test('plays once and stops at the end (no looping)', () => {
@@ -21,6 +21,14 @@ describe('clock', () => {
     expect(statusOf(p).phase).toBe('paused');
     expect(advance(p, 1)).toBe(p);
     expect(statusOf(toggle(p)).phase).toBe('playing');
+  });
+  test('finish jumps to the final frame from playing or paused (idempotent)', () => {
+    const mid = advance(startClock(4, true), 1);
+    const done = finish(mid);
+    expect(done.t).toBe(4);
+    expect(statusOf(done)).toEqual({ phase: 'finished', fraction: 1 });
+    expect(finish(toggle(mid)).finished).toBe(true);
+    expect(finish(done)).toBe(done);
   });
   test('already-seen / interactive scenes start finished; replay restarts', () => {
     const done = startClock(3, false);
