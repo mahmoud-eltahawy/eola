@@ -33,10 +33,10 @@ export function QuizModal(props: { readonly quiz: Quiz; readonly onClose: () => 
 
   return (
     <div
-      class="fixed inset-0 z-[100] flex items-center justify-center bg-[#05080c]/90 p-3 backdrop-blur-sm md:p-6"
+      class="fixed inset-0 z-100 flex items-center justify-center bg-[#05080c]/90 p-3 backdrop-blur-sm md:p-6"
       onClick={(e) => { if (e.target === e.currentTarget) props.onClose(); }}
     >
-      <div class="flex max-h-[calc(100vh-24px)] w-full max-w-[660px] flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_24px_72px_rgba(0,0,0,.65)] md:max-h-[calc(100vh-48px)]">
+      <div class="flex max-h-[calc(100vh-24px)] w-full max-w-165 flex-col overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_24px_72px_rgba(0,0,0,.65)] md:max-h-[calc(100vh-48px)]">
         <div class="flex shrink-0 items-center justify-between gap-3 border-b border-line px-4 py-3 md:px-5 md:py-3.5">
           <div class="text-[13.5px] font-medium text-muted">
             {s().phase === 'results' ? 'النتيجة' : `سؤال ${s().current + 1} / ${total()}`}
@@ -64,7 +64,7 @@ export function QuizModal(props: { readonly quiz: Quiz; readonly onClose: () => 
                 <span class="font-mono text-[clamp(22px,3.5vw,32px)] font-semibold text-muted">/ {tally().total}</span>
               </div>
               <div class="mb-7 font-mono text-base tracking-wide text-muted">{tally().percent}%</div>
-              <div class="mb-8 max-w-[420px] text-[16.5px] leading-[1.85] text-[#c9d3df]">
+              <div class="mb-8 max-w-105 text-[16.5px] leading-[1.85] text-[#c9d3df]">
                 {tally().percent === 100 ? 'ممتاز! أجبت على كل الأسئلة بشكل صحيح.'
                   : tally().passed ? 'أحسنت! لقد استوعبت الفصل جيدًا.' : 'لا بأس. راجع الفصل ثم أعد المحاولة.'}
               </div>
@@ -81,7 +81,7 @@ export function QuizModal(props: { readonly quiz: Quiz; readonly onClose: () => 
           <Show when={question()}>
             {(q) => (
               <>
-                <div class="min-h-0 flex-1 overflow-y-auto px-4 py-[18px] md:px-6 md:py-[26px]">
+                <div class="min-h-0 flex-1 overflow-y-auto px-4 py-4.5 md:px-6 md:py-6.5">
                   <div class="rich mb-5 text-[clamp(16px,2vw,18px)] leading-[1.75] font-medium" innerHTML={q().question} />
                   <div class="flex flex-col gap-2.5">
                     <For each={choicesOf(q())}>
@@ -100,7 +100,7 @@ export function QuizModal(props: { readonly quiz: Quiz; readonly onClose: () => 
                   </div>
                   <Show when={picked() !== undefined}>
                     <div
-                      class="rich mt-5 rounded-lg border-s-[3px] border-accent bg-accent/8 px-[18px] py-3.5 text-sm leading-[1.85] text-[#c9d3df]"
+                      class="rich mt-5 rounded-lg border-s-[3px] border-accent bg-accent/8 px-4.5 py-3.5 text-sm leading-[1.85] text-[#c9d3df]"
                       innerHTML={q().explanation}
                     />
                   </Show>
