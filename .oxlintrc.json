@@ -18,8 +18,7 @@
   "ignorePatterns": [
     "dist",
     "node_modules",
-    "scripts/oxlint-no-throw.mjs",
-    "scripts/ts7-lsp-wrapper.mjs"
+    "scripts/oxlint-no-throw.mjs"
   ],
   "rules": {
     "no-array-constructor": "error",

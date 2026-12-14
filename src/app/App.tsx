@@ -14,7 +14,7 @@ function ChapterView(props: { readonly chapter: Chapter }): JSX.Element {
   const scene = createMemo(() => props.chapter.sections[active()]?.scene);
   return (
     <>
-      <main class="mx-auto block max-w-[1360px] px-4 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 md:px-6">
+      <main class="mx-auto block max-w-340 px-4 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 md:px-6">
         <Figure scene={scene()} />
         <Lesson
           chapter={props.chapter}

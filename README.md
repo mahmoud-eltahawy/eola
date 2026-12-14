@@ -75,12 +75,15 @@ Mistakes are caught by the TypeScript language server in your editor and by `tsc
 * Oxlint's `typescript/no-unsafe-*` rules are a second net: they flag calls on `any`.
 
 ## Helix
+Requires a Helix build with LSP pull diagnostics; Arch's `helix` 25.07 stable is too old for TypeScript 7. This machine uses a local
+source build at `~/.cargo/bin/helix` (`helix --version` shows `25.07.1 (ffcec2ed)`). On Arch the editor command is `helix`, not `hx`.
+Current Helix only loads local `.helix/` config from trusted workspaces; this path is allowed in `~/.config/helix/config.toml`
+(or run `:workspace-trust` once in another project).
+
 `.helix/languages.toml` sets the workspace root to the folder containing `tsconfig.json` (so a missing `.git` does not matter)
-and wires TypeScript 7's built-in LSP, Oxlint and the Tailwind language server for `.ts` / `.tsx` / `.css`.
-`typescript-language-server` is deliberately not used: TypeScript 7 removed `tsserver.js`, so that server exits during initialization.
-Instead, `scripts/ts7-lsp-wrapper.mjs` runs `tsc --lsp --stdio` and adds two compatibility fixes for Helix 25.07: it answers
-`client/registerCapability` (otherwise TS7 never starts checking) and converts TS7's pull diagnostics into `publishDiagnostics`.
-On Arch the editor command is `helix`, not `hx`.
+and runs TypeScript 7's built-in LSP directly with `bunx tsc --lsp --stdio`, plus Oxlint and the Tailwind language server for
+`.ts` / `.tsx` / `.css`. No wrapper is used. `typescript-language-server` is deliberately not used: TypeScript 7 removed `tsserver.js`,
+so that server exits during initialization.
 ```bash
 bun add -g vscode-langservers-extracted @tailwindcss/language-server
 cd la-app && helix --health typescript tsx css   # every server should show ✓ and a path
