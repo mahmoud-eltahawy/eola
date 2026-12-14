@@ -5,6 +5,7 @@
  */
 export const TERMS = {
   vector: ['المتجه', 'Vector'],
+  zeroVector: ['المتجه الصفري', 'Zero vector'],
   scalarQty: ['الكمية القياسية', 'Scalar quantity'],
   vectorQty: ['الكمية المتجهة', 'Vector quantity'],
   scalar: ['العدد الحقيقي (الكمية القياسية)', 'Scalar'],
@@ -38,6 +39,8 @@ export const TERMS = {
   basis: ['الأساس', 'Basis'],
   linTransform: ['التحويل الخطي', 'Linear transformation'],
   matVec: ['ضرب مصفوفة في متجه', 'Matrix–vector product'],
+  image: ['صورة التحويل', 'Image'],
+  composition: ['تركيب التحويلات', 'Composition'],
 } as const satisfies Readonly<Record<string, readonly [ar: string, en: string]>>;
 
 export type TermKey = keyof typeof TERMS;

@@ -6,6 +6,8 @@ export interface SceneSpec<C extends readonly Control<string>[]> {
   readonly duration: number;
   readonly camera: CameraKind;
   readonly controls?: C;
+  /** Hands-on goal for a "task" checkpoint; `params` is typed from `controls`. */
+  readonly task?: { readonly goal: (params: ParamsOf<C>) => boolean };
   /** `args.params` has exactly one number per declared control id, checked at compile time. */
   readonly draw: (g: G, args: DrawArgs<ParamsOf<C>>) => void;
 }
@@ -18,12 +20,14 @@ function resolveParams<C extends readonly Control<string>[]>(controls: C | undef
 }
 
 export function defineScene<const C extends readonly Control<string>[] = readonly []>(spec: SceneSpec<C>): Scene {
+  const task = spec.task;
   return {
     id: spec.id,
     title: spec.title,
     duration: spec.duration,
     camera: spec.camera,
     controls: spec.controls ?? [],
+    ...(task === undefined ? {} : { task: { goal: (raw: ParamValues) => task.goal(resolveParams(spec.controls, raw)) } }),
     draw: (g, args) => {
       spec.draw(g, { ...args, params: resolveParams(spec.controls, args.params) });
     },
@@ -33,4 +37,4 @@ export function defineScene<const C extends readonly Control<string>[] = readonl
 /** Slider control with its id kept as a literal type. */
 export const control = <const I extends string>(
   id: I, label: string, value: number, min = -2, max = 2, step = 0.5,
-): Control<I> => ({ id, label, min, max, step, value });
+): Control<I> => ({ id, label, value, min, max, step });

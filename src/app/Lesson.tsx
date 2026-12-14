@@ -10,6 +10,7 @@ const SECTION = 'min-h-[48vh] py-[4vh] transition-opacity duration-300 md:min-h-
 interface LessonProps {
   readonly chapter: Chapter;
   readonly active: number;
+  readonly passed: (index: number) => boolean;
   readonly onActive: (index: number) => void;
   readonly onQuiz: () => void;
 }
@@ -45,7 +46,10 @@ export function Lesson(props: LessonProps): JSX.Element {
       <For each={props.chapter.sections}>
         {(s, i) => (
           <section data-index={i()} class={`${SECTION} ${props.active === i() ? 'opacity-100' : 'opacity-40'}`} ref={(el) => { io.observe(el); }}>
-            <h2 class="mb-3 text-[22px] font-semibold text-white">{s.title}</h2>
+            <h2 class="mb-3 text-[22px] font-semibold text-white">
+              {s.title}
+              <Show when={props.passed(i())}><span class="ms-2 text-ok">✓</span></Show>
+            </h2>
             <div class="rich" innerHTML={s.body} />
           </section>
         )}

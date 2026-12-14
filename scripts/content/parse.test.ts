@@ -1,8 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { matrixShapeErrors, parseGlossaryMd, parseLesson, parseQuizMd } from './parse';
 
-describe('parseLesson', () => {
-  test('title, preamble summary and scene-bound sections', () => {
+describe('parseLesson', () => {  test('title, preamble summary and scene-bound sections', () => {
     const r = parseLesson('# عنوان\n\nملخص الفصل\n\n## أ\n<!-- scene: first -->\n\nنص أ\n\n## ب\n<!-- scene: second -->\nنص ب\n');
     expect(r.ok).toBe(true);
     if (!r.ok) return;
@@ -20,6 +19,36 @@ describe('parseLesson', () => {
     const r = parseLesson('# ع\n\n## أ\n<!-- scene: x -->\n\n```\n## ليس قسمًا\n```\n');
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.value.sections.length).toBe(1);
+  });
+  test('a question checkpoint is parsed out of the section body', () => {
+    const md = '# ع\n\n## أ\n<!-- scene: x -->\n\nنص القسم\n\n<!-- check: question -->\nما الناتج؟\n\n- [ ] 1\n- [x] 2\n- [ ] 3\n\n> [!NOTE]\n> لأن 2.\n';
+    const r = parseLesson(md);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.value.sections[0]?.body).toBe('نص القسم');
+    const cp = r.value.sections[0]?.checkpoint;
+    expect(cp?.kind).toBe('question');
+    if (cp?.kind === 'question') {
+      expect(cp.question).toBe('ما الناتج؟');
+      expect(cp.correct).toBe(1);
+      expect(cp.answers.length).toBe(3);
+    }
+  });
+  test('a task checkpoint carries its prompt', () => {
+    const r = parseLesson('# ع\n\n## أ\n<!-- scene: x -->\n\nنص\n\n<!-- check: task -->\nحرّك المنزلقات.\n');
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.value.sections[0]?.checkpoint).toEqual({ kind: 'task', prompt: 'حرّك المنزلقات.' });
+  });
+  test('broken checkpoints are errors', () => {
+    const withCheck = (check: string): string => `# ع\n\n## أ\n<!-- scene: x -->\n\nنص\n\n${check}`;
+    // fewer than 3 answers
+    expect(parseLesson(withCheck('<!-- check: question -->\nس؟\n\n- [ ] 1\n- [x] 2\n\n> [!NOTE]\n> ش.\n')).ok).toBe(false);
+    // two checked answers
+    expect(parseLesson(withCheck('<!-- check: question -->\nس؟\n\n- [x] 1\n- [x] 2\n- [ ] 3\n\n> [!NOTE]\n> ش.\n')).ok).toBe(false);
+    // no explanation
+    expect(parseLesson(withCheck('<!-- check: question -->\nس؟\n\n- [ ] 1\n- [x] 2\n- [ ] 3\n')).ok).toBe(false);
+    // empty task prompt
+    expect(parseLesson(withCheck('<!-- check: task -->\n')).ok).toBe(false);
   });
 });
 

@@ -5,6 +5,7 @@ import { control, defineScene } from '~/engine/scene';
 export default defineScene({
   id: 'ch02/build', title: 'ابنِ المتجه بنفسك', duration: 10, camera: '2d',
   controls: [control('a', 'a', 3, -4, 4), control('b', 'b', 2, -4, 4)],
+  task: { goal: ({ a, b }) => a === 3 && b === -1 },
   draw(g, { params: { a, b } }) {
     drawGrid(g, { plane: 'xy', alpha: 0.5 });
     drawVector3(g, [0, 0], [1, 0], COL.x, { alpha: 0.35, headLength: 0.25 });

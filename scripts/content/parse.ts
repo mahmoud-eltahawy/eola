@@ -86,11 +86,99 @@ export function takeDirective(body: string): { readonly directive: Directive | u
 
 // ---- lesson.md --------------------------------------------------------------------------------
 
-export interface LessonSectionPart { readonly title: string; readonly scene: string; readonly body: string }
+export type CheckpointPart =
+  | {
+      readonly kind: 'question';
+      readonly question: string;
+      readonly answers: readonly string[];
+      readonly correct: number;
+      readonly explanation: string;
+    }
+  | { readonly kind: 'task'; readonly prompt: string };
+
+export interface LessonSectionPart {
+  readonly title: string;
+  readonly scene: string;
+  readonly body: string;
+  readonly checkpoint?: CheckpointPart;
+}
 export interface LessonPart {
   readonly title: string;
   readonly summary: string;
   readonly sections: readonly LessonSectionPart[];
+}
+
+interface AnswerLine { readonly text: string; readonly checked: boolean }
+interface AnswersAndNote { readonly answers: readonly AnswerLine[]; readonly note: string }
+
+/** Task-list answers (`- [ ] text`, exactly one style of `[x]`) and the `> [!NOTE]` explanation after them. */
+function parseAnswersAndNote(body: string, where: string): Result<AnswersAndNote, string> {
+  const answers: AnswerLine[] = [];
+  const note: string[] = [];
+  let noteStarted = false;
+  for (const line of body.split('\n')) {
+    const answer = /^\s*[-*] \[( |x|X)\] (.*)$/.exec(line);
+    if (answer !== null) {
+      answers.push({ checked: (answer[1] ?? ' ') !== ' ', text: (answer[2] ?? '').trim() });
+      continue;
+    }
+    if (/^\s*>/.test(line)) {
+      const inner = line.replace(/^\s*> ?/, '');
+      const marker = /^\[!NOTE\][ \t]*(.*)$/.exec(inner);
+      if (marker !== null) {
+        noteStarted = true;
+        const first = marker[1] ?? '';
+        if (first !== '') note.push(first);
+        continue;
+      }
+      if (!noteStarted) return err(`${where}: the explanation must start with "> [!NOTE]"`);
+      note.push(inner);
+      continue;
+    }
+    if (line.trim() === '') continue;
+    return err(`${where}: unexpected content "${line.trim()}" (answers are "- [ ] text", the explanation is "> [!NOTE]")`);
+  }
+  return ok({ answers, note: note.join('\n').trim() });
+}
+
+const CHECK_LINE = /^<!-- check: (question|task) -->$/;
+
+/** Split a section body at its `<!-- check: question|task -->` marker. */
+function splitCheck(body: string): { readonly body: string; readonly kind: 'question' | 'task' | undefined; readonly source: string } {
+  const lines = body.split('\n');
+  const at = lines.findIndex((l) => CHECK_LINE.test(l.trim()));
+  if (at < 0) return { body: body.trim(), kind: undefined, source: '' };
+  const kind = /^<!-- check: (question|task) -->$/.exec((lines[at] ?? '').trim())?.[1];
+  return {
+    body: lines.slice(0, at).join('\n').trim(),
+    kind: kind === 'task' ? 'task' : 'question',
+    source: lines.slice(at + 1).join('\n').trim(),
+  };
+}
+
+function parseCheckpoint(kind: 'question' | 'task', source: string, where: string): Result<CheckpointPart, string> {
+  if (kind === 'task') {
+    return source === '' ? err(`${where}: a task checkpoint needs a prompt line`) : ok({ kind: 'task', prompt: source });
+  }
+  const lines = source.split('\n');
+  const firstAnswer = lines.findIndex((l) => /^\s*[-*] \[( |x|X)\] /.test(l));
+  if (firstAnswer < 0) return err(`${where}: a question checkpoint needs "- [ ]" answers`);
+  const question = lines.slice(0, firstAnswer).join('\n').trim();
+  if (question === '') return err(`${where}: a question checkpoint needs question text before the answers`);
+  const parsed = parseAnswersAndNote(lines.slice(firstAnswer).join('\n'), where);
+  if (!parsed.ok) return err(parsed.error);
+  const { answers, note } = parsed.value;
+  if (answers.length < 3) return err(`${where}: a checkpoint needs at least 3 answers`);
+  const checked = answers.filter((a) => a.checked).length;
+  if (checked !== 1) return err(`${where} must have exactly one checked answer, has ${checked}`);
+  if (note === '') return err(`${where} is missing its "> [!NOTE]" explanation`);
+  return ok({
+    kind: 'question',
+    question,
+    answers: answers.map((a) => a.text),
+    correct: answers.findIndex((a) => a.checked),
+    explanation: note,
+  });
 }
 
 export function parseLesson(md: string): Result<LessonPart, string> {
@@ -101,12 +189,20 @@ export function parseLesson(md: string): Result<LessonPart, string> {
   const sections: LessonSectionPart[] = [];
   for (const [i, block] of split.blocks.entries()) {
     const where = `lesson.md: section ${i + 1} ("${block.heading}")`;
-    const { directive, rest: body } = takeDirective(block.body);
+    const { directive, rest: rawBody } = takeDirective(block.body);
     if (directive === undefined) return err(`${where} is missing <!-- scene: name -->`);
     if (directive.key !== 'scene') return err(`${where}: unknown directive "${directive.key}" (only "scene")`);
     if (directive.value === '') return err(`${where}: empty scene name`);
+    const { body, kind, source } = splitCheck(rawBody);
     if (body === '') return err(`${where} has no text`);
-    sections.push({ title: block.heading, scene: directive.value, body });
+    const checkpoint = kind === undefined ? undefined : parseCheckpoint(kind, source, `${where} checkpoint`);
+    if (checkpoint !== undefined && !checkpoint.ok) return err(checkpoint.error);
+    sections.push({
+      title: block.heading,
+      scene: directive.value,
+      body,
+      ...(checkpoint === undefined ? {} : { checkpoint: checkpoint.value }),
+    });
   }
   return ok({ title, summary: split.preamble, sections });
 }
@@ -136,31 +232,9 @@ function parseQuestion(heading: string, body: string, n: number): Result<Questio
     return err(`${where}: "type" must be "choice" or "boolean", got "${directive.value}"`);
   }
   const kind = directive?.value === 'boolean' ? 'boolean' : 'choice';
-  const answers: { text: string; checked: boolean }[] = [];
-  const note: string[] = [];
-  let noteStarted = false;
-  for (const line of rest.split('\n')) {
-    const answer = /^\s*[-*] \[( |x|X)\] (.*)$/.exec(line);
-    if (answer !== null) {
-      answers.push({ checked: (answer[1] ?? ' ') !== ' ', text: (answer[2] ?? '').trim() });
-      continue;
-    }
-    if (/^\s*>/.test(line)) {
-      const inner = line.replace(/^\s*> ?/, '');
-      const marker = /^\[!NOTE\][ \t]*(.*)$/.exec(inner);
-      if (marker !== null) {
-        noteStarted = true;
-        const first = marker[1] ?? '';
-        if (first !== '') note.push(first);
-        continue;
-      }
-      if (!noteStarted) return err(`${where}: the explanation must start with "> [!NOTE]"`);
-      note.push(inner);
-      continue;
-    }
-    if (line.trim() === '') continue;
-    return err(`${where}: unexpected content "${line.trim()}" (answers are "- [ ] text", the explanation is "> [!NOTE]")`);
-  }
+  const parsed = parseAnswersAndNote(rest, where);
+  if (!parsed.ok) return err(parsed.error);
+  const { answers, note: explanation } = parsed.value;
   if (answers.length < 2) return err(`${where} needs at least two answers`);
   const correct = answers.findIndex((a) => a.checked);
   const checked = answers.filter((a) => a.checked).length;
@@ -168,7 +242,6 @@ function parseQuestion(heading: string, body: string, n: number): Result<Questio
   if (kind === 'boolean' && (answers.length !== 2 || answers[0]?.text !== 'صحيح' || answers[1]?.text !== 'خطأ')) {
     return err(`${where} is boolean: answers must be exactly "صحيح" then "خطأ"`);
   }
-  const explanation = note.join('\n').trim();
   if (explanation === '') return err(`${where} is missing its "> [!NOTE]" explanation`);
   return ok({ kind, question: heading, answers: answers.map((a) => a.text), correct, explanation });
 }

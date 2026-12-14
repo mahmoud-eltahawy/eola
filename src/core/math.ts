@@ -10,6 +10,13 @@ export type Mat2 = readonly [a: number, b: number, c: number, d: number];
 export const IDENTITY: Mat2 = [1, 0, 0, 1];
 export const det = (m: Mat2): number => m[0] * m[3] - m[1] * m[2];
 export const applyMat = (m: Mat2, x: number, y: number): readonly [number, number] => [m[0] * x + m[1] * y, m[2] * x + m[3] * y];
+/** Matrix product `m·n` (apply `n` first, then `m`). */
+export const mulMat = (m: Mat2, n: Mat2): Mat2 => [
+  m[0] * n[0] + m[1] * n[2],
+  m[0] * n[1] + m[1] * n[3],
+  m[2] * n[0] + m[3] * n[2],
+  m[2] * n[1] + m[3] * n[3],
+];
 
 /** Morph through `keys`: `move` seconds of easing then a hold, `step` seconds per key. Safe for any `t`. */
 export function morphKeys(keys: readonly Mat2[], t: number, step = 3, move = 2): Mat2 {

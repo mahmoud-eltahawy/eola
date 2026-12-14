@@ -1,9 +1,9 @@
 import type { ChapterId } from '~/core/chapterId';
 import { err, ok, type Result } from '~/core/result';
 import type { TermKey } from '~/core/terms';
-import type { CompiledChapter, CompiledQuestion, CompiledSection } from '~/content/types';
-import { createMathRenderer, fmtInline, fmtMarkdown } from './markdown';
-import { matrixShapeErrors, parseGlossaryMd, parseLesson, parseQuizMd } from './parse';
+import type { CompiledChapter, CompiledCheckpoint, CompiledQuestion, CompiledSection } from '~/content/types';
+import { createMathRenderer, fmtInline, fmtMarkdown, type MathRenderer } from './markdown';
+import { matrixShapeErrors, parseGlossaryMd, parseLesson, parseQuizMd, type CheckpointPart } from './parse';
 
 /** The authored sources of one chapter, as read from its folder. */
 export interface ChapterMarkdown {
@@ -13,6 +13,31 @@ export interface ChapterMarkdown {
   readonly glossaryMd: string;
   /** `scenes/*.ts` basenames: every `<!-- scene: name -->` must be one of them. */
   readonly sceneNames: readonly string[];
+}
+
+/** A checkpoint is formatted like quiz content: inline question/answers, block explanation. */
+function compileCheckpoint(cp: CheckpointPart, math: MathRenderer, where: string): Result<CompiledCheckpoint, string> {
+  if (cp.kind === 'task') {
+    const prompt = fmtInline(cp.prompt, math);
+    return prompt.ok ? ok({ kind: 'task', prompt: prompt.value }) : err(`${where}: ${prompt.error}`);
+  }
+  const question = fmtInline(cp.question, math);
+  if (!question.ok) return err(`${where}: ${question.error}`);
+  const explanation = fmtMarkdown(cp.explanation, math);
+  if (!explanation.ok) return err(`${where}: ${explanation.error}`);
+  const answers: string[] = [];
+  for (const a of cp.answers) {
+    const html = fmtInline(a, math);
+    if (!html.ok) return err(`${where}: ${html.error}`);
+    answers.push(html.value);
+  }
+  return ok({
+    kind: 'question',
+    question: question.value,
+    answers,
+    correct: cp.correct,
+    explanation: explanation.value,
+  });
 }
 
 /**
@@ -42,7 +67,18 @@ export function compileChapter(src: ChapterMarkdown): Result<CompiledChapter, st
     }
     const body = fmtMarkdown(s.body, math);
     if (!body.ok) return err(`lesson.md: section ${i + 1}: ${body.error}`);
-    sections.push({ title: s.title, scene: s.scene, body: body.value });
+    let checkpoint: CompiledCheckpoint | undefined;
+    if (s.checkpoint !== undefined) {
+      const compiled = compileCheckpoint(s.checkpoint, math, `lesson.md: section ${i + 1} checkpoint`);
+      if (!compiled.ok) return err(compiled.error);
+      checkpoint = compiled.value;
+    }
+    sections.push({
+      title: s.title,
+      scene: s.scene,
+      body: body.value,
+      ...(checkpoint === undefined ? {} : { checkpoint }),
+    });
   }
 
   const questions: CompiledQuestion[] = [];

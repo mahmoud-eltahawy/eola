@@ -6,28 +6,28 @@ import { chapterIdFromSearch } from '~/core/chapterId';
 import { Figure } from './Figure';
 import { Lesson } from './Lesson';
 import { QuizModal } from './QuizModal';
+import { isPassed, markPassed } from './state';
 import { TopBar } from './TopBar';
 
 function ChapterView(props: { readonly chapter: Chapter }): JSX.Element {
   const [active, setActive] = createSignal(0);
   const [quizOpen, setQuizOpen] = createSignal(false);
-  const scene = createMemo(() => props.chapter.sections[active()]?.scene);
-
-  // After a forced skip, land the next section in the reading band (just below the sticky figure on mobile).
-  const skipToNext = (): void => {
-    const next = document.querySelector(`[data-index="${active() + 1}"]`);
-    if (!(next instanceof HTMLElement)) return;
-    const top = next.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.45;
-    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-  };
+  const section = createMemo(() => props.chapter.sections[active()]);
+  const key = (i: number): string => `${props.chapter.id}:${i}`;
+  const passed = (i: number): boolean => isPassed(key(i));
 
   return (
     <>
       <main data-rubber-root class="mx-auto block max-w-340 px-4 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:gap-10 md:px-6">
-        <Figure scene={scene()} onSkipToNext={skipToNext} />
+        <Figure
+          section={section()}
+          checkpointPassed={passed(active())}
+          onCheckpointPassed={() => { markPassed(key(active())); }}
+        />
         <Lesson
           chapter={props.chapter}
           active={active()}
+          passed={passed}
           onActive={(i) => { setActive(i); }}
           onQuiz={() => { setQuizOpen(true); }}
         />

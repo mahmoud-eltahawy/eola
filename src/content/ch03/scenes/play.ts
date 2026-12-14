@@ -10,6 +10,7 @@ export default defineScene({
     control('a', 'a', 1), control('b', 'b', 1), control('c', 'c', 0), control('d', 'd', 1),
     control('x', 'x', 1, -3, 3), control('y', 'y', 1, -3, 3),
   ],
+  task: { goal: ({ a, b, c, d }) => a === 2 && b === 0 && c === 0 && d === 2 },
   draw(g, { params: { a, b, c, d, x, y } }) {
     drawTransformedGrid(g, [a, b, c, d]);
     drawVector3(g, [0, 0], [x, y], COL.text, { alpha: 0.45 });                 // v before

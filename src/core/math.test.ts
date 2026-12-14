@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { det, morphKeys, progress, type Mat2 } from './math';
+import { applyMat, det, IDENTITY, morphKeys, mulMat, progress, type Mat2 } from './math';
 
 const KEYS: readonly Mat2[] = [[1, 0, 0, 1], [2, 0, 0, 2], [3, 0, 0, 3], [4, 0, 0, 4]];
 
@@ -23,4 +23,12 @@ test('det and progress', () => {
   expect(det([0, 1, 1, 0])).toBe(-1);
   expect(progress(5, 0, 10)).toBe(0.5);
   expect(progress(-1, 0, 10)).toBe(0);
+});
+
+test('mulMat applies the right matrix first', () => {
+  const shear: Mat2 = [1, 1, 0, 1];
+  expect(mulMat(IDENTITY, shear)).toEqual(shear);
+  const twice = mulMat(shear, shear);
+  expect(applyMat(twice, 1, 0)).toEqual(applyMat(shear, ...applyMat(shear, 1, 0)));
+  expect(det(mulMat(shear, [2, 0, 0, 2]))).toBe(4);
 });
