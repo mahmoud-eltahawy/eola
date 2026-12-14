@@ -3,7 +3,7 @@
 ```bash
 bun install
 bun run dev          # Vite dev server, run by Bun
-bun run check        # typecheck + eslint + bun test
+bun run check        # typecheck + oxlint + bun test
 bun run build
 ```
 
@@ -39,8 +39,8 @@ skips straight to the final frame. The timing rules are the pure `engine/clock.t
 ## Strictness ("Rust style")
 * `tsconfig`: `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noPropertyAccessFromIndexSignature`,
   `noImplicitReturns`, `noUnused*`, `verbatimModuleSyntax`, `erasableSyntaxOnly`.
-* ESLint (typescript-eslint strict-type-checked): no `any`, no `!`, no type assertions, no `throw` (return a `Result`),
-  exhaustive `switch`, boolean-only conditions, explicit return types.
+* Oxlint + tsgolint (type-aware): no `any`, no `!`, no type assertions, no `throw` (return a `Result`),
+  exhaustive `switch`, boolean-only conditions, explicit return types. Config: `.oxlintrc.json`.
 * The only allowed assertions are audited and annotated (`Html` minting in `core/markup.ts`, parameter bag in `engine/scene.ts`).
 * A scene's sliders are typed from its declaration: `controls: [control('a', …)]` makes `params.a: number` (a typo is a compile error).
 * Glossary keys are `TermKey`s; `{{term}}` keys inside text are verified by `content.test.ts`.
@@ -51,7 +51,7 @@ skips straight to the final frame. The timing rules are the pure `engine/clock.t
 3. Register the lazy loader in `src/content/curriculum.ts` and flip `ready: true`.
 
 ## Not yet verified in the authoring environment (no network, no Bun)
-`bun install`, `vite build`, ESLint and the `.tsx` files were not executed by the author.
+`bun install`, `vite build`, Oxlint and the `.tsx` files were not executed by the author.
 Built for the stable Solid 2.0 line (`solid-js` / `@solidjs/web` ^2.0.0, released 2026-11-17) with `@solidjs/vite-plugin` ^3 (**requires Vite 8+**)
 (it replaces `vite-plugin-solid`, and `babel-preset-solid` is no longer needed).
 
@@ -66,23 +66,27 @@ Vite is too old: `@solidjs/vite-plugin` 3.x needs Vite 8 or newer. Fix: `rm -rf 
 
 ## Type safety: what actually catches mistakes
 Vite (and `bun run dev`) **strips types and never checks them**, so a wrong Solid API shows up first in the browser.
+TypeScript 7.0 is the only installed TypeScript; `tsc` comes directly from `typescript@7`. Oxlint's type-aware backend is `oxlint-tsgolint@7.0.2009`, which tracks TypeScript 7.0.2.
 Mistakes are caught by the TypeScript language server in your editor and by `tsc`, so:
 * keep `bun run dev:types` (tsc watch) running in a second terminal, or run `bun run check` before committing;
 * `src/types-canary.ts` fails the type-check if Solid's types silently become `any` (which hides errors);
 * the editor must use the workspace TypeScript and be started at the project root (the folder containing `tsconfig.json`);
   for Helix see below;
-* ESLint's `no-unsafe-*` rules (strict-type-checked) are a second net: they flag calls on `any`.
+* Oxlint's `typescript/no-unsafe-*` rules are a second net: they flag calls on `any`.
 
 ## Helix
 `.helix/languages.toml` sets the workspace root to the folder containing `tsconfig.json` (so a missing `.git` does not matter)
-and wires `typescript-language-server`, ESLint and the Tailwind language server for `.ts` / `.tsx` / `.css`.
+and wires TypeScript 7's built-in LSP, Oxlint and the Tailwind language server for `.ts` / `.tsx` / `.css`.
+`typescript-language-server` is deliberately not used: TypeScript 7 removed `tsserver.js`, so that server exits during initialization.
+Instead, `scripts/ts7-lsp-wrapper.mjs` runs `tsc --lsp --stdio` and adds two compatibility fixes for Helix 25.07: it answers
+`client/registerCapability` (otherwise TS7 never starts checking) and converts TS7's pull diagnostics into `publishDiagnostics`.
+On Arch the editor command is `helix`, not `hx`.
 ```bash
-bun add -g typescript-language-server typescript vscode-langservers-extracted @tailwindcss/language-server
-cd la-app && hx --health typescript tsx css      # every server should show ✓ and a path
-hx src/app/Lesson.tsx                            # always launch from the project folder
+bun add -g vscode-langservers-extracted @tailwindcss/language-server
+cd la-app && helix --health typescript tsx css   # every server should show ✓ and a path
+helix src/app/Lesson.tsx                         # always launch from the project folder
 ```
-* If hover / diagnostics look wrong: `:lsp-restart`, then `:log-open` to read the server's stderr.
-* tsserver only reports errors for files you have open. For whole-project errors keep `bun run dev:types` running in a second
+* If hover / diagnostics look wrong: `:lsp-restart` (or restart Helix after changing `languages.toml`), then `:log-open` to read the server's stderr.
+* The native TypeScript LSP reports errors for files you have open. For whole-project errors keep `bun run dev:types` running in a second
   terminal (or a Helix terminal pane), or run `bun run check`.
-* typescript-language-server uses the `typescript` from this project's `node_modules` when it finds one next to `tsconfig.json`;
-  an old global TypeScript would report the newer `tsconfig` options (`erasableSyntaxOnly`, …) as unknown.
+* `bunx tsc` resolves to this project's `typescript@7`, so the editor uses the same compiler as `bun run typecheck`.

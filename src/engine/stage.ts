@@ -155,7 +155,7 @@ export class Stage {
   #emit(): void {
     const s = statusOf(this.#clock);
     const last = this.#lastStatus;
-    if (last !== undefined && last.phase === s.phase && Math.abs(last.fraction - s.fraction) < 0.004) return;
+    if (last?.phase === s.phase && Math.abs(last.fraction - s.fraction) < 0.004) return;
     this.#lastStatus = s;
     this.#hooks.onStatus(s);
   }

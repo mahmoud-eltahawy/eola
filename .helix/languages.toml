@@ -1,29 +1,38 @@
-# Project-local Helix config (merged over Helix's defaults). Start `hx` from this folder.
-# Install the servers once:
-#   bun add -g typescript-language-server typescript vscode-langservers-extracted @tailwindcss/language-server
-# (typescript-language-server needs Node on PATH; make sure ~/.bun/bin is on PATH.) Then: hx --health typescript tsx css
+# Project-local Helix config (merged over Helix's defaults). Start `helix` from this folder.
+# Install the non-TypeScript servers once:
+#   bun add -g vscode-langservers-extracted @tailwindcss/language-server
+# TypeScript and Oxlint are installed locally by `bun install`; Helix starts them through `bunx`.
+# TypeScript 7 has no tsserver.js, so the default `typescript-language-server` id is
+# overridden below to launch TS7's built-in LSP through scripts/ts7-lsp-wrapper.mjs.
+# The wrapper answers dynamic-registration requests and converts TS7's pull diagnostics
+# to publishDiagnostics, which Helix 25.07 understands.
 
 # Treat the folder with tsconfig.json as the workspace root, even without a .git directory.
 [[language]]
 name = "typescript"
 roots = ["tsconfig.json", "package.json"]
-language-servers = ["typescript-language-server", "vscode-eslint-language-server"]
+language-servers = ["typescript-language-server", "oxlint"]
 
 [[language]]
 name = "tsx"
 roots = ["tsconfig.json", "package.json"]
-language-servers = ["typescript-language-server", "vscode-eslint-language-server", "tailwindcss-ls"]
+language-servers = ["typescript-language-server", "oxlint", "tailwindcss-ls"]
 
 [[language]]
 name = "css"
 roots = ["tsconfig.json", "package.json"]
 language-servers = ["vscode-css-language-server", "tailwindcss-ls"]
 
-# ESLint 9 flat config (eslint.config.js).
-[language-server.vscode-eslint-language-server.config]
-validate = "on"
-experimental = { useFlatConfig = true }
-workingDirectory = { mode = "auto" }
+# TS7 native LSP through the compatibility wrapper. The server id stays
+# `typescript-language-server` so Helix's default (which needs the removed
+# tsserver.js) is not also launched.
+[language-server.typescript-language-server]
+command = "bun"
+args = ["scripts/ts7-lsp-wrapper.mjs"]
+
+[language-server.oxlint]
+command = "bunx"
+args = ["oxlint", "--lsp"]
 
 # Tailwind v4: no tailwind.config.js, the CSS entry file is src/styles/app.css.
 [language-server.tailwindcss-ls.config]

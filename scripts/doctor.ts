@@ -1,5 +1,7 @@
 // `bun run doctor`: loads every build-time dependency on its own and then the Vite config,
 // printing the REAL error. (Under `bunx --bun vite`, config-load failures are reported as just "undefined".)
+export {};
+
 const MODULES = ['vite', '@tailwindcss/vite', '@solidjs/vite-plugin', 'solid-js', '@solidjs/web', 'three'] as const;
 
 function describe(e: unknown): string {
@@ -10,8 +12,13 @@ function describe(e: unknown): string {
 let failed = false;
 for (const name of MODULES) {
   try {
-    const m: Record<string, unknown> = await import(name);
-    console.log(`ok    ${name}  (${Object.keys(m).length} exports, default: ${typeof m['default']})`);
+    const m: unknown = await import(name);
+    if (typeof m !== 'object' || m === null) {
+      console.log(`FAIL  ${name}  (module exports are not an object)`);
+      failed = true;
+      continue;
+    }
+    console.log(`ok    ${name}  (${Object.keys(m).length} exports, default: ${'default' in m ? typeof m.default : 'undefined'})`);
   } catch (e: unknown) {
     failed = true;
     console.log(`FAIL  ${name}\n${describe(e)}\n`);

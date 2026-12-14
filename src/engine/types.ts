@@ -27,7 +27,7 @@ export interface Control<Id extends string> {
 
 export type ParamValues = Readonly<Record<string, number>>;
 /** `{ a: number, b: number }` derived from the ids of a scene's controls. */
-export type ParamsOf<C extends readonly Control<string>[]> = { readonly [K in C[number]['id']]: number };
+export type ParamsOf<C extends readonly Control<string>[]> = Readonly<Record<C[number]['id'], number>>;
 
 export interface DrawArgs<P> {
   readonly t: number;

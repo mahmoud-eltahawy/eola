@@ -15,7 +15,7 @@ describe('markup', () => {
     expect(fmtAll('<code>[a b; c d]</code>')).toContain('--c:2');
   });
   test('plain code and unknown keys are left alone / reported', () => {
-    expect(fmtAll('<code>(a, c)</code>')).toBe('<code>(a, c)</code>');
+    expect(fmtAll('<code>(a, c)</code>').toString()).toBe('<code>(a, c)</code>');
     expect(unknownTerms('{{vector}} {{nope}}')).toEqual(['nope']);
   });
 });

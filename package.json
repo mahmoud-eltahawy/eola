@@ -11,7 +11,8 @@
     "build": "bun run typecheck && bunx --bun vite build --configLoader native",
     "preview": "bunx --bun vite preview --configLoader native",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint .",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "test": "bun test",
     "check": "bun run typecheck && bun run lint && bun test",
     "dev:node": "vite",
@@ -30,9 +31,9 @@
     "@tailwindcss/vite": "^4.1.0",
     "@types/bun": "latest",
     "@types/three": "^0.187.0",
-    "eslint": "^9.0.0",
-    "typescript": "^5.9.0",
-    "typescript-eslint": "^8.0.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "typescript": "^7.0.2",
     "vite": "^8.0.0"
   }
 }

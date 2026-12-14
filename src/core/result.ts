@@ -33,6 +33,6 @@ export async function tryAsync<T>(f: () => Promise<T>): Promise<Result<T, string
 
 /** Compile-time exhaustiveness check for `switch` over a union. */
 export function assertNever(x: never): never {
-  // eslint-disable-next-line no-restricted-syntax -- unreachable by construction
+  // oxlint-disable-next-line project/no-throw -- unreachable by construction
   throw new Error(`Unreachable: ${JSON.stringify(x)}`);
 }

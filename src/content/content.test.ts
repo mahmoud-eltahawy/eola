@@ -7,7 +7,7 @@ describe('content', () => {
   for (const entry of CURRICULUM.filter((c) => c.ready)) {
     test(`${entry.id}: loads, ids are unique, every {{term}} exists, glossary keys are real`, async () => {
       const r = await loadChapter(entry.id);
-      if (!r.ok) throw new Error(r.error); // eslint-disable-line no-restricted-syntax -- test assertion
+      if (!r.ok) throw new Error(r.error); // oxlint-disable-line project/no-throw -- test assertion
       const ch = r.value;
       const text = [ch.summary, ...ch.sections.map((s) => s.html), ...ch.glossary.map((g) => g[1]),
         ...ch.quiz.questions.flatMap((q) => [q.question, q.explanation, ...(q.kind === 'choice' ? q.answers : [])])];
