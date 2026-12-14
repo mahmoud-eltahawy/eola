@@ -1,5 +1,5 @@
 import type { ChapterId } from '~/core/chapterId';
-import { andThen, err, ok, tryAsync, type Result } from '~/core/result';
+import { andThen, err, tryAsync, type Result } from '~/core/result';
 import type { Chapter } from './types';
 
 export interface CurriculumEntry { readonly id: ChapterId; readonly title: string; readonly ready: boolean }
@@ -15,7 +15,9 @@ export const CURRICULUM: readonly CurriculumEntry[] = [
   { id: 'ch07', title: 'الفضاءات المجردة وSVD', ready: false },
 ];
 
-type Loader = () => Promise<{ readonly default: Chapter }>;
+/** A chapter chunk exports `build()`: it parses its markdown and returns the assembled chapter. */
+interface ChapterModule { readonly default: () => Result<Chapter, string> }
+type Loader = () => Promise<ChapterModule>;
 /** One lazy chunk per chapter. */
 const LOADERS: Readonly<Partial<Record<ChapterId, Loader>>> = {
   ch01: () => import('./ch01'),
@@ -27,5 +29,5 @@ export async function loadChapter(id: ChapterId): Promise<Result<Chapter, string
   const loader = LOADERS[id];
   if (loader === undefined) return err(`Chapter ${id} is not available yet`);
   const loaded = await tryAsync(loader);
-  return andThen(loaded, (m) => ok(m.default));
+  return andThen(loaded, (m) => m.default());
 }

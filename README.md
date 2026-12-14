@@ -13,8 +13,8 @@ bun run build
 | UI / layout | Solid 2.0 components, signals, async chapter loading (`<Loading>`) | `src/app` |
 | Canvas | three.js, render loop, camera, pointer input | `src/engine/stage.ts` (`Stage`) |
 | Scenes | typed `defineScene(...)` modules, pure functions of time | `src/content/chNN/scenes` |
-| Content | chapters = typed data (text, sections → scene objects, glossary, quiz) | `src/content/chNN` |
-| Core | `Result`, math, term dictionary, markup formatters | `src/core` |
+| Content | chapters = markdown (`lesson.md`, `quiz.md`, `glossary.md`) + a scene map, parsed and formatted at load | `src/content/chNN` |
+| Core | `Result`, math, term dictionary, markdown + LaTeX pipeline (`marked` + KaTeX) | `src/core` |
 | Styling | Tailwind CSS v4 (`@tailwindcss/vite`), theme tokens in `src/styles/app.css` | components + `src/app/ui.ts` |
 
 Solid never touches three.js and three.js never touches Solid: `Figure.tsx` creates a `Stage` and calls
@@ -26,7 +26,7 @@ Solid never touches three.js and three.js never touches Solid: `Figure.tsx` crea
 * Conditional styles go through exhaustive `switch` helpers (`answerClass`, `answerKeyClass` in `app/ui.ts`), so a new state is a compile error.
 * Conflicting utilities are never combined in one string (`BTN_GHOST` vs `BTN_SOLID`), because Tailwind decides precedence, not class order.
 * Authored lesson HTML (`innerHTML`) cannot carry per-element utilities: it sits inside `.rich`, a small `@layer components`
-  block in `app.css`. The term subtitles and matrix brackets emitted by `core/markup.ts` carry utility classes in their strings
+  block in `app.css`. The term subtitles emitted by `core/markup.ts` carry utility classes in their strings
   (Tailwind's scanner reads them).
 
 ## Animation playback
@@ -48,9 +48,50 @@ sliders are interactive and never lock; scenes you have already watched show the
 * A scene's sliders are typed from its declaration: `controls: [control('a', …)]` makes `params.a: number` (a typo is a compile error).
 * Glossary keys are `TermKey`s; `{{term}}` keys inside text are verified by `content.test.ts`.
 
+## Authoring content
+
+A chapter is three markdown files plus compiled scenes, all in `src/content/chNN/`. They are parsed by
+`content/parse.ts` and assembled by `content/assemble.ts`; a structural mistake fails the chapter load with a
+message instead of rendering something wrong. `{{term}}` / `{{term|inflected Arabic}}` is expanded everywhere
+(keys live in `core/terms.ts`).
+
+**`lesson.md`** — `#` chapter title, the preamble is the chapter summary, then one `##` section per block.
+The first line of a section is its scene directive:
+```md
+## المتجه كسهم
+<!-- scene: physics -->
+
+Prose in markdown, math in LaTeX: $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
+
+> [!TIP]
+> GitHub alerts become styled boxes (`TIP`, `NOTE`, `IMPORTANT`, `WARNING`, `CAUTION`).
+```
+The scene name must exist in the chapter's `index.ts` scene map (`<!-- scene: span -->` may repeat).
+
+**`quiz.md`** — an optional `<!-- threshold: 0.7 -->` line (default 0.7), then one `##` per question:
+the heading is the question, task-list items are the answers (exactly one `- [x]`), and the explanation is
+a `> [!NOTE]` blockquote after them. Add `<!-- type: boolean -->` under the heading for a true/false
+question (answers must be `صحيح` then `خطأ`):
+```md
+## ما مجموع $\begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 3 \\ -1 \end{pmatrix}$؟
+
+- [x] $\begin{pmatrix} 4 \\ 1 \end{pmatrix}$
+- [ ] $\begin{pmatrix} 4 \\ 3 \end{pmatrix}$
+
+> [!NOTE]
+> نجمع كل مركبة مع نظيرتها.
+```
+
+**`glossary.md`** — one `## {{term}}` heading per entry, the definition is the body (markdown).
+
+**Math** uses GitHub's syntax (`core/markdown.ts`): `$…$` or `` $`…`$ `` inline, `$$…$$` or a ```` ```math ```` fence
+for display. It is rendered by KaTeX, and a malformed expression fails the load. Matrices use `\begin{pmatrix} a & b \\ c & d \end{pmatrix}`;
+inline code is for literal text only. Textbook macros (`\R`, `\N`, `\span`, `\rank`, `\det`…) are predefined, and
+`\newcommand` works (but redefining a predefined name is an error). Arabic must stay outside math (or use `\text{}` sparingly).
+
 ## Adding a chapter
 1. `src/content/chNN/scenes/*.ts` with `defineScene({ id: 'chNN/name', … })`.
-2. `src/content/chNN/{index.ts,quiz.ts}` (copy `ch01`), reference scene objects in `sections`.
+2. `lesson.md`, `quiz.md`, `glossary.md` (copy `ch01`) and an `index.ts` exporting `build()`: a scene-name map and one `buildChapter({ id, label, lessonMd, quizMd, glossaryMd, scenes })` call.
 3. Register the lazy loader in `src/content/curriculum.ts` and flip `ready: true`.
 
 ## Not yet verified in the authoring environment (no network, no Bun)

@@ -33,8 +33,25 @@
 @layer components {
   .rich p { @apply mb-3; }
   .rich strong { @apply font-semibold text-white; }
+  .rich em { @apply italic; }
   .rich code { @apply rounded bg-white/7 px-1.5 font-mono text-[.9em] text-gold [direction:ltr] [unicode-bidi:isolate]; }
+  .rich h3 { @apply mt-6 mb-2 text-[19px] font-semibold text-white; }
+  .rich h4 { @apply mt-4 mb-1.5 text-[17px] font-semibold text-white; }
+  .rich ul { @apply mb-3 list-disc ps-5; }
+  .rich ol { @apply mb-3 list-decimal ps-5; }
+  .rich li { @apply mb-1; }
+  .rich a { @apply text-accent underline underline-offset-2 hover:text-accent-hover; }
+  .rich blockquote { @apply my-3 border-s-[3px] border-line ps-4 text-muted; }
+  .rich hr { @apply my-6 border-line; }
+  .rich pre { @apply mb-3 overflow-x-auto rounded-lg bg-black/40 p-3 font-mono text-[13px] text-fg [direction:ltr] [unicode-bidi:isolate]; }
+  .rich pre code { @apply bg-transparent p-0 text-[1em]; }
+  .rich del { @apply text-muted; }
   .rich .tip { @apply mt-3.5 rounded-lg border-s-[3px] border-accent bg-accent/8 px-4 py-2.5 text-[15px]; }
+  .rich .note { @apply mt-3.5 rounded-lg border-s-[3px] border-line bg-white/4 px-4 py-2.5 text-[15px] text-muted; }
+  .rich .warn { @apply mt-3.5 rounded-lg border-s-[3px] border-bad bg-bad/8 px-4 py-2.5 text-[15px]; }
+  .rich .tip > :last-child, .rich .note > :last-child, .rich .warn > :last-child { @apply mb-0; }
+  .math-inline { @apply inline-block align-middle [direction:ltr] [unicode-bidi:isolate]; }
+  .math-display { @apply my-3 overflow-x-auto [direction:ltr]; }
   .skip-pop { animation: skip-pop 180ms ease-out; }
   @media (prefers-reduced-motion: reduce) {
     .skip-pop { animation: none; }

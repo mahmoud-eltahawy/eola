@@ -22,9 +22,11 @@
   },
   "dependencies": {
     "@solidjs/web": "^2.0.0",
+    "katex": "^0.19.1",
+    "marked": "^18.4.1",
     "solid-js": "^2.0.0",
-    "three": "^0.187.0",
-    "tailwindcss": "^4.1.0"
+    "tailwindcss": "^4.1.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",

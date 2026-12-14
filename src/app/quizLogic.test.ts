@@ -1,12 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 import type { Quiz } from '~/content/types';
+import { mintHtml } from '~/core/markup';
 import { initialState, next, pick, prev, review, score } from './quizLogic';
 
 const QUIZ: Quiz = {
   passThreshold: 0.5,
   questions: [
-    { kind: 'choice', question: 'q1', answers: ['a', 'b'], correct: 1, explanation: '' },
-    { kind: 'boolean', question: 'q2', correct: true, explanation: '' },
+    { kind: 'choice', question: mintHtml('q1'), answers: [mintHtml('a'), mintHtml('b')], correct: 1, explanation: mintHtml('') },
+    { kind: 'boolean', question: mintHtml('q2'), correct: true, explanation: mintHtml('') },
   ],
 };
 

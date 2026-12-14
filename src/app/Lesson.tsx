@@ -2,7 +2,7 @@ import { For, onCleanup, Show } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { CURRICULUM } from '~/content/curriculum';
 import type { Chapter } from '~/content/types';
-import { fmtAll, termHtml } from '~/core/markup';
+import { termHtml } from '~/core/markup';
 import { BTN_BASE, BTN_GHOST, BTN_SOLID } from './ui';
 
 const SECTION = 'min-h-[48vh] py-[4vh] transition-opacity duration-300 md:min-h-[62vh] md:py-[6vh]';
@@ -39,14 +39,14 @@ export function Lesson(props: LessonProps): JSX.Element {
       <header class="pt-[8vh] pb-[4vh]">
         <div class="mb-2.5 text-[13px] tracking-[.14em] text-accent">{props.chapter.chapter}</div>
         <h1 class="mb-3.5 text-[clamp(28px,3.4vw,40px)] leading-snug font-semibold text-white">{props.chapter.title}</h1>
-        <p class="rich" innerHTML={fmtAll(props.chapter.summary)} />
+        <div class="rich" innerHTML={props.chapter.summary} />
       </header>
 
       <For each={props.chapter.sections}>
         {(s, i) => (
           <section data-index={i()} class={`${SECTION} ${props.active === i() ? 'opacity-100' : 'opacity-40'}`} ref={(el) => { io.observe(el); }}>
             <h2 class="mb-3 text-[22px] font-semibold text-white">{s.title}</h2>
-            <div class="rich" innerHTML={fmtAll(s.html)} />
+            <div class="rich" innerHTML={s.body} />
           </section>
         )}
       </For>
@@ -56,7 +56,7 @@ export function Lesson(props: LessonProps): JSX.Element {
           <summary class="cursor-pointer font-semibold text-accent">مصطلحات الفصل</summary>
           <dl>
             <For each={props.chapter.glossary}>
-              {(g) => (<><dt class="mt-2.5 font-semibold text-white" innerHTML={termHtml(g[0])} /><dd class="rich m-0 text-[15px]" innerHTML={fmtAll(g[1])} /></>)}
+              {(g) => (<><dt class="mt-2.5 font-semibold text-white" innerHTML={termHtml(g[0])} /><dd class="rich m-0 text-[15px]" innerHTML={g[1]} /></>)}
             </For>
           </dl>
         </details>

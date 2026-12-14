@@ -1,4 +1,5 @@
 import { assertNever } from '~/core/result';
+import { mintHtml, type Html } from '~/core/markup';
 import type { Question, Quiz } from '~/content/types';
 
 /** Pure quiz state machine (the UI is a thin view over it). */
@@ -8,10 +9,12 @@ export interface QuizState {
   readonly phase: 'asking' | 'results';
 }
 
-export function choicesOf(q: Question): readonly string[] {
+const BOOLEAN_LABELS: readonly [Html, Html] = [mintHtml('صحيح'), mintHtml('خطأ')];
+
+export function choicesOf(q: Question): readonly Html[] {
   switch (q.kind) {
     case 'choice': return q.answers;
-    case 'boolean': return ['صحيح', 'خطأ'];
+    case 'boolean': return BOOLEAN_LABELS;
     default: return assertNever(q);
   }
 }

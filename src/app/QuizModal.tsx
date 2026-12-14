@@ -1,7 +1,6 @@
 import { createMemo, createSignal, For, onCleanup, Show, untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import type { Quiz } from '~/content/types';
-import { fmtAll } from '~/core/markup';
 import { choicesOf, correctIndexOf, initialState, next, pick, prev, review, score, type QuizState } from './quizLogic';
 import { answerClass, answerIcon, answerKeyClass, BTN_BASE, BTN_GHOST, BTN_SOLID, type AnswerState } from './ui';
 
@@ -83,7 +82,7 @@ export function QuizModal(props: { readonly quiz: Quiz; readonly onClose: () => 
             {(q) => (
               <>
                 <div class="min-h-0 flex-1 overflow-y-auto px-4 py-[18px] md:px-6 md:py-[26px]">
-                  <div class="rich mb-5 text-[clamp(16px,2vw,18px)] leading-[1.75] font-medium" innerHTML={fmtAll(q().question)} />
+                  <div class="rich mb-5 text-[clamp(16px,2vw,18px)] leading-[1.75] font-medium" innerHTML={q().question} />
                   <div class="flex flex-col gap-2.5">
                     <For each={choicesOf(q())}>
                       {(text, i) => (
@@ -93,7 +92,7 @@ export function QuizModal(props: { readonly quiz: Quiz; readonly onClose: () => 
                           onClick={() => { setS((st) => pick(st, i())); }}
                         >
                           <span class={answerKeyClass(stateOf(i(), correctIndexOf(q())))}>{String.fromCharCode(65 + i())}</span>
-                          <span class="rich flex-1 text-start leading-[1.6]" innerHTML={fmtAll(text)} />
+                          <span class="rich flex-1 text-start leading-[1.6]" innerHTML={text} />
                           <span class="w-5 shrink-0 text-center text-lg leading-none font-bold">{answerIcon(stateOf(i(), correctIndexOf(q())))}</span>
                         </button>
                       )}
@@ -102,7 +101,7 @@ export function QuizModal(props: { readonly quiz: Quiz; readonly onClose: () => 
                   <Show when={picked() !== undefined}>
                     <div
                       class="rich mt-5 rounded-lg border-s-[3px] border-accent bg-accent/8 px-[18px] py-3.5 text-sm leading-[1.85] text-[#c9d3df]"
-                      innerHTML={fmtAll(q().explanation)}
+                      innerHTML={q().explanation}
                     />
                   </Show>
                 </div>
