@@ -13,8 +13,9 @@ bun run build
 | UI / layout | Solid 2.0 components, signals, async chapter loading (`<Loading>`) | `src/app` |
 | Canvas | three.js, render loop, camera, pointer input | `src/engine/stage.ts` (`Stage`) |
 | Scenes | typed `defineScene(...)` modules, pure functions of time | `src/content/chNN/scenes` |
-| Content | chapters = markdown (`lesson.md`, `quiz.md`, `glossary.md`) + a scene map, parsed and formatted at load | `src/content/chNN` |
-| Core | `Result`, math, term dictionary, markdown + LaTeX pipeline (`marked` + KaTeX) | `src/core` |
+| Content | chapters = markdown compiled to `compiled.ts` at build time + a scene map bound at load | `src/content/chNN` |
+| Core | `Result`, math, term dictionary, `Html` minting | `src/core` |
+| Authoring toolchain | markdown + LaTeX compiler (marked + MathJax), compile CLI and parsers | `scripts/content` |
 | Styling | Tailwind CSS v4 (`@tailwindcss/vite`), theme tokens in `src/styles/app.css` | components + `src/app/ui.ts` |
 
 Solid never touches three.js and three.js never touches Solid: `Figure.tsx` creates a `Stage` and calls
@@ -50,10 +51,13 @@ sliders are interactive and never lock; scenes you have already watched show the
 
 ## Authoring content
 
-A chapter is three markdown files plus compiled scenes, all in `src/content/chNN/`. They are parsed by
-`content/parse.ts` and assembled by `content/assemble.ts`; a structural mistake fails the chapter load with a
-message instead of rendering something wrong. `{{term}}` / `{{term|inflected Arabic}}` is expanded everywhere
-(keys live in `core/terms.ts`).
+A chapter is three markdown files plus compiled scenes, all in `src/content/chNN/`. Markdown is compiled at
+build time by `scripts/compile-content.ts` (marked + MathJax, devDependencies) into a committed
+`compiled.ts` per chapter; the app never ships a markdown or math engine. Run
+`bun run content:compile` after editing markdown (`bun run content:watch` recompiles on save while
+`bun run dev` serves), and `bun run check` fails if `compiled.ts` is stale. A structural mistake fails the
+compile with a message naming the file and section. `{{term}}` / `{{term|inflected Arabic}}` is expanded
+everywhere (keys live in `core/terms.ts`).
 
 **`lesson.md`** — `#` chapter title, the preamble is the chapter summary, then one `##` section per block.
 The first line of a section is its scene directive:
@@ -84,14 +88,16 @@ question (answers must be `صحيح` then `خطأ`):
 
 **`glossary.md`** — one `## {{term}}` heading per entry, the definition is the body (markdown).
 
-**Math** uses GitHub's syntax (`core/markdown.ts`): `$…$` or `` $`…`$ `` inline, `$$…$$` or a ```` ```math ```` fence
-for display. It is rendered by KaTeX, and a malformed expression fails the load. Matrices use `\begin{pmatrix} a & b \\ c & d \end{pmatrix}`;
-inline code is for literal text only. Textbook macros (`\R`, `\N`, `\span`, `\rank`, `\det`…) are predefined, and
-`\newcommand` works (but redefining a predefined name is an error). Arabic must stay outside math (or use `\text{}` sparingly).
+**Math** uses GitHub's syntax, rendered by MathJax (`scripts/content/markdown.ts`): `$…$` or `` $`…`$ ``
+inline, `$$…$$` or a ```` ```math ```` fence for display. Matrices use
+`\begin{pmatrix} a & b \\ c & d \end{pmatrix}` and rows must all have the same number of cells; inline code
+is for literal text only. Textbook macros (`\R`, `\N`, `\span`, `\rank`, `\proj`…) are predefined, and
+`\newcommand` works. Arabic must stay outside math (prose), and any TeX error fails the compile.
 
 ## Adding a chapter
 1. `src/content/chNN/scenes/*.ts` with `defineScene({ id: 'chNN/name', … })`.
-2. `lesson.md`, `quiz.md`, `glossary.md` (copy `ch01`) and an `index.ts` exporting `build()`: a scene-name map and one `buildChapter({ id, label, lessonMd, quizMd, glossaryMd, scenes })` call.
+2. `lesson.md`, `quiz.md`, `glossary.md` (copy `ch01`), then `bun run content:compile`, and an
+   `index.ts` binding `compiled.ts` to the scenes: `bindChapter(compiled, label, scenes)`.
 3. Register the lazy loader in `src/content/curriculum.ts` and flip `ready: true`.
 
 ## Not yet verified in the authoring environment (no network, no Bun)

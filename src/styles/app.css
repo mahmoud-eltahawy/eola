@@ -51,7 +51,8 @@
   .rich .warn { @apply mt-3.5 rounded-lg border-s-[3px] border-bad bg-bad/8 px-4 py-2.5 text-[15px]; }
   .rich .tip > :last-child, .rich .note > :last-child, .rich .warn > :last-child { @apply mb-0; }
   .math-inline { @apply inline-block align-middle [direction:ltr] [unicode-bidi:isolate]; }
-  .math-display { @apply my-3 overflow-x-auto [direction:ltr]; }
+  .math-display { @apply my-3 overflow-x-auto text-center [direction:ltr]; }
+  .math-display mjx-container { @apply max-w-full; }
   .skip-pop { animation: skip-pop 180ms ease-out; }
   @media (prefers-reduced-motion: reduce) {
     .skip-pop { animation: none; }

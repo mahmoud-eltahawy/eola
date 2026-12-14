@@ -7,8 +7,10 @@
     "bun": ">=1.2"
   },
   "scripts": {
-    "dev": "bunx --bun vite --configLoader native",
-    "build": "bun run typecheck && bunx --bun vite build --configLoader native",
+    "dev": "bun run content:compile && bunx --bun vite --configLoader native",
+    "build": "bun run content:compile && bun run typecheck && bunx --bun vite build --configLoader native",
+    "content:compile": "bun run scripts/compile-content.ts",
+    "content:watch": "bun run scripts/compile-content.ts --watch",
     "preview": "bunx --bun vite preview --configLoader native",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
@@ -22,8 +24,6 @@
   },
   "dependencies": {
     "@solidjs/web": "^2.0.0",
-    "katex": "^0.19.1",
-    "marked": "^18.4.1",
     "solid-js": "^2.0.0",
     "tailwindcss": "^4.1.0",
     "three": "^0.187.0"
@@ -33,6 +33,8 @@
     "@tailwindcss/vite": "^4.1.0",
     "@types/bun": "latest",
     "@types/three": "^0.187.0",
+    "marked": "^18.4.1",
+    "mathjax-full": "^3.2.1",
     "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.0.2009",
     "typescript": "^7.0.2",

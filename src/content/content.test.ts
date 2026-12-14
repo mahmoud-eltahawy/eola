@@ -1,7 +1,15 @@
 import { describe, expect, test } from 'bun:test';
+import type { ChapterId } from '~/core/chapterId';
 import { unknownTerms } from '~/core/markup';
 import { isTermKey } from '~/core/terms';
+import { compileChapterFromDisk } from '../../scripts/content/fromDisk';
+import ch01 from './ch01/compiled';
+import ch02 from './ch02/compiled';
+import ch03 from './ch03/compiled';
 import { CURRICULUM, loadChapter } from './curriculum';
+import type { CompiledChapter } from './types';
+
+const COMPILED: Readonly<Partial<Record<ChapterId, CompiledChapter>>> = { ch01, ch02, ch03 };
 
 describe('content', () => {
   for (const entry of CURRICULUM.filter((c) => c.ready)) {
@@ -16,6 +24,13 @@ describe('content', () => {
       const ids = ch.sections.map((s) => s.scene.id);
       expect(ids.every((id) => id.startsWith(`${ch.id}/`))).toBe(true);
       for (const q of ch.quiz.questions) if (q.kind === 'choice') expect(q.correct).toBeLessThan(q.answers.length);
+    });
+    test(`${entry.id}: compiled.ts is up to date with the markdown`, () => {
+      const fresh = compileChapterFromDisk(entry.id);
+      if (!fresh.ok) throw new Error(fresh.error); // oxlint-disable-line project/no-throw -- test assertion
+      const committed = COMPILED[entry.id];
+      if (committed === undefined) throw new Error(`missing compiled data for ${entry.id}`); // oxlint-disable-line project/no-throw -- test assertion
+      expect(fresh.value).toEqual(committed);
     });
   }
 });

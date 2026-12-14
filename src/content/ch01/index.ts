@@ -1,10 +1,8 @@
 import type { Result } from '~/core/result';
 import type { Scene } from '~/engine/types';
-import { buildChapter } from '../assemble';
+import { bindChapter } from '../assemble';
 import type { Chapter } from '../types';
-import glossaryMd from './glossary.md?raw';
-import lessonMd from './lesson.md?raw';
-import quizMd from './quiz.md?raw';
+import compiled from './compiled';
 import addition from './scenes/addition';
 import coords from './scenes/coords';
 import cs from './scenes/cs';
@@ -19,7 +17,7 @@ const SCENES: Readonly<Record<string, Scene>> = {
   physics, cs, math, coords, threeD, numberLine, addition, scaling,
 };
 
-/** The chapter chunk's entry point: assemble from markdown at load time. */
+/** The chapter chunk's entry point: bind the compiled markdown to its scenes. */
 export default function build(): Result<Chapter, string> {
-  return buildChapter({ id: 'ch01', label: 'الفصل الأول', lessonMd, quizMd, glossaryMd, scenes: SCENES });
+  return bindChapter(compiled, 'الفصل الأول', SCENES);
 }

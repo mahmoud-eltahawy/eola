@@ -32,6 +32,8 @@ function ChapterView(props: { readonly chapter: Chapter }): JSX.Element {
           onQuiz={() => { setQuizOpen(true); }}
         />
       </main>
+      {/* Glyph definitions the chapter's math <use> elements refer to. */}
+      <div class="pointer-events-none absolute h-0 w-0 overflow-hidden" aria-hidden="true" innerHTML={props.chapter.mathFontCache} />
       <Show when={quizOpen()}>
         <QuizModal quiz={props.chapter.quiz} onClose={() => { setQuizOpen(false); }} />
       </Show>

@@ -193,6 +193,29 @@ export function parseQuizMd(md: string): Result<QuizPart, string> {
   return ok({ passThreshold, questions });
 }
 
+// ---- matrix lint ------------------------------------------------------------------------------
+
+/** Matrix-like environments whose rows must all have the same number of `&`-separated cells. */
+const MATRIX_ENV_RE = /\\begin\{(pmatrix|bmatrix|Bmatrix|vmatrix|Vmatrix|smallmatrix|array)\}(\{[^}]*\})?([\s\S]*?)\\end\{\1\}/g;
+
+/** A ragged row (e.g. `\begin{pmatrix} a & b \\ c \end{pmatrix}`) renders silently misaligned, so it is an error. */
+export function matrixShapeErrors(raw: string): readonly string[] {
+  const errors: string[] = [];
+  for (const m of raw.matchAll(MATRIX_ENV_RE)) {
+    const rows = (m[3] ?? '')
+      .split(/\\\\/)
+      .map((r) => r.replace(/\\hline/g, '').replace(/^\[[^\]]*\]/, '').trim())
+      .filter((r) => r !== '');
+    const counts = rows.map((r) => r.split('&').length);
+    const expected = counts[0];
+    const bad = counts.findIndex((c) => c !== expected);
+    if (expected !== undefined && bad >= 0) {
+      errors.push(`matrix row ${bad + 1} has ${counts[bad] ?? 0} columns, expected ${expected}: ${m[0]}`);
+    }
+  }
+  return errors;
+}
+
 // ---- glossary.md ------------------------------------------------------------------------------
 
 export function parseGlossaryMd(md: string): Result<readonly (readonly [TermKey, string])[], string> {

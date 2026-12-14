@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { parseGlossaryMd, parseLesson, parseQuizMd } from './parse';
+import { matrixShapeErrors, parseGlossaryMd, parseLesson, parseQuizMd } from './parse';
 
 describe('parseLesson', () => {
   test('title, preamble summary and scene-bound sections', () => {
@@ -65,6 +65,15 @@ describe('parseQuizMd', () => {
     expect(parseQuizMd('## س؟\n\n- [x] أ\n- [ ] ب\n').ok).toBe(false);
     expect(parseQuizMd('## س؟\n<!-- type: boolean -->\n\n- [x] نعم\n- [ ] لا\n\n> [!NOTE]\n> ش.\n').ok).toBe(false);
     expect(parseQuizMd('<!-- threshold: 2 -->\n\n## س؟\n\n- [x] أ\n- [ ] ب\n\n> [!NOTE]\n> ش.\n').ok).toBe(false);
+  });
+});
+
+describe('matrixShapeErrors', () => {
+  test('ragged rows are reported, rectangular ones are not', () => {
+    expect(matrixShapeErrors('$\\begin{pmatrix} a & b \\\\ c \\end{pmatrix}$').length).toBe(1);
+    expect(matrixShapeErrors('$\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$')).toEqual([]);
+    expect(matrixShapeErrors('$\\begin{pmatrix} a & b & c \\\\ d & e & f \\\\ g & h & i \\end{pmatrix}$')).toEqual([]);
+    expect(matrixShapeErrors('$\\begin{array}{c|c} a & b \\\\ c & d \\end{array}$')).toEqual([]);
   });
 });
 

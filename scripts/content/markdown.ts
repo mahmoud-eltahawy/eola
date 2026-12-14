@@ -1,49 +1,73 @@
-import katex from 'katex';
 import { marked, type RendererThis, type Token, type TokenizerAndRendererExtension, type TokenizerThis, type Tokens } from 'marked';
-import { expandTerms, mintHtml, type Html } from './markup';
-import { err, ok, type Result } from './result';
+import { mathjax } from 'mathjax-full/js/mathjax.js';
+import type { LiteDocument } from 'mathjax-full/js/adaptors/lite/Document.js';
+import { LiteElement } from 'mathjax-full/js/adaptors/lite/Element.js';
+import type { LiteText } from 'mathjax-full/js/adaptors/lite/Text.js';
+import { liteAdaptor } from 'mathjax-full/js/adaptors/liteAdaptor.js';
+import { RegisterHTMLHandler } from 'mathjax-full/js/handlers/html.js';
+import { AllPackages } from 'mathjax-full/js/input/tex/AllPackages.js';
+import { TeX } from 'mathjax-full/js/input/tex.js';
+import { SVG } from 'mathjax-full/js/output/svg.js';
+import { expandTerms, mintHtml, type Html } from '~/core/markup';
+import { err, ok, type Result } from '~/core/result';
 
 /**
- * Markdown (GFM, as GitHub renders it) with LaTeX math, then the project's `{{term}}` expansion.
- * Errors are values: a malformed expression fails the chapter load instead of rendering garbage.
+ * Compile-time markdown (GFM, as GitHub renders it) with LaTeX math, then the project's `{{term}}`
+ * expansion. Compiled by the content CLI: markdown and the math engine never reach the app bundle.
  */
 
-/** Textbook shorthands available in every expression (authors can still use `\newcommand`). */
+/** Textbook shorthands available in every expression (macro names are written without the backslash). */
 const MACROS: Readonly<Record<string, string>> = {
-  '\\R': '\\mathbb{R}',
-  '\\N': '\\mathbb{N}',
-  '\\Z': '\\mathbb{Z}',
-  '\\Q': '\\mathbb{Q}',
-  '\\C': '\\mathbb{C}',
-  '\\span': '\\operatorname{span}',
-  '\\rank': '\\operatorname{rank}',
-  '\\nullspace': '\\operatorname{null}',
-  '\\colspace': '\\operatorname{col}',
-  '\\rowspace': '\\operatorname{row}',
-  '\\proj': '\\operatorname{proj}',
-  // mathtools' \prescript{sup}{sub}{base}, approximated (KaTeX does not ship it).
-  '\\prescript': '{}^{#1}_{#2}#3',
+  R: '\\mathbb{R}',
+  N: '\\mathbb{N}',
+  Z: '\\mathbb{Z}',
+  Q: '\\mathbb{Q}',
+  C: '\\mathbb{C}',
+  span: '\\operatorname{span}',
+  rank: '\\operatorname{rank}',
+  nullspace: '\\operatorname{null}',
+  colspace: '\\operatorname{col}',
+  rowspace: '\\operatorname{row}',
+  proj: '\\operatorname{proj}',
 };
 
-/** First KaTeX failure of the current parse (parses are synchronous, so one slot is enough). */
-let mathError: string | undefined;
+/** GitHub's TeX surface minus the packages that hide errors or allow raw HTML / extension loading. */
+const PACKAGES: readonly string[] =
+  AllPackages.filter((p) => !['noundefined', 'noerrors', 'html', 'require'].includes(p));
 
-function renderMath(tex: string, display: boolean): string {
-  if (mathError !== undefined) return '';
-  try {
-    // A fresh macro object per expression: \newcommand definitions must not leak into later equations.
-    return katex.renderToString(tex, {
-      displayMode: display,
-      throwOnError: true,
-      strict: 'error',
-      trust: false,
-      macros: { ...MACROS },
-    });
-  } catch (e: unknown) {
-    const message = e instanceof Error ? e.message.split('\n')[0] ?? e.message : String(e);
-    mathError = message;
-    return '';
-  }
+const adaptor = liteAdaptor();
+RegisterHTMLHandler(adaptor);
+
+/** One MathJax document per chapter, so the SVG font cache only holds glyphs that chapter uses. */
+export interface MathRenderer {
+  /** SVG for `tex` ('' after a failure; see `failure`). */
+  readonly render: (tex: string, display: boolean) => string;
+  /** Hidden `<svg>` block that must be in the DOM for the formulas' `<use>` glyphs to resolve. */
+  readonly fontCache: () => string;
+  readonly failure: () => string | undefined;
+}
+
+export function createMathRenderer(): MathRenderer {
+  const tex = new TeX<LiteElement, LiteText, LiteDocument>({ packages: { '[+]': PACKAGES }, macros: { ...MACROS } });
+  const svg = new SVG<LiteElement, LiteText, LiteDocument>({ fontCache: 'global' });
+  const doc = mathjax.document('', { InputJax: tex, OutputJax: svg });
+  let failure: string | undefined;
+  return {
+    render: (source, display) => {
+      if (failure !== undefined) return '';
+      // MathJax's document() is typed with `any`; contain it as `unknown` and narrow with the real class.
+      const node: unknown = doc.convert(source, { display });
+      const html = node instanceof LiteElement ? adaptor.outerHTML(node) : '';
+      const bad = /data-mml-node="merror" data-mjx-error="([^"]*)"/.exec(html);
+      if (bad !== null) {
+        failure = bad[1] ?? 'invalid math';
+        return '';
+      }
+      return html;
+    },
+    fontCache: () => `<svg id="MJX-SVG-global-cache" style="display: none">${adaptor.outerHTML(svg.fontCache.getCache())}</svg>`,
+    failure: () => failure,
+  };
 }
 
 // ---- math tokens: $...$, $`...`$, $$...$$ and ```math fences ------------------------------------
@@ -118,9 +142,12 @@ function blockMath(this: TokenizerThis, src: string): Tokens.Generic | undefined
   return found === undefined ? undefined : { type: 'math', raw: found.raw, text: found.text, display: true };
 }
 
+/** The renderer shared by every parse in this process (parses are synchronous). */
+let currentMath: MathRenderer | undefined;
+
 function renderMathToken(this: RendererThis, token: Tokens.Generic): string | false {
-  if (!isMathToken(token)) return false;
-  const out = renderMath(token.text, token.display);
+  if (!isMathToken(token) || currentMath === undefined) return false;
+  const out = currentMath.render(token.text, token.display);
   return token.display ? `<div class="math-display">${out}</div>` : `<span class="math-inline">${out}</span>`;
 }
 
@@ -179,20 +206,18 @@ const EXTENSIONS: readonly TokenizerAndRendererExtension[] = [
 
 marked.use({ gfm: true, extensions: [...EXTENSIONS] });
 
-/** Current KaTeX failure (a function call, so TS does not assume the parse could not have set it). */
-const mathFailure = (): string | undefined => mathError;
-
-function format(raw: string, parse: (md: string) => string): Result<Html, string> {
-  mathError = undefined;
+function format(raw: string, parse: (md: string) => string, math: MathRenderer): Result<Html, string> {
+  currentMath = math;
   const html = parse(raw);
-  const failure = mathFailure();
+  const failure = math.failure();
+  currentMath = undefined;
   return failure === undefined ? ok(mintHtml(expandTerms(html))) : err(`invalid math: ${failure}`);
 }
 
 /** Block markdown -> trusted HTML (paragraphs, lists, math, alerts, …). */
-export const fmtMarkdown = (raw: string): Result<Html, string> =>
-  format(raw, (md) => marked.parse(md, { async: false, gfm: true }));
+export const fmtMarkdown = (raw: string, math: MathRenderer): Result<Html, string> =>
+  format(raw, (md) => marked.parse(md, { async: false, gfm: true }), math);
 
 /** Inline markdown -> trusted HTML (no wrapping `<p>`; for titles, questions and answers). */
-export const fmtInline = (raw: string): Result<Html, string> =>
-  format(raw, (md) => marked.parseInline(md, { async: false, gfm: true }));
+export const fmtInline = (raw: string, math: MathRenderer): Result<Html, string> =>
+  format(raw, (md) => marked.parseInline(md, { async: false, gfm: true }), math);
