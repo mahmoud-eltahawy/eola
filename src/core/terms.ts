@@ -41,6 +41,28 @@ export const TERMS = {
   matVec: ['ضرب مصفوفة في متجه', 'Matrix–vector product'],
   image: ['صورة التحويل', 'Image'],
   composition: ['تركيب التحويلات', 'Composition'],
+  // chapters 4+ (univ)
+  inverse: ['المعكوس', 'Inverse'],
+  columnSpace: ['فضاء الأعمدة', 'Column space'],
+  nullSpace: ['فضاء العدم', 'Null space'],
+  rank: ['الرتبة', 'Rank'],
+  identityMatrix: ['المصفوفة المحايدة', 'Identity matrix'],
+  linearSystem: ['النظام الخطي', 'Linear system'],
+  dotProduct: ['الضرب القياسي', 'Dot product'],
+  crossProduct: ['الضرب الاتجاهي', 'Cross product'],
+  projection: ['الإسقاط', 'Projection'],
+  orthogonal: ['متعامد', 'Orthogonal'],
+  eigenvector: ['المتجه الذاتي', 'Eigenvector'],
+  eigenvalue: ['القيمة الذاتية', 'Eigenvalue'],
+  trace: ['الأثر', 'Trace'],
+  characteristicPoly: ['كثيرة الحدود المميزة', 'Characteristic polynomial'],
+  diagonalMatrix: ['المصفوفة القطرية', 'Diagonal matrix'],
+  vectorSpace: ['الفضاء المتجهي', 'Vector space'],
+  subspace: ['الفضاء الجزئي', 'Subspace'],
+  singularValue: ['القيمة الفردية', 'Singular value'],
+  polynomial: ['كثيرة الحدود', 'Polynomial'],
+  ellipse: ['القطع الناقص', 'Ellipse'],
+  orthonormal: ['أساس متعامد وحدوي', 'Orthonormal basis'],
 } as const satisfies Readonly<Record<string, readonly [ar: string, en: string]>>;
 
 export type TermKey = keyof typeof TERMS;

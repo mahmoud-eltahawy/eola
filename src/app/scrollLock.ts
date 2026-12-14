@@ -4,9 +4,15 @@ import { clamp } from '~/core/math';
  * Freeze / release page scrolling. The window itself scrolls, so `overflow-hidden` on <html> is enough
  * (the scrollbar gutter is reserved in app.css, so the layout does not jump).
  */
+let lockedNow = false;
+
 export function setScrollLocked(locked: boolean): void {
+  lockedNow = locked;
   document.documentElement.classList.toggle('overflow-hidden', locked);
 }
+
+/** True while the page is locked (a playing animation or a pending checkpoint). */
+export const isScrollLocked = (): boolean => lockedNow;
 
 /** Longest rubber-band travel in pixels. */
 export const MAX_BAND = 56;

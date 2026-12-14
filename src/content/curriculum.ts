@@ -9,10 +9,10 @@ export const CURRICULUM: readonly CurriculumEntry[] = [
   { id: 'ch01', title: 'المتجهات', ready: true },
   { id: 'ch02', title: 'التركيبات الخطية والأساس', ready: true },
   { id: 'ch03', title: 'المصفوفات والتحويلات', ready: true },
-  { id: 'ch04', title: 'المعادلات والمصفوفة العكسية', ready: false },
-  { id: 'ch05', title: 'الضرب القياسي والاتجاهي', ready: false },
-  { id: 'ch06', title: 'القيم والمتجهات الذاتية', ready: false },
-  { id: 'ch07', title: 'الفضاءات المجردة وSVD', ready: false },
+  { id: 'ch04', title: 'المعادلات والمصفوفة العكسية', ready: true },
+  { id: 'ch05', title: 'الضرب القياسي والاتجاهي', ready: true },
+  { id: 'ch06', title: 'القيم والمتجهات الذاتية', ready: true },
+  { id: 'ch07', title: 'الفضاءات المجردة وSVD', ready: true },
 ];
 
 /** A chapter chunk exports `build()`: it parses its markdown and returns the assembled chapter. */
@@ -23,6 +23,10 @@ const LOADERS: Readonly<Partial<Record<ChapterId, Loader>>> = {
   ch01: () => import('./ch01'),
   ch02: () => import('./ch02'),
   ch03: () => import('./ch03'),
+  ch04: () => import('./ch04'),
+  ch05: () => import('./ch05'),
+  ch06: () => import('./ch06'),
+  ch07: () => import('./ch07'),
 };
 
 export async function loadChapter(id: ChapterId): Promise<Result<Chapter, string>> {

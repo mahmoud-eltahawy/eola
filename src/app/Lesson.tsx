@@ -3,6 +3,7 @@ import type { JSX } from '@solidjs/web';
 import { CURRICULUM } from '~/content/curriculum';
 import type { Chapter } from '~/content/types';
 import { termHtml } from '~/core/markup';
+import { isScrollLocked } from './scrollLock';
 import { BTN_BASE, BTN_GHOST, BTN_SOLID } from './ui';
 
 const SECTION = 'min-h-[48vh] py-[4vh] transition-opacity duration-300 md:min-h-[62vh] md:py-[6vh]';
@@ -21,6 +22,8 @@ export function Lesson(props: LessonProps): JSX.Element {
   // The section crossing the middle of the viewport drives the figure.
   const io = new IntersectionObserver(
     (entries) => {
+      // While scrolling is locked, layout shifts (checkpoint cards appearing) must not switch sections.
+      if (isScrollLocked()) return;
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         const i = Number(e.target.getAttribute('data-index'));

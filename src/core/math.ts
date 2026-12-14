@@ -7,6 +7,19 @@ export const easeInOutCubic = (t: number): number => (t < 0.5 ? 4 * t * t * t : 
 
 /** 2×2 matrix [a, b, c, d] = [[a, b], [c, d]]; î ↦ (a, c), ĵ ↦ (b, d). */
 export type Mat2 = readonly [a: number, b: number, c: number, d: number];
+export type Vec3 = readonly [x: number, y: number, z: number];
+/** Dot product (works for any equal-length pair, including tuples with an optional third entry). */
+export const dot = (a: readonly (number | undefined)[], b: readonly (number | undefined)[]): number => {
+  let sum = 0;
+  for (const [i, v] of a.entries()) sum += (v ?? 0) * (b[i] ?? 0);
+  return sum;
+};
+/** 3D cross product (right-handed): u × v is perpendicular to both. */
+export const cross3 = (u: Vec3, v: Vec3): Vec3 => [
+  u[1] * v[2] - u[2] * v[1],
+  u[2] * v[0] - u[0] * v[2],
+  u[0] * v[1] - u[1] * v[0],
+];
 export const IDENTITY: Mat2 = [1, 0, 0, 1];
 export const det = (m: Mat2): number => m[0] * m[3] - m[1] * m[2];
 export const applyMat = (m: Mat2, x: number, y: number): readonly [number, number] => [m[0] * x + m[1] * y, m[2] * x + m[3] * y];

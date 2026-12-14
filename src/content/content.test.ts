@@ -6,10 +6,14 @@ import { compileChapterFromDisk } from '../../scripts/content/fromDisk';
 import ch01 from './ch01/compiled';
 import ch02 from './ch02/compiled';
 import ch03 from './ch03/compiled';
+import ch04 from './ch04/compiled';
+import ch05 from './ch05/compiled';
+import ch06 from './ch06/compiled';
+import ch07 from './ch07/compiled';
 import { CURRICULUM, loadChapter } from './curriculum';
 import type { CompiledChapter } from './types';
 
-const COMPILED: Readonly<Partial<Record<ChapterId, CompiledChapter>>> = { ch01, ch02, ch03 };
+const COMPILED: Readonly<Partial<Record<ChapterId, CompiledChapter>>> = { ch01, ch02, ch03, ch04, ch05, ch06, ch07 };
 
 describe('content', () => {
   for (const entry of CURRICULUM.filter((c) => c.ready)) {
