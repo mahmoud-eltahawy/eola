@@ -52,8 +52,8 @@ question, 3+ task-list answers (exactly one `- [x]`) and a `> [!NOTE]` explanati
 
 The gate is hard: while the confirmation or question is pending, scrolling stays locked (the rubber band bounces
 and pulses the card). Passed checkpoints are remembered per session (`app/state.ts`). Scenes with sliders are
-"hands-on" and optional: they never lock and never gate. The red skip button only finishes the animation; it does
-not bypass the checkpoint.
+"hands-on": explore freely with the sliders, then the same checkpoint gate applies. The red skip button only
+finishes the animation; it does not bypass the checkpoint.
 
 ## Strictness ("Rust style")
 * `tsconfig`: `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noPropertyAccessFromIndexSignature`,

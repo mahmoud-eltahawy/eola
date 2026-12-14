@@ -26,6 +26,7 @@ describe('content', () => {
       for (const q of ch.quiz.questions) if (q.kind === 'choice') expect(q.correct).toBeLessThan(q.answers.length);
       for (const s of ch.sections) {
         const cp = s.checkpoint;
+        expect(cp).toBeDefined();
         if (cp !== undefined) expect(cp.correct).toBeLessThan(cp.answers.length);
       }
     });
