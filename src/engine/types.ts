@@ -35,11 +35,6 @@ export interface DrawArgs<P> {
   readonly params: P;
 }
 
-/** A hands-on goal for a section checkpoint: passes when the (slider) parameters satisfy it. */
-export interface Task {
-  readonly goal: (params: ParamValues) => boolean;
-}
-
 /** A scene with its parameter type erased (what the stage and the UI see). */
 export interface Scene {
   readonly id: string;
@@ -47,7 +42,5 @@ export interface Scene {
   readonly duration: number;
   readonly camera: CameraKind;
   readonly controls: readonly Control<string>[];
-  /** Present when the scene is built for a "task" checkpoint (see `lesson.md` `<!-- check: task -->`). */
-  readonly task?: Task;
   readonly draw: (g: G, args: DrawArgs<ParamValues>) => void;
 }

@@ -86,15 +86,13 @@ export function takeDirective(body: string): { readonly directive: Directive | u
 
 // ---- lesson.md --------------------------------------------------------------------------------
 
-export type CheckpointPart =
-  | {
-      readonly kind: 'question';
-      readonly question: string;
-      readonly answers: readonly string[];
-      readonly correct: number;
-      readonly explanation: string;
-    }
-  | { readonly kind: 'task'; readonly prompt: string };
+export interface CheckpointPart {
+  readonly kind: 'question';
+  readonly question: string;
+  readonly answers: readonly string[];
+  readonly correct: number;
+  readonly explanation: string;
+}
 
 export interface LessonSectionPart {
   readonly title: string;
@@ -141,25 +139,31 @@ function parseAnswersAndNote(body: string, where: string): Result<AnswersAndNote
   return ok({ answers, note: note.join('\n').trim() });
 }
 
-const CHECK_LINE = /^<!-- check: (question|task) -->$/;
+const CHECK_ANY = /^<!-- check: (.*) -->$/;
 
-/** Split a section body at its `<!-- check: question|task -->` marker. */
-function splitCheck(body: string): { readonly body: string; readonly kind: 'question' | 'task' | undefined; readonly source: string } {
+/** Split a section body at its `<!-- check: question -->` marker (and flag any other `check` value). */
+function splitCheck(body: string): {
+  readonly body: string;
+  readonly checked: boolean;
+  readonly source: string;
+  readonly bad: string | undefined;
+} {
   const lines = body.split('\n');
-  const at = lines.findIndex((l) => CHECK_LINE.test(l.trim()));
-  if (at < 0) return { body: body.trim(), kind: undefined, source: '' };
-  const kind = /^<!-- check: (question|task) -->$/.exec((lines[at] ?? '').trim())?.[1];
+  const at = lines.findIndex((l) => CHECK_ANY.test(l.trim()));
+  if (at < 0) return { body: body.trim(), checked: false, source: '', bad: undefined };
+  const value = CHECK_ANY.exec((lines[at] ?? '').trim())?.[1] ?? '';
+  if (value !== 'question') {
+    return { body: lines.slice(0, at).join('\n').trim(), checked: false, source: '', bad: value };
+  }
   return {
     body: lines.slice(0, at).join('\n').trim(),
-    kind: kind === 'task' ? 'task' : 'question',
+    checked: true,
     source: lines.slice(at + 1).join('\n').trim(),
+    bad: undefined,
   };
 }
 
-function parseCheckpoint(kind: 'question' | 'task', source: string, where: string): Result<CheckpointPart, string> {
-  if (kind === 'task') {
-    return source === '' ? err(`${where}: a task checkpoint needs a prompt line`) : ok({ kind: 'task', prompt: source });
-  }
+function parseCheckpoint(source: string, where: string): Result<CheckpointPart, string> {
   const lines = source.split('\n');
   const firstAnswer = lines.findIndex((l) => /^\s*[-*] \[( |x|X)\] /.test(l));
   if (firstAnswer < 0) return err(`${where}: a question checkpoint needs "- [ ]" answers`);
@@ -193,9 +197,10 @@ export function parseLesson(md: string): Result<LessonPart, string> {
     if (directive === undefined) return err(`${where} is missing <!-- scene: name -->`);
     if (directive.key !== 'scene') return err(`${where}: unknown directive "${directive.key}" (only "scene")`);
     if (directive.value === '') return err(`${where}: empty scene name`);
-    const { body, kind, source } = splitCheck(rawBody);
+    const { body, checked, source, bad } = splitCheck(rawBody);
+    if (bad !== undefined) return err(`${where}: unknown check "${bad}" (only "question")`);
     if (body === '') return err(`${where} has no text`);
-    const checkpoint = kind === undefined ? undefined : parseCheckpoint(kind, source, `${where} checkpoint`);
+    const checkpoint = checked ? parseCheckpoint(source, `${where} checkpoint`) : undefined;
     if (checkpoint !== undefined && !checkpoint.ok) return err(checkpoint.error);
     sections.push({
       title: block.heading,

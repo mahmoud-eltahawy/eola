@@ -34,10 +34,9 @@ describe('parseLesson', () => {  test('title, preamble summary and scene-bound s
       expect(cp.answers.length).toBe(3);
     }
   });
-  test('a task checkpoint carries its prompt', () => {
+  test('only <!-- check: question --> is a checkpoint marker', () => {
     const r = parseLesson('# ع\n\n## أ\n<!-- scene: x -->\n\nنص\n\n<!-- check: task -->\nحرّك المنزلقات.\n');
-    expect(r.ok).toBe(true);
-    if (r.ok) expect(r.value.sections[0]?.checkpoint).toEqual({ kind: 'task', prompt: 'حرّك المنزلقات.' });
+    expect(r.ok).toBe(false);
   });
   test('broken checkpoints are errors', () => {
     const withCheck = (check: string): string => `# ع\n\n## أ\n<!-- scene: x -->\n\nنص\n\n${check}`;
@@ -47,8 +46,8 @@ describe('parseLesson', () => {  test('title, preamble summary and scene-bound s
     expect(parseLesson(withCheck('<!-- check: question -->\nس؟\n\n- [x] 1\n- [x] 2\n- [ ] 3\n\n> [!NOTE]\n> ش.\n')).ok).toBe(false);
     // no explanation
     expect(parseLesson(withCheck('<!-- check: question -->\nس؟\n\n- [ ] 1\n- [x] 2\n- [ ] 3\n')).ok).toBe(false);
-    // empty task prompt
-    expect(parseLesson(withCheck('<!-- check: task -->\n')).ok).toBe(false);
+    // no question text
+    expect(parseLesson(withCheck('<!-- check: question -->\n- [ ] 1\n- [x] 2\n- [ ] 3\n\n> [!NOTE]\n> ش.\n')).ok).toBe(false);
   });
 });
 

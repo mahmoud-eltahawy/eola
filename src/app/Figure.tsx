@@ -1,14 +1,14 @@
 import { createEffect, createSignal, For, onCleanup, Show } from 'solid-js';
-import type { JSX } from '@solidjs/web';
+import { Portal, type JSX } from '@solidjs/web';
 import type { StageStatus } from '~/engine/clock';
 import { Stage } from '~/engine/stage';
-import type { ParamValues, Scene } from '~/engine/types';
-import type { Checkpoint, QuestionCheckpoint, Section, TaskCheckpoint } from '~/content/types';
+import type { Scene } from '~/engine/types';
+import type { Checkpoint, Section } from '~/content/types';
 import { setScrollLocked, watchScrollAttempts } from './scrollLock';
 import { setParam, valuesFor } from './state';
-import { answerClass, statusLabel, type AnswerState } from './ui';
+import { answerClass, statusLabel } from './ui';
 
-function Controls(props: { readonly scene: Scene; readonly onChange: (params: ParamValues) => void }): JSX.Element {
+function Controls(props: { readonly scene: Scene }): JSX.Element {
   return (
     <Show when={props.scene.controls.length > 0}>
       <div class="absolute inset-x-3 bottom-3 z-[8] grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-x-4 gap-y-1.5 rounded-xl bg-black/75 px-3.5 py-2.5 text-[13px] text-muted backdrop-blur-md [direction:ltr]">
@@ -25,13 +25,7 @@ function Controls(props: { readonly scene: Scene; readonly onChange: (params: Pa
                   max={c.max}
                   step={c.step}
                   value={value()}
-                  onInput={(e) => {
-                    const v = e.currentTarget.valueAsNumber;
-                    // Read before writing: signal writes inside this event only land at batch end.
-                    const next = { ...valuesFor(props.scene), [c.id]: v };
-                    setParam(props.scene.id, c.id, v);
-                    props.onChange(next);
-                  }}
+                  onInput={(e) => { setParam(props.scene.id, c.id, e.currentTarget.valueAsNumber); }}
                 />
                 <output class="min-w-[2.2em] text-end font-mono text-accent">{value()}</output>
               </label>
@@ -47,7 +41,13 @@ interface FigureProps {
   readonly section: Section | undefined;
   readonly checkpointPassed: boolean;
   readonly onCheckpointPassed: () => void;
+  /** Called after a checkpoint passes: the app moves to the next section. */
+  readonly onAdvance: () => void;
+  /** Text-column element of the active section: the checkpoint card renders there, not on the canvas. */
+  readonly checkpointHost: () => HTMLElement | undefined;
 }
+
+type CheckPhase = 'idle' | 'confirm' | 'task';
 
 /** Sticky figure: Solid owns the markup, the `Stage` (three.js) owns the pixels. */
 export function Figure(props: FigureProps): JSX.Element {
@@ -55,8 +55,8 @@ export function Figure(props: FigureProps): JSX.Element {
   const [error, setError] = createSignal<string | undefined>(undefined);
   const [status, setStatus] = createSignal<StageStatus>({ phase: 'finished', fraction: 1 });
   const [skipVisible, setSkipVisible] = createSignal(false);
-  const [revealed, setRevealed] = createSignal(false);
-  const [wrongPick, setWrongPick] = createSignal<number | undefined>(undefined);
+  const [phase, setPhase] = createSignal<CheckPhase>('idle');
+  const [failedOnce, setFailedOnce] = createSignal(false);
   const [nudge, setNudge] = createSignal(false);
   const [passedFlash, setPassedFlash] = createSignal(false);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -68,23 +68,13 @@ export function Figure(props: FigureProps): JSX.Element {
   // event handler must never read a signal back after writing it.
   let locked = false;
   let playing = false;
-  let revealedNow = false;
+  let phaseNow: CheckPhase = 'idle';
   let passedNow = false;
   let springTimer: ReturnType<typeof setTimeout> | undefined;
   let nudgeTimer: ReturnType<typeof setTimeout> | undefined;
   let flashTimer: ReturnType<typeof setTimeout> | undefined;
 
   const checkpoint = (): Checkpoint | undefined => props.section?.checkpoint;
-  const questionCheckpoint = (): QuestionCheckpoint | undefined => {
-    const cp = checkpoint();
-    return cp?.kind === 'question' ? cp : undefined;
-  };
-  const taskCheckpoint = (): TaskCheckpoint | undefined => {
-    const cp = checkpoint();
-    return cp?.kind === 'task' ? cp : undefined;
-  };
-  /** Checkpoint shown and not passed yet (render-time view of the state). */
-  const pending = (): boolean => checkpoint() !== undefined && !props.checkpointPassed && revealed();
 
   const animated = (): boolean => (props.section?.scene.controls.length ?? 1) === 0;
 
@@ -129,7 +119,7 @@ export function Figure(props: FigureProps): JSX.Element {
     nudgeTimer = setTimeout(() => { setNudge(false); }, 600);
   };
 
-  /** Apply the lock for the current reasons (animation playing, or a checkpoint pending). */
+  /** Apply the lock for the current reasons (animation playing, or a checkpoint in progress). */
   const applyLock = (want: boolean): void => {
     if (want === locked) return;
     locked = want;
@@ -140,7 +130,7 @@ export function Figure(props: FigureProps): JSX.Element {
         onRelease: () => {
           setShift(0, true);
           if (playing) setSkipVisible(true);
-          else if (revealedNow && !passedNow) nudgePanel();
+          else if (phaseNow !== 'idle') nudgePanel();
         },
       });
       return;
@@ -152,52 +142,79 @@ export function Figure(props: FigureProps): JSX.Element {
     setScrollLocked(false);
   };
 
-  const wantLock = (): boolean => playing || (checkpoint() !== undefined && !passedNow && revealedNow);
+  const wantLock = (): boolean => playing || (checkpoint() !== undefined && !passedNow && phaseNow !== 'idle');
   const syncLock = (): void => { applyLock(wantLock()); };
+
+  const setPhaseBoth = (next: CheckPhase): void => {
+    phaseNow = next;
+    setPhase(next);
+  };
+
+  /** Hide the lesson text while the question is on screen (so it cannot be answered by copying it). */
+  const markHost = (on: boolean): void => {
+    const host = props.checkpointHost();
+    if (host === undefined) return;
+    if (on) host.setAttribute('data-checkpoint', 'task');
+    else host.removeAttribute('data-checkpoint');
+  };
+
+  const endTask = (): void => {
+    setPhaseBoth('idle');
+    markHost(false);
+  };
+
+  /** Animation is over: offer the green confirmation button (never the question straight away). */
+  const offerConfirm = (): void => {
+    if (checkpoint() === undefined || passedNow || phaseNow !== 'idle') return;
+    setPhaseBoth('confirm');
+    requestAnimationFrame(scrollToCheckpoint);
+  };
+
+  /** Bring the freshly revealed card into view (instant scroll works while the page is locked). */
+  const scrollToCheckpoint = (): void => {
+    const card = document.querySelector('[data-checkpoint-slot]');
+    if (!(card instanceof HTMLElement)) return;
+    const r = card.getBoundingClientRect();
+    if (r.top >= 0 && r.bottom <= window.innerHeight) return;
+    card.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  };
+
+  const startTask = (): void => {
+    if (phaseNow !== 'confirm') return;
+    setPhaseBoth('task');
+    markHost(true);
+  };
 
   const pass = (): void => {
     passedNow = true;
-    revealedNow = false;
-    setRevealed(false);
-    setWrongPick(undefined);
+    endTask();
+    setFailedOnce(false);
     setPassedFlash(true);
     if (flashTimer !== undefined) clearTimeout(flashTimer);
     flashTimer = setTimeout(() => { setPassedFlash(false); }, 1400);
     props.onCheckpointPassed();
     syncLock();
+    props.onAdvance();
   };
 
-  /** Task checkpoints pass themselves when the sliders satisfy the scene's goal. */
-  const checkTask = (params: ParamValues): void => {
-    const section = props.section;
-    if (section === undefined || taskCheckpoint() === undefined || passedNow) return;
-    if (section.scene.task?.goal(params) === true) pass();
-  };
-
-  const revealCheckpoint = (): void => {
-    if (checkpoint() === undefined || passedNow) return;
-    revealedNow = true;
-    setRevealed(true);
-    const section = props.section;
-    if (taskCheckpoint() !== undefined && section !== undefined) checkTask(valuesFor(section.scene));
+  /** A wrong pick: the question disappears, the text returns, and the animation replays. */
+  const fail = (): void => {
+    setFailedOnce(true);
+    endTask();
+    stage()?.replay();
+    syncLock();
   };
 
   const choose = (i: number): void => {
-    const cp = questionCheckpoint();
+    const cp = checkpoint();
     if (cp === undefined || passedNow) return;
     if (i === cp.correct) pass();
-    else setWrongPick(i);
-  };
-
-  const answerState = (i: number): AnswerState => {
-    const cp = questionCheckpoint();
-    if (cp === undefined) return 'idle';
-    if (props.checkpointPassed && i === cp.correct) return 'correct';
-    return wrongPick() === i ? 'wrong' : 'idle';
+    else fail();
   };
 
   const caption = (): string => {
-    if (pending()) return taskCheckpoint() !== undefined ? 'أنجز المهمة في الشكل للمتابعة' : 'أجب على السؤال للمتابعة';
+    if (phase() === 'confirm') return 'شاهدت الحركة: أكّد فهمك للمتابعة';
+    if (phase() === 'task') return 'أجب على السؤال للمتابعة';
     return statusLabel(status());
   };
 
@@ -205,7 +222,7 @@ export function Figure(props: FigureProps): JSX.Element {
   const onStatus = (next: StageStatus): void => {
     playing = next.phase === 'playing';
     setStatus(next);
-    if (next.phase === 'finished') revealCheckpoint();
+    if (next.phase === 'finished') offerConfirm();
     syncLock();
   };
 
@@ -225,16 +242,16 @@ export function Figure(props: FigureProps): JSX.Element {
   createEffect(
     () => [stage(), props.section] as const,
     ([s, section]) => {
-      revealedNow = false;
       passedNow = props.checkpointPassed;
-      setRevealed(false);
-      setWrongPick(undefined);
+      setFailedOnce(false);
+      setPhaseBoth('idle');
+      markHost(false);
       setSkipVisible(false);
       setPassedFlash(false);
       setNudge(false);
       if (s !== undefined && section !== undefined) s.setScene(section.scene);
-      // A repeated scene id does not re-emit status: reveal for anything not currently playing.
-      if (!playing) revealCheckpoint();
+      // A repeated scene id does not re-emit status: offer the checkpoint for anything not playing.
+      if (!playing) offerConfirm();
       syncLock();
     },
   );
@@ -247,6 +264,7 @@ export function Figure(props: FigureProps): JSX.Element {
   onCleanup(() => {
     stopAttempts?.();
     teardownStage?.();
+    markHost(false);
     setScrollLocked(false);
     clearSpring();
     if (nudgeTimer !== undefined) clearTimeout(nudgeTimer);
@@ -263,7 +281,7 @@ export function Figure(props: FigureProps): JSX.Element {
             {caption()}
           </div>
         </Show>
-        <Show when={status().phase === 'finished' && animated()}>
+        <Show when={status().phase === 'finished' && animated() && phase() === 'idle'}>
           <button
             class="absolute end-3 top-3 z-[7] cursor-pointer rounded-full border border-white/12 bg-black/60 px-3 py-1 text-xs text-fg hover:bg-black/80"
             onClick={() => { stage()?.replay(); }}
@@ -284,37 +302,42 @@ export function Figure(props: FigureProps): JSX.Element {
             تخطَّ الحركة
           </button>
         </Show>
-        {/* Checkpoint: the gate between the animation and the next section. */}
-        <Show when={pending()}>
-          <div
-            class={`absolute inset-x-3 bottom-5 z-10 max-h-[72%] overflow-y-auto rounded-xl border bg-bg/95 p-3 shadow-[0_12px_40px_rgba(0,0,0,.5)] backdrop-blur-md ${nudge() ? 'border-bad ring-2 ring-bad/60' : 'border-line'}`}
-            onWheel={(e) => { e.stopPropagation(); }}
-            onTouchStart={(e) => { e.stopPropagation(); }}
-          >
-            <Show when={questionCheckpoint()}>
-              {(q) => (
-                <>
-                  <div class="rich mb-2 text-sm leading-[1.7]" innerHTML={q().question} />
-                  <div class="flex flex-col gap-1.5">
-                    <For each={q().answers}>
-                      {(a, i) => (
-                        <button
-                          class={answerClass(answerState(i()))}
-                          disabled={wrongPick() === i()}
-                          onClick={() => { choose(i()); }}
-                          innerHTML={a}
-                        />
-                      )}
-                    </For>
-                  </div>
-                  <Show when={wrongPick() !== undefined}>
-                    <div class="rich mt-2 rounded-lg border-s-[3px] border-accent bg-accent/8 px-3 py-2 text-xs" innerHTML={q().explanation} />
+        {/* The checkpoint card lives in the lesson text (Portal): confirm first, then the question. */}
+        <Show when={phase() !== 'idle'}>
+          <Show when={props.checkpointHost()}>
+            {(mount) => (
+              <Portal mount={mount()}>
+                <div data-checkpoint-slot class={`my-4 rounded-xl border p-4 ${nudge() ? 'border-bad ring-2 ring-bad/60' : 'border-line'} bg-panel/70`}>
+                  <Show when={phase() === 'confirm'}>
+                    <button
+                      class="w-full cursor-pointer rounded-lg bg-ok px-4 py-2.5 text-sm font-semibold text-bg hover:bg-ok/80"
+                      onClick={() => { startTask(); }}
+                    >
+                      فهمت، أظهر السؤال
+                    </button>
+                    <Show when={failedOnce() ? checkpoint() : undefined}>
+                      {(cp) => <div class="rich mt-3 text-xs text-muted" innerHTML={cp().explanation} />}
+                    </Show>
                   </Show>
-                </>
-              )}
-            </Show>
-            <Show when={taskCheckpoint()}>{(t) => <div class="rich text-sm" innerHTML={t().prompt} />}</Show>
-          </div>
+                  <Show when={phase() === 'task' && checkpoint()}>
+                    {(cp) => (
+                      <>
+                        <div class="mb-2 text-[11px] font-semibold tracking-[.12em] text-accent">تحقّق من فهمك</div>
+                        <div class="rich mb-2 text-sm leading-[1.7]" innerHTML={cp().question} />
+                        <div class="flex flex-col gap-1.5">
+                          <For each={cp().answers}>
+                            {(a, i) => (
+                              <button class={answerClass('idle')} onClick={() => { choose(i()); }} innerHTML={a} />
+                            )}
+                          </For>
+                        </div>
+                      </>
+                    )}
+                  </Show>
+                </div>
+              </Portal>
+            )}
+          </Show>
         </Show>
         <Show when={passedFlash()}>
           <div class="absolute inset-x-3 bottom-5 z-10 rounded-xl border border-ok/40 bg-ok/15 p-3 text-center text-sm font-semibold text-ok">
@@ -327,7 +350,7 @@ export function Figure(props: FigureProps): JSX.Element {
         </div>
         <Show when={error()}>{(m) => <div class="absolute inset-0 z-20 flex items-center justify-center bg-bg/90 text-sm text-muted">{m()}</div>}</Show>
       </div>
-      <Show when={props.section}>{(s) => <Controls scene={s().scene} onChange={checkTask} />}</Show>
+      <Show when={props.section}>{(s) => <Controls scene={s().scene} />}</Show>
     </section>
   );
 }

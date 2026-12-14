@@ -34,23 +34,26 @@ Solid never touches three.js and three.js never touches Solid: `Figure.tsx` crea
 Each scene plays **once** (no looping) and ends on its final frame. While it is playing, page scrolling is locked
 (`overflow-hidden` on `<html>`, see `app/scrollLock.ts`) and a bar under the figure shows progress. Trying to scroll anyway
 nudges the lesson like a rubber band (`rubberBandOffset`, damped and capped), it springs back, and a red "تخطَّ الحركة"
-button appears: it jumps to the final frame (which reveals the section checkpoint below).
+button appears: it jumps to the final frame (after which the section checkpoint appears).
 Click pauses / resumes (a paused animation unlocks scrolling); once finished, click or the "↻" button replays it. Scenes with
 sliders are interactive and never lock; scenes you have already watched show their final frame when you scroll back;
 `prefers-reduced-motion` skips straight to the final frame (and the bounce). The timing rules are the pure `engine/clock.ts`
 (tested in `clock.test.ts`).
 
 ## Checkpoints (comprehension gate)
-Every section can end with a checkpoint: once its animation finishes (or is skipped), scrolling stays locked until the
-checkpoint is passed, so the reader can't drift past a section they haven't processed. Passing it unlocks scrolling and
-marks the section ✓ (session only, see `app/state.ts`). Two kinds (`lesson.md`):
-* `<!-- check: question -->` followed by a question, 3+ task-list answers (exactly one `- [x]`) and a `> [!NOTE]`
-  explanation. A wrong pick shows the explanation and lets the reader retry; only the correct pick passes.
-* `<!-- check: task -->` followed by a prompt: hands-on, for slider scenes. The scene declares the goal in code
-  (`defineScene({ …, task: { goal: (params) => … } })`, typed from its `controls`), and the checkpoint passes when the
-  sliders satisfy it (`Figure.tsx` re-evaluates on every slider move).
-The overlay lives on the figure so it is visible while the page is locked; the red skip button only finishes the
-animation, it never bypasses the checkpoint.
+A section can end with a checkpoint, authored in `lesson.md` as `<!-- check: question -->` followed by a
+question, 3+ task-list answers (exactly one `- [x]`) and a `> [!NOTE]` explanation. The loop is:
+1. the animation plays (page locked, as above);
+2. when it finishes, a green **«فهمت، أظهر السؤال»** button appears under the section text;
+3. clicking it swaps the button for the question and hides the section text (so it cannot be answered by copying it);
+4. a correct answer marks the section ✓, unlocks scrolling and moves to the next section;
+   a wrong answer hides the question, restores the text and **replays the animation** (the explanation is shown
+   next to the confirmation button on the retry).
+
+The gate is hard: while the confirmation or question is pending, scrolling stays locked (the rubber band bounces
+and pulses the card). Passed checkpoints are remembered per session (`app/state.ts`). Scenes with sliders are
+"hands-on" and optional: they never lock and never gate. The red skip button only finishes the animation; it does
+not bypass the checkpoint.
 
 ## Strictness ("Rust style")
 * `tsconfig`: `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noPropertyAccessFromIndexSignature`,

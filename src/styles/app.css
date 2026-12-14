@@ -54,6 +54,8 @@
   .math-display { @apply my-3 overflow-x-auto text-center [direction:ltr]; }
   .math-display mjx-container { @apply max-w-full; }
   .skip-pop { animation: skip-pop 180ms ease-out; }
+  /* While a checkpoint question is on screen its section text is hidden (see Figure.tsx). */
+  section[data-checkpoint='task'] > .rich { @apply hidden; }
   @media (prefers-reduced-motion: reduce) {
     .skip-pop { animation: none; }
   }

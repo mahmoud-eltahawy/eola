@@ -13,7 +13,6 @@ const mapPt = (x: number, y: number, shift: number, bend: number): Pt => [x + sh
 export default defineScene({
   id: 'ch03/nonlinear', title: 'هل هو خطي؟ · Is it linear?', duration: 10, camera: '2d',
   controls: [control('s', 'إزاحة الأصل', 0, -1, 1, 1), control('k', 'انحناء', 1, 0, 1, 0.25)],
-  task: { goal: ({ s, k }) => s === 0 && k === 0 },
   draw(g, { params: { s, k } }) {
     drawGrid(g, { plane: 'xy', alpha: 0.25 });
 

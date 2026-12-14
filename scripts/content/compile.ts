@@ -17,10 +17,6 @@ export interface ChapterMarkdown {
 
 /** A checkpoint is formatted like quiz content: inline question/answers, block explanation. */
 function compileCheckpoint(cp: CheckpointPart, math: MathRenderer, where: string): Result<CompiledCheckpoint, string> {
-  if (cp.kind === 'task') {
-    const prompt = fmtInline(cp.prompt, math);
-    return prompt.ok ? ok({ kind: 'task', prompt: prompt.value }) : err(`${where}: ${prompt.error}`);
-  }
   const question = fmtInline(cp.question, math);
   if (!question.ok) return err(`${where}: ${question.error}`);
   const explanation = fmtMarkdown(cp.explanation, math);

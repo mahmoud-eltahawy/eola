@@ -20,8 +20,8 @@ export interface BooleanQuestion {
 export type Question = ChoiceQuestion | BooleanQuestion;
 export interface Quiz { readonly passThreshold: number; readonly questions: readonly Question[] }
 
-/** A comprehension checkpoint: a question, or a hands-on task on a slider scene. */
-export interface QuestionCheckpoint {
+/** The comprehension checkpoint after a section's animation: a question with one correct answer. */
+export interface Checkpoint {
   readonly kind: 'question';
   readonly question: Html;
   readonly answers: readonly Html[];
@@ -29,11 +29,6 @@ export interface QuestionCheckpoint {
   readonly correct: number;
   readonly explanation: Html;
 }
-export interface TaskCheckpoint {
-  readonly kind: 'task';
-  readonly prompt: Html;
-}
-export type Checkpoint = QuestionCheckpoint | TaskCheckpoint;
 
 /** A lesson section: prose (authored in `lesson.md`, formatted at load) bound to a canvas scene. */
 export interface Section {
@@ -80,15 +75,13 @@ export interface CompiledBooleanQuestion {
 export type CompiledQuestion = CompiledChoiceQuestion | CompiledBooleanQuestion;
 export interface CompiledQuiz { readonly passThreshold: number; readonly questions: readonly CompiledQuestion[] }
 
-export interface CompiledQuestionCheckpoint {
+export interface CompiledCheckpoint {
   readonly kind: 'question';
   readonly question: string;
   readonly answers: readonly string[];
   readonly correct: number;
   readonly explanation: string;
 }
-export interface CompiledTaskCheckpoint { readonly kind: 'task'; readonly prompt: string }
-export type CompiledCheckpoint = CompiledQuestionCheckpoint | CompiledTaskCheckpoint;
 
 /** The generated `compiled.ts` of a chapter: markdown and math already rendered to HTML strings. */
 export interface CompiledChapter {

@@ -13,6 +13,8 @@ interface LessonProps {
   readonly passed: (index: number) => boolean;
   readonly onActive: (index: number) => void;
   readonly onQuiz: () => void;
+  /** Hand the section's DOM element out so the figure can portal a checkpoint card into it. */
+  readonly onSectionEl: (index: number, el: HTMLElement) => void;
 }
 
 export function Lesson(props: LessonProps): JSX.Element {
@@ -45,7 +47,7 @@ export function Lesson(props: LessonProps): JSX.Element {
 
       <For each={props.chapter.sections}>
         {(s, i) => (
-          <section data-index={i()} class={`${SECTION} ${props.active === i() ? 'opacity-100' : 'opacity-40'}`} ref={(el) => { io.observe(el); }}>
+          <section data-index={i()} class={`${SECTION} ${props.active === i() ? 'opacity-100' : 'opacity-40'}`} ref={(el) => { io.observe(el); props.onSectionEl(i(), el); }}>
             <h2 class="mb-3 text-[22px] font-semibold text-white">
               {s.title}
               <Show when={props.passed(i())}><span class="ms-2 text-ok">✓</span></Show>

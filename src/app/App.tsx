@@ -15,6 +15,16 @@ function ChapterView(props: { readonly chapter: Chapter }): JSX.Element {
   const section = createMemo(() => props.chapter.sections[active()]);
   const key = (i: number): string => `${props.chapter.id}:${i}`;
   const passed = (i: number): boolean => isPassed(key(i));
+  // Section DOM elements (filled by Lesson refs): the figure portals its checkpoint card into the active one.
+  const sectionEls: (HTMLElement | undefined)[] = [];
+
+  // After a checkpoint passes, land the next section in the reading band (just below the sticky figure).
+  const advance = (): void => {
+    const next = document.querySelector(`[data-index="${active() + 1}"]`);
+    if (!(next instanceof HTMLElement)) return;
+    const top = next.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.45;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
+  };
 
   return (
     <>
@@ -23,6 +33,8 @@ function ChapterView(props: { readonly chapter: Chapter }): JSX.Element {
           section={section()}
           checkpointPassed={passed(active())}
           onCheckpointPassed={() => { markPassed(key(active())); }}
+          onAdvance={advance}
+          checkpointHost={() => sectionEls[active()]}
         />
         <Lesson
           chapter={props.chapter}
@@ -30,6 +42,7 @@ function ChapterView(props: { readonly chapter: Chapter }): JSX.Element {
           passed={passed}
           onActive={(i) => { setActive(i); }}
           onQuiz={() => { setQuizOpen(true); }}
+          onSectionEl={(i, el) => { sectionEls[i] = el; }}
         />
       </main>
       {/* Glyph definitions the chapter's math <use> elements refer to. */}
