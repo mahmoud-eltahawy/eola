@@ -1,7 +1,9 @@
 # Course Navigation and Recommendations Plan
 
-Status: planned. English-only product, no i18n layer.
-This replaces the earlier graphics-track roadmap (which is implemented).
+Status: implemented. English-only product, no i18n layer.
+Courses, optional cross-course recommendations, course-grouped navigation and the overview/TopBar
+changes are in place; `bun run courses` covers the behaviour. This replaces the earlier
+graphics-track roadmap (which is implemented).
 
 ## Goal
 

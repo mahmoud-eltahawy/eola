@@ -22,6 +22,7 @@
     "lighthouse:install": "bunx playwright install chromium",
     "keyboard": "bash scripts/keyboard.sh",
     "a11y": "bash scripts/a11y.sh",
+    "courses": "bash scripts/courses.sh",
     "perf": "bun run scripts/perf.ts",
     "perf:update": "bun run scripts/perf.ts --update",
     "accuracy": "bun run scripts/accuracy.ts",

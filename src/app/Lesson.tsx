@@ -10,12 +10,21 @@ import { BTN_BASE, BTN_GHOST, BTN_SOLID } from './ui';
 const SECTION = 'min-h-[48vh] border-s-2 py-[4vh] ps-4 -ms-4 md:min-h-[62vh] md:py-[6vh]';
 const ISSUE_URL = 'https://github.com/mahmoud-eltahawy/eola/issues/new?template=content-error.yml';
 
+export interface LessonRecommendation {
+  readonly title: string;
+  readonly note: string;
+  readonly href: string;
+  readonly overviewHref: string;
+}
+
 interface LessonProps {
   readonly chapter: Chapter;
   readonly active: number;
   readonly passed: (index: number) => boolean;
   readonly onActive: (index: number) => void;
   readonly onQuiz: () => void;
+  /** End-of-course suggestion, when this is the last chapter and the course recommends another. */
+  readonly recommendation: LessonRecommendation | undefined;
   /** Hand the section's DOM element out so the figure can portal a checkpoint card into it. */
   readonly onSectionEl: (index: number, el: HTMLElement) => void;
 }
@@ -77,6 +86,20 @@ export function Lesson(props: LessonProps): JSX.Element {
             </For>
           </dl>
         </details>
+      </Show>
+
+      <Show when={props.recommendation}>
+        {(r) => (
+          <aside data-course-recommendation class="mt-[5vh] rounded-2xl border border-accent/50 bg-accent/8 p-5">
+            <p class="mb-1 text-[11px] font-semibold tracking-[.14em] text-accent uppercase">Next course</p>
+            <h2 class="mb-1.5 text-lg font-semibold text-white">{r().title}</h2>
+            <p class="mb-3 text-sm leading-relaxed text-muted">{r().note}</p>
+            <div class="flex flex-wrap gap-2">
+              <a class={`${BTN_BASE} ${BTN_SOLID}`} href={r().href}>Start →</a>
+              <a class={`${BTN_BASE} ${BTN_GHOST}`} href={r().overviewHref}>Course map</a>
+            </div>
+          </aside>
+        )}
       </Show>
 
       <footer class="flex flex-wrap gap-3 py-[6vh]">

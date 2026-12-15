@@ -1,13 +1,14 @@
 import { createMemo, createSignal, Errored, lazy, Loading, onSettled, Show, untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
-import { loadChapter } from '~/content/curriculum';
+import { courseById } from '~/content/courses';
+import { courseOfChapter, firstReadyChapterOf, lastChapterOf, loadChapter } from '~/content/curriculum';
 import type { Chapter } from '~/content/types';
 import { chapterIdFromSearch } from '~/core/chapterId';
 import { tryAsync } from '~/core/result';
-import { Lesson } from './Lesson';
+import { Lesson, type LessonRecommendation } from './Lesson';
 import { Overview } from './Overview';
 import { QuizModal } from './QuizModal';
-import { activeSection, isPassed, markPassed, recordAttempt, rememberQuiz, rememberSection } from './state';
+import { activeSection, courseComplete, isPassed, markPassed, recordAttempt, rememberQuiz, rememberSection } from './state';
 import { TopBar } from './TopBar';
 import { BTN_BASE, BTN_GHOST } from './ui';
 
@@ -55,6 +56,25 @@ function ChapterView(props: { readonly chapter: Chapter }): JSX.Element {
   const [quizOpen, setQuizOpen] = createSignal(false);
   const section = createMemo(() => props.chapter.sections[active()]);
   const key = (i: number): string => `${props.chapter.id}:${i}`;
+
+  // On the last chapter of a course, offer its next course (if it has one).
+  const recommendation = (): LessonRecommendation | undefined => {
+    const course = courseOfChapter(props.chapter.id);
+    if (course === undefined || lastChapterOf(course.id)?.id !== props.chapter.id) return undefined;
+    const complete = courseComplete(course.id);
+    const next = (course.recommendations ?? []).find((r) => r.trigger === 'last-chapter' || complete);
+    if (next === undefined) return undefined;
+    const target = courseById(next.course);
+    if (target === undefined) return undefined;
+    const first = firstReadyChapterOf(target.id);
+    if (first === undefined) return undefined;
+    return {
+      title: target.title,
+      note: next.note ?? target.blurb,
+      href: `?chapter=${first.id}`,
+      overviewHref: `?overview=1#course-${target.id}`,
+    };
+  };
   const passed = (i: number): boolean => isPassed(key(i));
   // Section DOM elements (filled by Lesson refs): the figure portals its checkpoint card into the active one.
   const sectionEls: (HTMLElement | undefined)[] = [];
@@ -100,6 +120,7 @@ function ChapterView(props: { readonly chapter: Chapter }): JSX.Element {
           passed={passed}
           onActive={(i) => { setActive(i); rememberSection(props.chapter.id, i); }}
           onQuiz={() => { setQuizOpen(true); }}
+          recommendation={recommendation()}
           onSectionEl={(i, el) => { sectionEls[i] = el; }}
         />
       </main>
@@ -140,11 +161,11 @@ export function App(): JSX.Element {
     return id.ok ? loadChapter(id.value) : Promise.resolve(id);
   });
 
-  if (overview) return <><TopBar current={undefined} /><Overview /></>;
+  if (overview) return <><TopBar current={undefined} showChapters={false} /><Overview /></>;
 
   return (
     <>
-      <TopBar current={id.ok ? id.value : undefined} />
+      <TopBar current={id.ok ? id.value : undefined} showChapters />
       <Loading fallback={<Message text="Loading…" />}>
         {(() => {
           const r = loaded();

@@ -1,4 +1,6 @@
 import { createSignal } from 'solid-js';
+import type { CourseId } from '~/content/courses';
+import { CURRICULUM } from '~/content/curriculum';
 import type { ParamValues, Scene } from '~/engine/types';
 import {
   loadProgress, resetProgress, saveProgress, withAttempt, withCheckpoint, withQuiz, withSection, withSlider,
@@ -49,6 +51,12 @@ export const passedIn = (chapter: string, sections: number): number => {
 
 export const chapterComplete = (chapter: string, sections: number): boolean =>
   sections > 0 && passedIn(chapter, sections) === sections;
+
+/** A course is complete only when every chapter is ready and every checkpoint is passed. */
+export const courseComplete = (course: CourseId): boolean => {
+  const chapters = CURRICULUM.filter((c) => c.course === course);
+  return chapters.length > 0 && chapters.every((c) => c.ready && chapterComplete(c.id, c.sections));
+};
 
 /** Overall completion across the curriculum (stale keys from older content are ignored). */
 export function overallProgress(chapters: readonly { readonly id: string; readonly sections: number }[]): {
