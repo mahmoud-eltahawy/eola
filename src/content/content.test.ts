@@ -10,10 +10,13 @@ import ch04 from './ch04/compiled';
 import ch05 from './ch05/compiled';
 import ch06 from './ch06/compiled';
 import ch07 from './ch07/compiled';
+import ch08 from './ch08/compiled';
+import ch09 from './ch09/compiled';
+import ch10 from './ch10/compiled';
 import { CURRICULUM, loadChapter } from './curriculum';
 import type { CompiledChapter } from './types';
 
-const COMPILED: Readonly<Partial<Record<ChapterId, CompiledChapter>>> = { ch01, ch02, ch03, ch04, ch05, ch06, ch07 };
+const COMPILED: Readonly<Partial<Record<ChapterId, CompiledChapter>>> = { ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10 };
 
 describe('content', () => {
   for (const entry of CURRICULUM.filter((c) => c.ready)) {

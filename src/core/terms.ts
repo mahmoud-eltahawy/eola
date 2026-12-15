@@ -63,6 +63,9 @@ export const TERMS = {
   polynomial: ['كثيرة الحدود', 'Polynomial'],
   ellipse: ['القطع الناقص', 'Ellipse'],
   orthonormal: ['أساس متعامد وحدوي', 'Orthonormal basis'],
+  nonsquare: ['المصفوفة غير المربعة', 'Non-square matrix'],
+  changeBasis: ['تغيير الأساس', 'Change of basis'],
+  similarMatrices: ['المصفوفات المتشابهة', 'Similar matrices'],
 } as const satisfies Readonly<Record<string, readonly [ar: string, en: string]>>;
 
 export type TermKey = keyof typeof TERMS;

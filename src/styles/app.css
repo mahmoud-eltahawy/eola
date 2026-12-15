@@ -56,6 +56,10 @@
   .skip-pop { animation: skip-pop 180ms ease-out; }
   /* While a checkpoint question is on screen its section text is hidden (see Figure.tsx). */
   section[data-checkpoint='task'] > .rich { @apply hidden; }
+  /* Episode strip: a discreet scrollbar so the overflow is discoverable (wheel is handled in TopBar.tsx). */
+  .episodes::-webkit-scrollbar { height: 5px; }
+  .episodes::-webkit-scrollbar-track { background: transparent; }
+  .episodes::-webkit-scrollbar-thumb { @apply rounded-full bg-white/15; }
   @media (prefers-reduced-motion: reduce) {
     .skip-pop { animation: none; }
   }

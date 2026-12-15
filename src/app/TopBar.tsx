@@ -6,10 +6,25 @@ import { CURRICULUM } from '~/content/curriculum';
 const PILL = 'rounded-full px-3 py-1 text-[13px] whitespace-nowrap no-underline';
 
 export function TopBar(props: { readonly current: ChapterId | undefined }): JSX.Element {
+  // Bring the current episode into view once the strip is laid out.
+  requestAnimationFrame(() => {
+    document.querySelector('.episodes a.bg-accent')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  });
+
+  /** Vertical wheel scrolls the episode strip horizontally (RTL flips the visual direction). */
+  const onWheel = (e: WheelEvent & { readonly currentTarget: HTMLElement }): void => {
+    const el = e.currentTarget;
+    if (el.scrollWidth <= el.clientWidth) return;
+    e.preventDefault();
+    const rtl = getComputedStyle(el).direction === 'rtl';
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    el.scrollBy({ left: (rtl ? -1 : 1) * delta, behavior: 'auto' });
+  };
+
   return (
     <header class="sticky top-0 z-30 flex items-center gap-4 border-b border-line bg-bg/90 px-5 py-2.5 backdrop-blur-md">
       <a class="font-bold whitespace-nowrap text-accent no-underline" href="?">جوهر الجبر الخطي</a>
-      <nav class="flex gap-1.5 overflow-x-auto [scrollbar-width:none]">
+      <nav class="episodes flex gap-1.5 overflow-x-auto [scrollbar-width:thin]" onWheel={onWheel}>
         <For each={CURRICULUM}>
           {(c, i) => (
             <Show
