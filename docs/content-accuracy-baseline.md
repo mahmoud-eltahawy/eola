@@ -24,6 +24,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch13 · Duality | 3 | 3 | 6 | 23 | 0 |
 | ch14 · Applications: Markov Chains | 3 | 3 | 6 | 12 | 0 |
 | ch15 · Applications: PCA from SVD | 3 | 3 | 6 | 3 | 0 |
+| ch16 · Solving Systems by Elimination | 3 | 3 | 6 | 18 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -1698,3 +1699,95 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{orthonormal}}: A basis whose vectors are perpendicular and of length 1: the PCA axes are like this.
 - [ ] {{projection}}: Projecting onto an axis: dropping the components perpendicular to it.
 - [ ] {{span}}: Every linear combination: the space the data fills.
+
+## ch16 · Solving Systems by Elimination
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `rowops`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `eliminate`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `backsub`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Row operations · scene ch16/rowops
+
+- [ ] line 1: `R_2 - k R_1`
+
+#### Section 2: Elimination to echelon form · scene ch16/eliminate
+
+- [ ] line 1: `k = 1`
+- [ ] line 1: `0x - 2y = -2`
+- [ ] line 1: `y = 1`
+- [ ] line 2: `y = 1`
+- [ ] line 3: `x + y = 3`
+
+#### Section 3: Back-substitution · scene ch16/backsub
+
+- [ ] line 1: `x = 3 - y = 2`
+- [ ] line 1: `(2, 1)`
+- [ ] line 6: `(0\ 0 \mid 5)`
+- [ ] line 6: `0 = 5`
+- [ ] line 6: `(0\ 0 \mid 0)`
+- [ ] line 10: `y = 2`
+- [ ] line 10: `x + y = 5`
+- [ ] line 11: `3`
+- [ ] line 12: `2`
+- [ ] line 13: `5`
+- [ ] line 14: `7`
+- [ ] line 15: `x = 5 - 2 = 3`
+
+### Checkpoints
+
+- [ ] Section 1 (Row operations):
+  Question: Which operation preserves the solution of a system?
+    Answers: ✓ Adding a multiple of one row to another | · Multiplying a row by zero | · Deleting a row | · Adding 1 to both sides of one equation
+    Explanation: The allowed row operations are: add a multiple of a row, swap two rows, and multiply a row by a non-zero number.
+- [ ] Section 2 (Elimination to echelon form):
+  Question: After elimination we have $y = 1$. How do we find $x$?
+    Answers: ✓ Substitute $y$ into the first equation $x + y = 3$ | · Divide the second row by $x$ | · Eliminate again from scratch | · $x$ cannot be found
+    Explanation: Triangular means: the last equation has one unknown, then substitute upward.
+- [ ] Section 3 (Back-substitution):
+  Question: If $y = 2$ and $x + y = 5$, what is $x$?
+    Answers: ✓ $3$ | · $2$ | · $5$ | · $7$
+    Explanation: $x = 5 - 2 = 3$.
+
+### Quiz keys
+
+- [ ] Question 1:
+  Which row operation does not preserve the solution?
+    Answers: · Swapping two rows | ✓ Multiplying a row by zero | · Adding one row to another | · Multiplying a row by 2
+    Explanation: Multiplying by zero erases the equation: there is no way back.
+- [ ] Question 2:
+  If $y = 2$ and $x + y = 5$, what is $x$?
+    Answers: · 2 | ✓ 3 | · 5 | · 7
+    Explanation: $x = 5 - 2 = 3$.
+- [ ] Question 3:
+  What does the row $(0\ 0 \mid 0)$ mean in a system?
+    Answers: ✓ A redundant equation; the system may have infinitely many solutions | · No solution | · The solution is zero | · A certain error
+    Explanation: $0 = 0$ is always true, so it adds no constraint.
+- [ ] Question 4:
+  What does the row $(0\ 0 \mid 5)$ mean?
+    Answers: ✓ A contradiction: no solution | · Infinitely many solutions | · The solution is 5 | · A redundant equation
+    Explanation: $0 = 5$ is impossible.
+- [ ] Question 5:
+  Row operations on the matrix $A$ are written as multiplication by $E$ from which side?
+    Answers: ✓ The left: $EA$ | · The right: $AE$ | · Both sides | · They cannot be written as a matrix
+    Explanation: They act on the equations (the rows), that is, on the whole matrix from the left.
+- [ ] Question 6:
+  Does swapping two rows change the solution?
+    Answers: · Yes, the solution flips | ✓ No, it is the same point in another order | · Only if the determinant is zero | · Only with 3 equations
+    Explanation: The order does not change the solution set.
+
+### Terms
+
+- [ ] {{linearSystem}}: A set of linear equations in shared unknowns: its solution is a point (or a line, or nothing).
+- [ ] {{rowOps}}: The operations that preserve the solution: add a multiple of a row, swap two rows, multiply a row by a non-zero number.
+- [ ] {{echelonForm}}: A triangular form: the last equation has one unknown, then we work upward by back-substitution.
+- [ ] {{row}}: A row: one equation of the system, or a line in the plane.
+- [ ] {{rank}}: The number of independent rows after elimination (or the dimension of the image).
+- [ ] {{inverse}}: If the matrix is invertible, the solution is $x = A^{-1} b$, and elimination is how to compute it in practice.

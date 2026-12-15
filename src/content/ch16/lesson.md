@@ -1,66 +1,69 @@
-# حل الأنظمة بالحذف
+# Solving systems by elimination
 
-حللنا النظام هندسيًا: تقاطع خطين. لكن كيف نحله يدويًا بسرعة، ولأي عدد من المعادلات؟ هناك خوارزمية قديمة تعمل دائمًا: الحذف. جمالها أن كل خطوة **لا تغيّر الحل**.
+We solved systems geometrically: two lines crossing. But how do we solve quickly by hand, for any number of equations? An old algorithm always works: elimination. Its beauty is that each step **does not change the solution**.
 
-- ترى أن العمليات الصفية تدير الخطوط حول الحل دون أن تحركه.
-- تصل إلى شكل مثلثي نقرأ منه مجهولًا واحدًا.
-- تكمل بالتعويض العكسي.
+- See that row operations move the lines around the solution without moving the solution.
+- Reach an echelon form from which one unknown is read off.
+- Finish with back-substitution.
 
-## العمليات على الصفوف
+## Row operations
 <!-- scene: rowops -->
-<!-- scene-alt: شبكة إحداثيات عليها المستقيم x + y = 3 ومستقيم ثانٍ يتغير بمنزلق k. يبقى تقاطعهما معلّمًا عند الحل (2، 1)، مع تسمية معادلة الصف الثاني بعد العملية R2 − k·R1. -->
+<!-- scene-alt: A coordinate grid with the line x + y = 3 and a second line changing with a slider k. Their intersection stays marked at the solution (2, 1), labelled with the second row equation after the operation R2 − k·R1. -->
 
-ثلاث عمليات تحفظ الحل: إضافة مضاعف صف إلى آخر، تبديل صفين، ضرب صف في عدد غير صفر. في الشكل: $R_2 - k R_1$ تدير الخط الثاني حول نقطة التقاطع، فلا تتغير النقطة.
+Three operations preserve the solution: add a multiple of one row to another, swap two rows, and multiply a row by a non-zero number. In the figure, $R_2 - k R_1$ rotates the second line around the intersection, so the point itself does not move.
 
-تخيّل أنك تزن في ميزان: إن أضفت الحقيقة نفسها إلى الطرفين، التوازن لا يختل.
+Imagine a balance scale: adding the same true statement to both sides does not tip it.
 
 <!-- check: question -->
-أي عملية تحفظ حل النظام؟
+Which operation preserves the solution of a system?
 
-- [x] إضافة مضاعف صف إلى صف آخر
-- [ ] ضرب صف في صفر
-- [ ] حذف صف
-- [ ] إضافة 1 إلى طرفي معادلة واحدة
+- [x] Adding a multiple of one row to another
+- [ ] Multiplying a row by zero
+- [ ] Deleting a row
+- [ ] Adding 1 to both sides of one equation
 
 > [!NOTE]
-> العمليات الصفية المسموحة: جمع مضاعف صف، تبديل صفين، ضرب صف في عدد غير صفر.
+> The allowed row operations are: add a multiple of a row, swap two rows, and multiply a row by a non-zero number.
 
 > [!TIP]
-> العملية يجب أن تكون قابلة للعكس: إن مسحت معلومة لا يمكنك استرجاعها. أضف نفس الشيء إلى طرفي المعادلة لا إلى طرف واحد.
+> The operation must be reversible: if you erase information you cannot get it back. Add the same thing to both sides of an equation, not to one side.
 
-## الحذف إلى الشكل المثلثي
+## Elimination to echelon form
 <!-- scene: eliminate -->
-<!-- scene-alt: شبكة إحداثيات عليها مستقيمان، أحدهما ثابت والآخر يدور حتى يصبح أفقيًا عندما k = 1. تظهر مصفوفة المعاملات المتغيرة، ثم تسميتا y = 1 وx + y = 3. -->
+<!-- scene-alt: A coordinate grid with two lines, one fixed and one rotating until it becomes horizontal at k = 1. The changing coefficient matrix appears, then the labels y = 1 and x + y = 3. -->
 
-اختر $k = 1$: يصبح الصف الثاني $0x - 2y = -2$، أي $y = 1$: خط أفقي. الآن نعرف $y$ بلا حاجة إلى $x$ — هذا هو الشكل المثلثي.
+Choose $k = 1$: the second row becomes $0x - 2y = -2$, that is $y = 1$: a horizontal line. Now we know $y$ without needing $x$: this is the triangular (echelon) form.
 
 <!-- check: question -->
-بعد الحذف صار $y = 1$. كيف نجد $x$؟
+After elimination we have $y = 1$. How do we find $x$?
 
-- [x] نعوض $y$ في المعادلة الأولى $x + y = 3$
-- [ ] نقسم الصف الثاني على $x$
-- [ ] نعيد الحذف من جديد
-- [ ] لا يمكن إيجاد $x$
+- [x] Substitute $y$ into the first equation $x + y = 3$
+- [ ] Divide the second row by $x$
+- [ ] Eliminate again from scratch
+- [ ] $x$ cannot be found
 
 > [!NOTE]
-> المثلثي يعني: آخر معادلة بمجهول واحد، ثم نعوض في ما فوقها.
+> Triangular means: the last equation has one unknown, then substitute upward.
 
 > [!TIP]
-> لديك الآن معادلة بمجهول واحد؛ استخدم قيمته في معادلة أقدم لم تمسح $x$ منها.
+> You now have an equation with one unknown; use its value in an older equation that still contains $x$.
 
-## التعويض العكسي
+## Back-substitution
 <!-- scene: backsub -->
-<!-- scene-alt: شبكة إحداثيات عليها مستقيم مائل ومستقيم أفقي، ونقطة تقاطعهما. تظهر خطوط متقطعة من الحل إلى المحورين، مع تسميتي x = 2 وy = 1 ثم الحل (2، 1). -->
+<!-- scene-alt: A coordinate grid with a slanted line and a horizontal line and their intersection. Dashed lines run from the solution to the axes, labelled x = 2 and y = 1, then the solution (2, 1). -->
 
-من الأسفل إلى الأعلى: $y$ معلوم، ثم $x = 3 - y = 2$. الحل $(2, 1)$.
+From the bottom up: $y$ is known, then $x = 3 - y = 2$. The solution is $(2, 1)$.
 
-هذه هي الخوارزمية كاملة: حذف حتى المثلثي، ثم تعويض عكسي. وتعمل لأي عدد من المعادلات والمجهولات.
+That is the whole algorithm: eliminate to echelon form, then back-substitute. It works for any number of equations and unknowns.
+
+> [!WARNING]
+> Common misconception: a triangular shape is not automatically a solution. A row $(0\ 0 \mid 5)$ means $0 = 5$, which is impossible: there is no solution. A row $(0\ 0 \mid 0)$ adds no information. Read those rows before you finish.
 
 > [!THINK]
-> فكّر: لماذا لا تغيّر العمليات الصفية مجموعة الحلول أبدًا؟
+> Why do row operations never change the set of solutions?
 
 <!-- check: question -->
-إذا كان $y = 2$ في النظام و$x + y = 5$، فما $x$؟
+If $y = 2$ and $x + y = 5$, what is $x$?
 
 - [x] $3$
 - [ ] $2$
@@ -71,4 +74,4 @@
 > $x = 5 - 2 = 3$.
 
 > [!TIP]
-> عوّض ثم اطرح، لا تجمع: $x$ هو ما يتبقى عندما تأخذ $y$ من المجموع.
+> Substitute and subtract, don't add: $x$ is what remains when you take $y$ out of the sum.

@@ -1,23 +1,23 @@
 ## {{linearSystem}}
 
-مجموعة معادلات خطية في مجهولات مشتركة: حلها نقطة (أو خط، أو لا حل).
+A set of linear equations in shared unknowns: its solution is a point (or a line, or nothing).
 
 ## {{rowOps}}
 
-العمليات التي تحفظ الحل: جمع مضاعف صف، تبديل صفين، ضرب صف في عدد غير صفر.
+The operations that preserve the solution: add a multiple of a row, swap two rows, multiply a row by a non-zero number.
 
 ## {{echelonForm}}
 
-شكل مثلثي: آخر معادلة بمجهول واحد، ثم نصعد بالتعويض العكسي.
+A triangular form: the last equation has one unknown, then we work upward by back-substitution.
 
 ## {{row}}
 
-الصف: معادلة واحدة في النظام، أو مستقيم في المستوى.
+A row: one equation of the system, or a line in the plane.
 
 ## {{rank}}
 
-عدد الصفوف المستقلة بعد الحذف (أو بُعد الصورة).
+The number of independent rows after elimination (or the dimension of the image).
 
 ## {{inverse}}
 
-إذا كانت المصفوفة قابلة للعكس، فالحل $x = A^{-1} b$، والحذف طريقة لحسابه عمليًا.
+If the matrix is invertible, the solution is $x = A^{-1} b$, and elimination is how to compute it in practice.

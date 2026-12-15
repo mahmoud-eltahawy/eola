@@ -16,7 +16,7 @@ export const drawEquation = (g: G, a: number, b: number, c: number, color: numbe
 
 /** Adding a multiple of one row to another rotates its line around the solution. */
 export default defineScene({
-  id: 'ch16/rowops', title: 'العمليات الصفية · Row operations', duration: 10, camera: '2d',
+  id: 'ch16/rowops', title: 'Row operations', duration: 10, camera: '2d',
   controls: [control('k', 'k', 0, 0, 2, 0.25)],
   draw(g, { params: { k } }) {
     drawGrid(g, { plane: 'xy', alpha: 0.3 });
@@ -25,6 +25,6 @@ export default defineScene({
     drawPolyline(g, diamond([2, 1], 0.12), COL.v);
     addLabel(g, 'R1: x + y = 3', [-6.5, 6.4], css(COL.x), { fontSize: 34, scale: [2.8, 0.6] });
     addLabel(g, `R2 − k·R1 = (${(1 - k).toFixed(1)})x + (${(-1 - k).toFixed(1)})y = ${(1 - 3 * k).toFixed(1)}`, [-5.4, 5.5], css(COL.y), { fontSize: 30, scale: [5, 0.6] });
-    addLabel(g, 'الحل (2, 1)', [3, 2], css(COL.v), { fontSize: 34, scale: [2.4, 0.6] });
+    addLabel(g, 'Solution (2, 1)', [3, 2], css(COL.v), { fontSize: 34, scale: [2.4, 0.6] });
   },
 });

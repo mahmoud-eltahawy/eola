@@ -1,16 +1,16 @@
 <!-- threshold: 0.7 -->
 
-## أي عملية صفية لا تحفظ الحل؟
+## Which row operation does not preserve the solution?
 
-- [ ] تبديل صفين
-- [x] ضرب صف في صفر
-- [ ] إضافة صف إلى آخر
-- [ ] ضرب صف في 2
+- [ ] Swapping two rows
+- [x] Multiplying a row by zero
+- [ ] Adding one row to another
+- [ ] Multiplying a row by 2
 
 > [!NOTE]
-> الضرب في صفر يمحو المعادلة: لا يمكن الرجوع منه.
+> Multiplying by zero erases the equation: there is no way back.
 
-## إذا كان $y = 2$ و$x + y = 5$، فما $x$؟
+## If $y = 2$ and $x + y = 5$, what is $x$?
 
 - [ ] 2
 - [x] 3
@@ -20,41 +20,42 @@
 > [!NOTE]
 > $x = 5 - 2 = 3$.
 
-## ماذا يعني صف $(0\ 0 \mid 0)$ في النظام؟
+## What does the row $(0\ 0 \mid 0)$ mean in a system?
 
-- [x] معادلة زائدة، والحلول قد تكون لا نهائية
-- [ ] لا حل
-- [ ] الحل هو الصفر
-- [ ] خطأ حتمي
-
-> [!NOTE]
-> $0 = 0$ صحيحة دائمًا، فلا تضيف قيدًا.
-
-## ماذا يعني صف $(0\ 0 \mid 5)$؟
-
-- [x] تناقض: لا حل
-- [ ] عدد لا نهائي من الحلول
-- [ ] الحل 5
-- [ ] معادلة زائدة
+- [x] A redundant equation; the system may have infinitely many solutions
+- [ ] No solution
+- [ ] The solution is zero
+- [ ] A certain error
 
 > [!NOTE]
-> $0 = 5$ مستحيلة.
+> $0 = 0$ is always true, so it adds no constraint.
 
-## عمليات الصفوف على المصفوفة A تكتب كضرب في E من؟
+## What does the row $(0\ 0 \mid 5)$ mean?
 
-- [x] اليسار: $EA$
-- [ ] اليمين: $AE$
-- [ ] الجهتين
-- [ ] لا تكتب كمصفوفة
-
-> [!NOTE] تُطبَّق على المعادلات (الصفوف)، أي على المصفوفة ككل من اليسار.
-
-## تبديل صفين يغيّر الحل؟
-
-- [ ] نعم، ينقلب الحل
-- [x] لا، نفس النقطة بترتيب آخر
-- [ ] فقط إذا كان المحدد صفرًا
-- [ ] فقط في 3 معادلات
+- [x] A contradiction: no solution
+- [ ] Infinitely many solutions
+- [ ] The solution is 5
+- [ ] A redundant equation
 
 > [!NOTE]
-> الترتيب لا يغيّر مجموعة الحلول.
+> $0 = 5$ is impossible.
+
+## Row operations on the matrix $A$ are written as multiplication by $E$ from which side?
+
+- [x] The left: $EA$
+- [ ] The right: $AE$
+- [ ] Both sides
+- [ ] They cannot be written as a matrix
+
+> [!NOTE]
+> They act on the equations (the rows), that is, on the whole matrix from the left.
+
+## Does swapping two rows change the solution?
+
+- [ ] Yes, the solution flips
+- [x] No, it is the same point in another order
+- [ ] Only if the determinant is zero
+- [ ] Only with 3 equations
+
+> [!NOTE]
+> The order does not change the solution set.

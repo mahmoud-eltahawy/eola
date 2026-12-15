@@ -12,7 +12,7 @@ const f = (n: number): string => (Math.round(n * 10) / 10).toString();
 
 /** Eliminate: R2 ← R2 − R1 turns the second line horizontal, so y is read directly. */
 export default defineScene({
-  id: 'ch16/eliminate', title: 'الحذف · Elimination', duration: 10, camera: '2d',
+  id: 'ch16/eliminate', title: 'Elimination', duration: 10, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.3 });
     const k = easeInOutCubic(progress(t, 1, 3));
