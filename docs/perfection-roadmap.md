@@ -1,107 +1,86 @@
-# UI rework plan (English-only product)
+# Graphics Track Roadmap — Linear Algebra for Graphics Programmers
 
-Status: implemented. Gates: `bun run check`, e2e (desktop/360/landscape), `bun run a11y`, `bun run lighthouse`.
-Scope: English-only, no i18n layer. Every fix must hold at 360×640 portrait, 640×360
-landscape, 390×844, 768×1024 and 1280×800.
+Status: planned. English-only product, no i18n layer.
+This replaces the earlier UI roadmap (which is implemented).
 
-## Principles
+## Non-negotiables
 
-- Gate *understanding*, not reading: the reader may always scroll and review; only moving
-  past an unpassed checkpoint is blocked (`canActivateSection` already enforces this).
-- Manipulate first, animate second. Short, replayable motion; no video pacing.
-- Text drawn on the canvas must be legible at the smallest viewport, not just on desktop.
-- Math must never clip, overlap or overflow its answer button.
-- Fix the layout model, not individual screenshots.
+- The subject is **linear algebra**. Graphics is the motivation, never the subject.
+- No code, no GLSL, no APIs, no pipeline tutorials. Scenes are visual mathematics, not programs.
+- Every chapter keeps the existing shape: English prose, one scene per section, a checkpoint with a
+  hint, a quiz, and a glossary.
+- The sixteen core chapters are the spine; graphics chapters are applications built on them.
+- No chapter ships without `content:compile`, `check`, `build`, `perf`, `accuracy`, `visual` (if a
+  scene changed), `e2e`, `a11y` and Lighthouse.
 
----
+## Part 1 — The graphics track (ch17 → ch24)
 
-## Step 1 — Code audit (do this first)
+| Chapter | Linear algebra core | Graphics motivation |
+|---|---|---|
+| **ch17 · Affine Geometry and Homogeneous Coordinates** | Affine maps, why translation is not linear, points vs. directions, projective coordinates | Moving objects in a scene |
+| **ch18 · Projection and the Camera** | Projections, orthographic vs. perspective, the perspective divide, view and projection matrices | Seeing a 3D scene on a 2D screen |
+| **ch19 · Barycentric Coordinates and Interpolation** | Affine combinations, triangle coordinates, interpolation under a projective map | Why a texture looks right on a tilted triangle |
+| **ch20 · Normals, Orthogonality and the Normal Matrix** | Orthogonal complements, transpose, inverse transpose | Shading and facing |
+| **ch21 · Rotations, Complex Numbers and Quaternions** | $SO(2)$, $SO(3)$, quaternion algebra, interpolation on a sphere | Orientation without gimbal lock |
+| **ch22 · Polynomial Curves and Surfaces** | Spaces of polynomials, Bézier and B-spline bases, derivatives | Smooth shapes and normals |
+| **ch23 · Rays, Linearity and Monte Carlo** | Intersections as linear systems, linearity of expectation, variance | Ray tracing and sampling |
+| **ch24 · Conditioning and Numerical Stability** | Norms, condition numbers, floating-point behaviour | Why graphics code breaks at large coordinates |
 
-Search the codebase for issues and bugs before trusting the reported list. Record each
-finding with file, line and a reproduction or a geometric argument.
+Each chapter follows the same per-chapter loop:
 
-### Confirmed in the initial audit
+1. Curriculum audit against Axler's *Linear Algebra Done Right* and *Discovering Linear Algebra*.
+2. English rewrite of `lesson.md`, `quiz.md`, `glossary.md`.
+3. Accuracy: every equation, checkpoint key, quiz key and numeric claim.
+4. Terminology: one canonical English term per concept, synonyms in the glossary.
+5. Pedagogy: objectives → concrete hook → prediction → worked example → checkpoint → concept map,
+   plus a misconceptions box.
+6. Checkpoint/quiz quality: one idea per checkpoint, explanations justify wrong options, keys shuffled.
+7. Interaction craft: short replayable motion, manipulate first, no video pacing.
+8. Sign-off and gates.
 
-- [x] **F1 · Canvas labels are fixed in world units.** `src/engine/draw/label.ts` places
-      `addLabel` sprites at `[2, 0.5]` world units (167 call sites, default texture font 64).
-      The world-to-pixel scale depends on the canvas height, so on a 40dvh canvas the same
-      label is roughly 8 px tall while on a desktop figure it is ~25 px.
-- [x] **F2 · The gate locks scrolling.** `figureMachine.ts` treats a pending checkpoint as
-      `lock`, and `Figure.tsx` calls `lockScroll`, which traps the page in the rubber band
-      while the checkpoint, feedback or review card is pending.
-- [x] **F3 · The figure has a fixed height and an overlaid controls panel.**
-      `Figure.tsx` uses `h-[40dvh]` (and `calc(100dvh - 76px)` on md) with absolute controls
-      at the bottom; nothing reserves space for the controls on short screens.
-- [x] **F4 · Answer math has no width or overflow constraints.** `QuizModal.tsx` renders
-      answer HTML in `<span class="rich flex-1 …">`; `.math-inline` is `inline-block` with no
-      `max-width`, and `.rich` never constrains `mjx-container`. Wide or tall matrices can
-      overflow or be clipped.
-- [x] **F5 · Answer buttons are one flex row with `items-center`.** A tall matrix, the
-      answer key and the state icon share a row, so tall math is misaligned and squeezed.
-- [x] **F6 · TopBar is dense at 360 px.** Brand, 16 episode pills, previous/next, progress
-      and reset all compete for one row; it wraps to several rows and eats viewport height
-      (the figure offset is measured, so it does not overlap, but it does shrink the stage).
-- [x] **F7 · `addMatrixLabel` has the same viewport problem.** Its cell size, row height and
-      font are fixed (`cellW 96`, `rowH 72`, `fontSize 46`) and only the row height is exposed.
+## Part 2 — Graphics bridges in the core chapters
 
-### Still to sweep
+One conceptual callout per core chapter, two or three sentences at most, pointing forward:
 
-- [x] Every chapter page at all five viewports: figure, checkpoint, feedback, review.
-- [x] Quiz modal at 360 px and landscape, including matrix answers.
-- [x] Overview page and TopBar at 360 px.
-- [x] Controls overlay on slider-heavy chapters (ch03, ch07, ch12, ch15).
-- [x] Focus order, live-region noise and keyboard traps after any lock change.
-- [x] Dead code left by earlier phases (unused CSS tokens, scroll-lock helpers, stale comments).
-- [x] Any further issues reported by the user.
+| Chapter | Bridge |
+|---|---|
+| ch01 Vectors | Vectors are typed data (`vec2`, `vec3`, `vec4`); positions often carry a fourth component. |
+| ch02 Combinations and Basis | A basis is a coordinate frame: object, world, camera and tangent spaces. |
+| ch03 Matrices and Maps | Column-major vs. row-major is a layout choice; the map is the same. |
+| ch04 Equations and Inverse | Inverses for view matrices, ray parameters, rank and degenerate cameras. |
+| ch05 Dot and Cross | Normals, backface culling, triangle area and barycentric coordinates. |
+| ch06 Eigen | Covariance, principal axes and stable orientation. |
+| ch07 Abstract Spaces and SVD | Transform decomposition, condition number, why normals use the inverse transpose. |
+| ch08 Non-square Matrices | Projection $3D \to 2D$ is exactly a non-square map; frusta and rank. |
+| ch09 Cramer's Rule | A caution: elegant on paper, elimination is what numerical code uses. |
+| ch10 Change of Basis | World ↔ view ↔ object ↔ tangent space. |
+| ch11 Composition | Model → world → view → clip is matrix composition, in that order. |
+| ch12 3D Transforms | Handedness, winding and the sign of the determinant. |
+| ch13 Duality | Normals and gradients as covectors. |
+| ch14 Markov Chains | State transitions and sampling. |
+| ch15 PCA from SVD | Point clouds, normal estimation and mesh simplification. |
+| ch16 Elimination | Small-system solving and numerical stability. |
 
-Run `bun run a11y` and `bun run lighthouse` on the current build as the audit baseline.
+Bridges stay conceptual: no code, no API names as subject matter.
 
----
+## Part 3 — Product changes
 
-## Step 2 — Figure viewport and scroll behaviour
+- Add `track: 'core' | 'graphics'` and optional `prerequisites` to `CurriculumEntry`; show them on the overview.
+- Group the TopBar episode strip by track (it already scrolls horizontally).
+- Add a distinct `[!GRAPHICS]` callout style (parser + CSS) so bridges are visually consistent.
+- Extend the visual suite: eight chapters of roughly four scenes each will roughly double its runtime;
+  plan baselines and thumbnail generation accordingly.
+- Progress counts every ready chapter; the overview shows the two tracks without changing the saved schema.
 
-- [x] Derive the figure height from the available space, not a bare `40dvh`:
-      `min(40dvh, 100dvh - var(--topbar-h) - safe-area - text minimum)` with a sensible
-      min/max, and `min-h-0` on the flex/grid chain so nothing overflows silently.
-- [x] Reserve space for the controls instead of overlaying the canvas on short screens;
-      collapse the controls into a disclosure when they would cover too much.
-- [x] Stop locking the page while a checkpoint, feedback card or review sheet is pending.
-      Keep the lock only while an animation is actually playing, or remove it entirely and
-      rely on the section-activation gate. Delete the rubber-band code if it becomes unused.
-- [x] Keep the checkpoint card reachable while scrolling; do not auto-scroll it under the
-      sticky figure.
-- [x] Update `figureMachine` lock semantics and its tests, plus the e2e expectations.
+## Part 4 — Sequencing
 
-## Step 3 — Canvas label legibility
+1. ch17 Homogeneous Coordinates and ch18 Projection and the Camera.
+2. Graphics bridges in ch01, ch03, ch05, ch10, ch11 and ch12.
+3. ch19 Barycentric Coordinates and ch20 Normals.
+4. ch21 Rotations and Quaternions, ch22 Curves.
+5. ch23 Sampling and ch24 Conditioning.
 
-- [x] Compute the label sprite scale from `G.size` and the camera half-extents
-      (`viewHalfExtents`) instead of a fixed `[2, 0.5]` world size.
-- [x] Target a minimum on-screen text height (≈14–16 px) and clamp the resulting label width
-      to the visible world box.
-- [x] Tighten the offscreen texture bounds to the measured text and include the size in the
-      texture cache key.
-- [x] Apply the same treatment to `addMatrixLabel`.
-- [x] Refresh the visual baselines and compare desktop vs. mobile frames.
+## Verification per chapter
 
-## Step 4 — Math in answers
-
-- [x] Constrain `.math-inline` / `mjx-container` inside `.rich`: `max-width: 100%`,
-      horizontal overflow only when unavoidable, no clipping by the button.
-- [x] Restructure the answer button as a grid: key, answer content (`min-w-0`), state icon.
-      Matrix answers get a full-width row and `items-start` alignment.
-- [x] Apply the same fix to checkpoint feedback and review-sheet answers.
-- [x] Test with the matrix-heavy answers from ch03/ch04 at 360 px and desktop.
-
-## Step 5 — Audit sweep and polish
-
-- [x] TopBar density at 360 px (brand, episodes, prev/next, progress, reset).
-- [x] Controls overlay on slider-heavy chapters.
-- [x] Quiz modal on short and landscape screens.
-- [x] Focus rings, live-region noise, checkpoint card under the sticky figure.
-- [x] Remaining findings from Step 1.
-- [x] Any further issues the user adds.
-
-## Step 6 — Verification
-
-For each workstream: `bun run check`, `bun run build`, `bun run e2e` (desktop, 360 px,
-landscape), `bun run a11y`, `bun run lighthouse`. All gates are green for this rework.
+`content:compile` → `check` → `accuracy:update` → `visual:update` (if a scene changed) →
+`build` → `perf:update` → e2e desktop/360/landscape → `a11y` → `lighthouse` → commit.
