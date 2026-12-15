@@ -8,7 +8,7 @@ const V: Pt = [1, 2.5];
 
 /** |u × v| (the z component in 2D) is the parallelogram area = |det| from chapter 3. */
 export default defineScene({
-  id: 'ch05/crossarea', title: 'المساحة · Area', duration: 10, camera: '2d',
+  id: 'ch05/crossarea', title: 'Area', duration: 10, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.35 });
     const k = 0.5 + 0.5 * Math.sin(t * 0.6);

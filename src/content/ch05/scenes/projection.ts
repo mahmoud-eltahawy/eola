@@ -8,7 +8,7 @@ const U: Pt = [4, 0];
 
 /** The dot product is |u| times the length of v's shadow on u; watch it while v turns. */
 export default defineScene({
-  id: 'ch05/projection', title: 'الإسقاط · Projection', duration: 12, camera: '2d',
+  id: 'ch05/projection', title: 'Projection', duration: 12, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.4 });
     const angle = t * 0.5;

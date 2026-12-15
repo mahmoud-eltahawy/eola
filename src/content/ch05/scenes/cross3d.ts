@@ -8,7 +8,7 @@ const V: Vec3 = [0.5, 2, 1];
 
 /** u × v is perpendicular to both, with length = parallelogram area; right-hand rule. */
 export default defineScene({
-  id: 'ch05/cross3d', title: 'الضرب الاتجاهي · Cross product', duration: 10, camera: '3d',
+  id: 'ch05/cross3d', title: 'Cross product', duration: 10, camera: '3d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xz', alpha: 0.4, fade: true });
     drawAxes(g, { threeD: true, thickness: 1.5, alpha: 0.5 });

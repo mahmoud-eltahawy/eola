@@ -1,23 +1,23 @@
 ## {{dotProduct}}
 
-عملية على متجهين تعطي عددًا: $u \cdot v = |u||v|\cos\theta = u_x v_x + u_y v_y$.
+An operation on two vectors that returns a number: $u \cdot v = |u||v|\cos\theta = u_x v_x + u_y v_y$.
 
 ## {{crossProduct}}
 
-عملية على متجهين في 3D تعطي متجهًا عموديًا عليهما، طوله مساحة متوازي الأضلاع بينهما.
+An operation on two vectors in 3D that returns a vector perpendicular to both, whose length is the area of the parallelogram they span.
 
 ## {{projection}}
 
-ظل المتجه على اتجاه آخر: الجزء من $v$ الواقع على امتداد $u$.
+The shadow of a vector on another direction: the part of $v$ lying along $u$.
 
 ## {{orthogonal}}
 
-متعامدان: الزاوية بينهما $90^\circ$، أي $u \cdot v = 0$.
+At right angles: the angle between them is $90^\circ$, that is, $u \cdot v = 0$.
 
 ## {{magnitude}}
 
-طول المتجه $|v| = \sqrt{v_x^2 + v_y^2}$.
+The length of a vector: $|v| = \sqrt{v_x^2 + v_y^2}$.
 
 ## {{direction}}
 
-الجهة التي يشير إليها المتجه، وحدها يعطي متجه الوحدة.
+The way a vector points; it alone (with the length) determines the unit vector.

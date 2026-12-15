@@ -5,7 +5,7 @@ import { control, defineScene } from '~/engine/scene';
 
 /** Component-wise product: u·v = ux·vx + uy·vy, matching the geometric meaning. */
 export default defineScene({
-  id: 'ch05/dot', title: 'الضرب القياسي حسابيًا · Dot product', duration: 10, camera: '2d',
+  id: 'ch05/dot', title: 'Dot product', duration: 10, camera: '2d',
   controls: [
     control('ux', 'ux', 3, -4, 4, 1), control('uy', 'uy', 1, -4, 4, 1),
     control('vx', 'vx', 1, -4, 4, 1), control('vy', 'vy', 2, -4, 4, 1),

@@ -8,7 +8,7 @@ const W: Pt = [2, 1];
 
 /** A linear map to the number line *is* a dot product: the row [2 3] is the vector (2, 3). */
 export default defineScene({
-  id: 'ch05/duality', title: 'الازدواجية · Duality', duration: 10, camera: '2d',
+  id: 'ch05/duality', title: 'Duality', duration: 10, camera: '2d',
   draw(g, { t }) {
     drawInfiniteLine(g, [0, 0], W, COL.accent, { alpha: 0.5 });
     drawVector3(g, [0, 0], W, COL.accent, { headLength: 0.2 });

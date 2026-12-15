@@ -1,6 +1,6 @@
 <!-- threshold: 0.7 -->
 
-## ما ناتج $\begin{pmatrix} 2 \\ -1 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 4 \end{pmatrix}$؟
+## What is $\begin{pmatrix} 2 \\ -1 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 4 \end{pmatrix}$?
 
 - [ ] $5$
 - [x] $2$
@@ -10,27 +10,27 @@
 > [!NOTE]
 > $2\times 3 + (-1)\times 4 = 6 - 4 = 2$.
 
-## أي زوج من المتجهات متعامد؟
+## Which pair of vectors is orthogonal?
 
-- [ ] $(1, 1)$ و$(2, 2)$
-- [ ] $(1, 2)$ و$(2, 1)$
-- [ ] $(3, 0)$ و$(1, 1)$
-- [x] $(2, 3)$ و$(3, -2)$
-
-> [!NOTE]
-> متجهان متعامدان عندما يكون ناتج ضربهما القياسي صفرًا: $2\times 3 + 3\times(-2) = 0$.
-
-## ما اتجاه $u \times v$؟
-
-- [ ] في اتجاه $u$
-- [ ] في اتجاه $v$
-- [x] عمودي على كل من $u$ و$v$
-- [ ] يعتمد على الطولين فقط
+- [ ] $(1, 1)$ and $(2, 2)$
+- [ ] $(1, 2)$ and $(2, 1)$
+- [ ] $(3, 0)$ and $(1, 1)$
+- [x] $(2, 3)$ and $(3, -2)$
 
 > [!NOTE]
-> الضرب الاتجاهي متجه عمودي على المستوى الذي يحدده المتجهان.
+> Two vectors are orthogonal when their dot product is zero: $2\times 3 + 3\times(-2) = 0$.
 
-## ما مساحة متوازي الأضلاع الذي يحدده $(3, 0)$ و$(0, 2)$؟
+## What is the direction of $u \times v$?
+
+- [ ] Along $u$
+- [ ] Along $v$
+- [x] Perpendicular to both $u$ and $v$
+- [ ] It depends only on the two lengths
+
+> [!NOTE]
+> The cross product is a vector perpendicular to the plane determined by the two vectors.
+
+## What is the area of the parallelogram spanned by $(3, 0)$ and $(0, 2)$?
 
 - [ ] $2$
 - [ ] $3$
@@ -38,19 +38,19 @@
 - [ ] $5$
 
 > [!NOTE]
-> $|3 \times 2 - 0 \times 0| = 6$، وهي أيضًا $|\det|$.
+> $|3 \times 2 - 0 \times 0| = 6$, which is also $|\det|$.
 
-## إذا كان الإسقاط في الاتجاه المعاكس للمتجه، فماذا تكون إشارة الضرب القياسي؟
+## If the projection points opposite to the vector, what is the sign of the dot product?
 
-- [ ] موجبة دائمًا
-- [x] سالبة
-- [ ] صفرًا
-- [ ] لا معنى لها
+- [ ] Always positive
+- [x] Negative
+- [ ] Zero
+- [ ] It has no meaning
 
 > [!NOTE]
-> الزاوية منفرجة ($> 90^\circ$)، وجيب تمامها سالب.
+> The angle is obtuse ($> 90^\circ$), and its cosine is negative.
 
-## التحويل $(x, y) \mapsto 3x + y$ هو ضرب قياسي في أي متجه؟
+## The map $(x, y) \mapsto 3x + y$ is a dot product with which vector?
 
 - [ ] $\begin{pmatrix} 3 \\ 0 \end{pmatrix}$
 - [ ] $\begin{pmatrix} 1 \\ 3 \end{pmatrix}$
@@ -58,4 +58,4 @@
 - [ ] $\begin{pmatrix} 3x \\ y \end{pmatrix}$
 
 > [!NOTE]
-> معاملات المتجه هي معاملات التحويل: 3 و1.
+> The coefficients of the map are the components of the vector: 3 and 1.

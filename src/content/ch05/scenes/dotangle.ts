@@ -9,7 +9,7 @@ const R = 3;
 
 /** u·v = |u||v|cosθ: zero at 90°, negative once the angle is obtuse. */
 export default defineScene({
-  id: 'ch05/dotangle', title: 'الزاوية والإشارة · Angle and sign', duration: 10, camera: '2d',
+  id: 'ch05/dotangle', title: 'Angle and sign', duration: 10, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.4 });
     const theta = Math.PI * (0.5 - 0.5 * Math.cos(t * 0.7)); // 0..π smoothly

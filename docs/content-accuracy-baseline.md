@@ -13,6 +13,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch02 · Linear Combinations and Basis | 5 | 5 | 6 | 36 | 0 |
 | ch03 · Matrices and Transformations | 6 | 6 | 6 | 37 | 0 |
 | ch04 · Equations and the Inverse Matrix | 7 | 7 | 6 | 48 | 0 |
+| ch05 · Dot and Cross Products | 6 | 6 | 6 | 25 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -624,3 +625,128 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{nullSpace}}: Every vector the map sends to the zero vector. Its dimension is the nullity.
 - [ ] {{rank}}: The dimension of the column space: the number of independent columns. For a $2\times 2$ matrix, $\operatorname{rank} + \operatorname{nullity} = 2$.
 - [ ] {{identityMatrix}}: The matrix $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$: it moves nothing and is neutral under multiplication.
+
+## ch05 · Dot and Cross Products
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `projection`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `dot`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `dotangle`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `duality`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 5 `cross3d`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 6 `crossarea`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Why multiply two vectors? · scene ch05/projection
+
+- No numeric claims.
+
+#### Section 2: Computationally · scene ch05/dot
+
+- [ ] line 5: `\begin{pmatrix} 1 \\ 2 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 4 \end{pmatrix}`
+- [ ] line 6: `11`
+- [ ] line 7: `7`
+- [ ] line 8: `10`
+- [ ] line 9: `5`
+- [ ] line 10: `1\times 3 + 2\times 4 = 3 + 8 = 11`
+
+#### Section 3: Geometrically: projection and sign · scene ch05/dotangle
+
+- [ ] line 1: `90^\circ`
+- [ ] line 5: `u \cdot v = 0`
+- [ ] line 10: `\cos 90^\circ = 0`
+
+#### Section 4: Duality · scene ch05/duality
+
+- [ ] line 1: `[2\ 1]`
+- [ ] line 1: `2x + y`
+- [ ] line 1: `(2,1)`
+- [ ] line 5: `(x, y) \mapsto 4x - y`
+- [ ] line 6: `\begin{pmatrix} 4 \\ 1 \end{pmatrix}`
+- [ ] line 7: `\begin{pmatrix} 4 \\ -1 \end{pmatrix}`
+- [ ] line 8: `\begin{pmatrix} -1 \\ 4 \end{pmatrix}`
+- [ ] line 9: `\begin{pmatrix} 4x \\ -y \end{pmatrix}`
+- [ ] line 10: `-1`
+
+#### Section 5: The cross product in 3D · scene ch05/cross3d
+
+- No numeric claims.
+
+#### Section 6: Area = |u×v| · scene ch05/crossarea
+
+- [ ] line 8: `u = (2, 0)`
+- [ ] line 8: `v = (0, 3)`
+- [ ] line 9: `3`
+- [ ] line 10: `5`
+- [ ] line 11: `6`
+- [ ] line 12: `12`
+- [ ] line 13: `|u \times v| = |2\cdot 3 - 0\cdot 0| = 6`
+
+### Checkpoints
+
+- [ ] Section 1 (Why multiply two vectors?):
+  Question: What does $u \cdot v$ measure?
+    Answers: ✓ The product of the lengths times the cosine of the angle between them | · The area of a parallelogram | · The sum of the lengths | · The angle only
+    Explanation: $u \cdot v = |u|\,|v|\cos\theta$: the length of $u$ times the length of the projection of $v$ onto it.
+- [ ] Section 2 (Computationally):
+  Question: What is $\begin{pmatrix} 1 \\ 2 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 4 \end{pmatrix}$?
+    Answers: ✓ $11$ | · $7$ | · $10$ | · $5$
+    Explanation: $1\times 3 + 2\times 4 = 3 + 8 = 11$.
+- [ ] Section 3 (Geometrically: projection and sign):
+  Question: When is $u \cdot v = 0$?
+    Answers: · Only when one of them is zero | ✓ When they are orthogonal (or one of them is zero) | · When they are parallel | · When their lengths are equal
+    Explanation: $\cos 90^\circ = 0$, and any vector dotted with the zero vector is zero too.
+- [ ] Section 4 (Duality):
+  Question: The map $(x, y) \mapsto 4x - y$ is a dot product with which vector?
+    Answers: · $\begin{pmatrix} 4 \\ 1 \end{pmatrix}$ | ✓ $\begin{pmatrix} 4 \\ -1 \end{pmatrix}$ | · $\begin{pmatrix} -1 \\ 4 \end{pmatrix}$ | · $\begin{pmatrix} 4x \\ -y \end{pmatrix}$
+    Explanation: The coefficients are 4 for $x$ and $-1$ for $y$, and those are the components of the vector.
+- [ ] Section 5 (The cross product in 3D):
+  Question: What is $\hat{\imath} \times \hat{\jmath}$?
+    Answers: · $\hat{\imath}$ | · $\hat{\jmath}$ | ✓ $\hat{k}$ | · The zero vector
+    Explanation: Right hand: from the x-axis to the y-axis, the z-axis wins, which is $\hat{k}$.
+- [ ] Section 6 (Area = |u×v|):
+  Question: If $u = (2, 0)$ and $v = (0, 3)$, what is the area of the parallelogram between them?
+    Answers: · $3$ | · $5$ | ✓ $6$ | · $12$
+    Explanation: $|u \times v| = |2\cdot 3 - 0\cdot 0| = 6$.
+
+### Quiz keys
+
+- [ ] Question 1:
+  What is $\begin{pmatrix} 2 \\ -1 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 4 \end{pmatrix}$?
+    Answers: · $5$ | ✓ $2$ | · $10$ | · $-2$
+    Explanation: $2\times 3 + (-1)\times 4 = 6 - 4 = 2$.
+- [ ] Question 2:
+  Which pair of vectors is orthogonal?
+    Answers: · $(1, 1)$ and $(2, 2)$ | · $(1, 2)$ and $(2, 1)$ | · $(3, 0)$ and $(1, 1)$ | ✓ $(2, 3)$ and $(3, -2)$
+    Explanation: Two vectors are orthogonal when their dot product is zero: $2\times 3 + 3\times(-2) = 0$.
+- [ ] Question 3:
+  What is the direction of $u \times v$?
+    Answers: · Along $u$ | · Along $v$ | ✓ Perpendicular to both $u$ and $v$ | · It depends only on the two lengths
+    Explanation: The cross product is a vector perpendicular to the plane determined by the two vectors.
+- [ ] Question 4:
+  What is the area of the parallelogram spanned by $(3, 0)$ and $(0, 2)$?
+    Answers: · $2$ | · $3$ | ✓ $6$ | · $5$
+    Explanation: $|3 \times 2 - 0 \times 0| = 6$, which is also $|\det|$.
+- [ ] Question 5:
+  If the projection points opposite to the vector, what is the sign of the dot product?
+    Answers: · Always positive | ✓ Negative | · Zero | · It has no meaning
+    Explanation: The angle is obtuse ($> 90^\circ$), and its cosine is negative.
+- [ ] Question 6:
+  The map $(x, y) \mapsto 3x + y$ is a dot product with which vector?
+    Answers: · $\begin{pmatrix} 3 \\ 0 \end{pmatrix}$ | · $\begin{pmatrix} 1 \\ 3 \end{pmatrix}$ | ✓ $\begin{pmatrix} 3 \\ 1 \end{pmatrix}$ | · $\begin{pmatrix} 3x \\ y \end{pmatrix}$
+    Explanation: The coefficients of the map are the components of the vector: 3 and 1.
+
+### Terms
+
+- [ ] {{dotProduct}}: An operation on two vectors that returns a number: $u \cdot v = |u||v|\cos\theta = u_x v_x + u_y v_y$.
+- [ ] {{crossProduct}}: An operation on two vectors in 3D that returns a vector perpendicular to both, whose length is the area of the parallelogram they span.
+- [ ] {{projection}}: The shadow of a vector on another direction: the part of $v$ lying along $u$.
+- [ ] {{orthogonal}}: At right angles: the angle between them is $90^\circ$, that is, $u \cdot v = 0$.
+- [ ] {{magnitude}}: The length of a vector: $|v| = \sqrt{v_x^2 + v_y^2}$.
+- [ ] {{direction}}: The way a vector points; it alone (with the length) determines the unit vector.
