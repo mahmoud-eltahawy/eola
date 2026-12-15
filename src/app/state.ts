@@ -40,6 +40,31 @@ export const valuesFor = (scene: Scene): ParamValues => ({ ...defaultsOf(scene),
 /** Checkpoints already passed (key = `chapterId:sectionIndex`), restored across reloads. */
 export const isPassed = (key: string): boolean => progress().checkpoints[key] === true;
 
+/** Passed checkpoints in one chapter (only indices that exist in the current content count). */
+export const passedIn = (chapter: string, sections: number): number => {
+  let n = 0;
+  for (let i = 0; i < sections; i += 1) if (progress().checkpoints[`${chapter}:${i}`] === true) n += 1;
+  return n;
+};
+
+export const chapterComplete = (chapter: string, sections: number): boolean =>
+  sections > 0 && passedIn(chapter, sections) === sections;
+
+/** Overall completion across the curriculum (stale keys from older content are ignored). */
+export function overallProgress(chapters: readonly { readonly id: string; readonly sections: number }[]): {
+  readonly done: number;
+  readonly total: number;
+  readonly percent: number;
+} {
+  let done = 0;
+  let total = 0;
+  for (const c of chapters) {
+    done += passedIn(c.id, c.sections);
+    total += c.sections;
+  }
+  return { done, total, percent: total === 0 ? 0 : Math.round((done / total) * 100) };
+}
+
 export const markPassed = (key: string): void => { update((p) => withCheckpoint(p, key)); };
 
 export const setParam = (sceneId: string, id: string, value: number): void => {

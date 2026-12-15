@@ -6,44 +6,14 @@ No item ships without its gate passing. Items are sequenced by dependency, not b
 
 ---
 
-## Definition of "perfect" (quality bars)
-
-| Axis | Bar |
-|---|---|
-| Correctness | Every formula, checkpoint answer, quiz answer, and scene claim independently verified; geometry never clipped on any viewport |
-| Learning | Every section: bridge → imagination hook → animation → mandatory checkpoint; objectives + closing concept map per chapter |
-| UX | Pause/resume exactly where left off (across reloads); no dead ends when stuck; fully keyboard-operable |
-| Accessibility | WCAG 2.2 AA: keyboard-only completion possible, screen-reader text for every animation, focus visible, contrast ≥ 4.5:1, reduced-motion respected |
-| Performance | Main bundle ≤ 60 kB gzip (app code); each chapter ≤ 25 kB gzip; ≥ 55 fps on a mid-range phone while a scene plays; LCP < 2.5 s on 4G |
-| Reliability | 0 page errors across the full e2e sweep; chapter load failures degrade to a readable message, never a blank page |
-| Maintainability | CI gates: typecheck, lint, unit tests, e2e, visual regression, bundle budgets, generated-content freshness — all green on every change |
-
+## Definition of "perfect" ( DONE )
 ---
 
-## Phase 0 — Baseline and safety net (first)
+## Phase 0 — Baseline and safety net ( DONE )
 
-Audit exists only in chat history today; make it mechanical.
+## Phase 1 — Code architecture hardening ( DONE )
 
-1. **Visual regression**: screenshot every scene at 3 timestamps × desktop/mobile; store baselines; fail on diffs. This permanently replaces the manual overflow hunts.
-2. **Performance baseline**: record per-scene frame-time (draw cost), label-texture allocations per frame, bundle sizes per chunk, and Lighthouse scores. Budgets become CI assertions.
-3. **Accessibility baseline**: axe-core pass + manual keyboard walk; record violations as the Phase 2 backlog with priorities.
-4. **Content accuracy baseline**: checklist per chapter (every numeric claim in lessons/checkpoints/quizzes recomputed; every scene claim checked against its code).
-
-Exit gate: CI green on main; baselines recorded; no open P0 defects.
-
-## Phase 1 — Code architecture hardening
-
-1. **Split the main bundle.** three.js currently ships in the initial chunk (~165 kB gzip main). Lazy-load `Figure`/`Stage` (dynamic import from `ChapterView`, like chapters) so first paint is app shell + text only. Budget: main ≤ 60 kB gzip.
-2. **Figure state machine rewrite.** The imperative signal-mirror logic in `Figure.tsx` (~356 lines, site of the stale-read lock bug and the IO-guard patch) becomes an explicit pure reducer: `events (status, sceneChanged, confirm, pick, pass, replay) → state (phase, lock, revealed)` with unit tests for every transition, including fail→replay and scene-switch mid-gate. No read-after-write on signals, ever.
-3. **Stage performance.** (a) Label texture cache keyed by text+style+DPR (today every label redraws its offscreen canvas every frame). (b) Skip redraws when params/camera are unchanged for slider scenes. (c) Adaptive pixel ratio under sustained frame time. (d) Dispose audit: zero leaked geometries/textures after 60 s of any scene (test).
-4. **Scene bounds test harness.** Generalize the `numberLine` test: every scene's `draw` runs at sampled times and slider extremes against a stubbed G; assert no throw and all geometry within the guaranteed ±8 view box.
-5. **Persistence layer.** Versioned `localStorage` for: passed checkpoints, active section per chapter, slider positions, best quiz scores. Schema version + migration + reset-progress UI. (Replaces today's session-only state.)
-6. **Robustness.** `ErrorBoundary` around figure and chapter view; WebGL-unavailable fallback showing the section text and a notice; failed chunk load → retry button; `tryAsync` around dynamic imports consistently.
-7. **Generated-content hygiene.** `compiled.ts` files total ~970 KB of committed source. Add a CI diff-summary (regenerate and show changed chapters) so content PRs are reviewable; keep the freshness test.
-
-Exit gate: main-bundle budget met, reducer tests cover all transitions, zero leaked resources in the 60 s soak test, progress survives reload in e2e.
-
-## Phase 2 — UX perfection
+## Phase 2 — UX perfection ( DONE )
 
 1. **Orientation**: TopBar gains per-chapter completion (✓ when all checkpoints passed), overall progress %, prev/next chapter buttons, and a chapters overview page (objectives + scene thumbnails per chapter). Resume-where-you-left-off on reload (Phase 1.5).
 2. **Checkpoint UX**: after 2 failed attempts show a targeted hint (authored per checkpoint — extends the grammar with an optional hint paragraph); a «راجع هذا القسم» escape that scrolls to the section top and replays; attempts are never punished beyond the replay loop.

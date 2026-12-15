@@ -10,6 +10,14 @@ describe('parseLesson', () => {  test('title, preamble summary and scene-bound s
     expect(r.value.sections.map((s) => s.scene)).toEqual(['first', 'second']);
     expect(r.value.sections[0]?.body).toBe('نص أ');
   });
+  test('scene-alt is read right after the scene directive and never eats a check marker', () => {
+    const r = parseLesson('# ع\n\n## أ\n<!-- scene: first -->\n<!-- scene-alt: سهم يتحرك يمينًا -->\n\nنص أ\n\n<!-- check: question -->\nس؟\n\n- [ ] 1\n- [x] 2\n- [ ] 3\n\n> [!NOTE]\n> ش.\n');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.value.sections[0]?.sceneAlt).toBe('سهم يتحرك يمينًا');
+    expect(r.value.sections[0]?.checkpoint?.question).toBe('س؟');
+    expect(parseLesson('# ع\n\n## أ\n<!-- scene: first -->\n<!-- scene-alt:  -->\nنص').ok).toBe(false);
+  });
   test('an epigraph is split from the summary', () => {
     const r = parseLesson('# ع\n\n> «حكمة»\n> — مصدر\n\nملخص\n\n## أ\n<!-- scene: x -->\nنص\n');
     expect(r.ok).toBe(true);
@@ -44,6 +52,14 @@ describe('parseLesson', () => {  test('title, preamble summary and scene-bound s
   test('only <!-- check: question --> is a checkpoint marker', () => {
     const r = parseLesson('# ع\n\n## أ\n<!-- scene: x -->\n\nنص\n\n<!-- check: task -->\nحرّك المنزلقات.\n');
     expect(r.ok).toBe(false);
+  });
+  test('a checkpoint may carry a TIP hint after its explanation; a quiz may not', () => {
+    const md = '# ع\n\n## أ\n<!-- scene: x -->\n\nنص\n\n<!-- check: question -->\nس؟\n\n- [ ] 1\n- [x] 2\n- [ ] 3\n\n> [!NOTE]\n> لأن 2.\n\n> [!TIP]\n> تذكّر أن الجمع بسيط.\n';
+    const r = parseLesson(md);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.value.sections[0]?.checkpoint?.hint).toBe('تذكّر أن الجمع بسيط.');
+    expect(parseQuizMd('## س؟\n\n- [x] أ\n- [ ] ب\n\n> [!NOTE]\n> ش.\n\n> [!TIP]\n> تلميح.\n').ok).toBe(false);
   });
   test('broken checkpoints are errors', () => {
     const withCheck = (check: string): string => `# ع\n\n## أ\n<!-- scene: x -->\n\nنص\n\n${check}`;

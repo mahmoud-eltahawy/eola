@@ -11,7 +11,7 @@
  * - a passed checkpoint never locks, and never re-offers its question.
  */
 
-export type FigurePhase = 'idle' | 'confirm' | 'task';
+export type FigurePhase = 'idle' | 'confirm' | 'task' | 'feedback' | 'review';
 
 export interface FigureState {
   readonly phase: FigurePhase;
@@ -20,8 +20,10 @@ export interface FigureState {
   /** The checkpoint card is on screen. */
   readonly revealed: boolean;
   readonly passed: boolean;
-  /** A wrong answer happened: the confirmation shows the explanation. */
-  readonly failedOnce: boolean;
+  /** Wrong answers for the current gate: the feedback card and then the hint use it. */
+  readonly attempts: number;
+  /** The answer picked on the last wrong attempt (shown as wrong, never as correct). */
+  readonly picked: number | undefined;
   readonly playing: boolean;
   readonly hasCheckpoint: boolean;
 }
@@ -30,19 +32,36 @@ export type FigureEvent =
   | { readonly type: 'status'; readonly phase: 'playing' | 'paused' | 'finished' }
   | { readonly type: 'sceneChanged'; readonly hasCheckpoint: boolean; readonly passed: boolean; readonly animate: boolean }
   | { readonly type: 'confirm' }
-  | { readonly type: 'pick'; readonly correct: boolean }
+  | { readonly type: 'pick'; readonly correct: boolean; readonly index: number }
   | { readonly type: 'pass' }
-  | { readonly type: 'replay' };
+  | { readonly type: 'replay' }
+  | { readonly type: 'review' }
+  | { readonly type: 'dismissReview' };
 
 /** Side effects the UI applies for a transition (the machine itself touches nothing). */
-export type FigureEffect = 'lock' | 'unlock' | 'hideText' | 'showText' | 'offerConfirm' | 'passed';
+export type FigureEffect =
+  | 'lock'
+  | 'unlock'
+  | 'hideText'
+  | 'showText'
+  | 'offerConfirm'
+  | 'focusCheckpoint'
+  | 'focusFeedback'
+  | 'focusSection'
+  | 'focusReview'
+  | 'announceReveal'
+  | 'announceQuestion'
+  | 'announceFail'
+  | 'announceReview'
+  | 'passed';
 
 export const initialFigureState: FigureState = {
   phase: 'idle',
   lock: false,
   revealed: false,
   passed: false,
-  failedOnce: false,
+  attempts: 0,
+  picked: undefined,
   playing: false,
   hasCheckpoint: false,
 };
@@ -53,7 +72,7 @@ const gatePending = (s: FigureState): boolean => s.hasCheckpoint && !s.passed &&
 const relock = (s: FigureState): FigureState => ({ ...s, lock: s.playing || gatePending(s) });
 
 const passed = (s: FigureState): FigureState => ({
-  ...s, phase: 'idle', revealed: false, passed: true, failedOnce: false, lock: false,
+  ...s, phase: 'idle', revealed: false, passed: true, attempts: 0, picked: undefined, lock: false,
 });
 
 export function reduce(state: FigureState, event: FigureEvent): FigureState {
@@ -79,7 +98,8 @@ export function reduce(state: FigureState, event: FigureEvent): FigureState {
         lock: event.animate || phase === 'confirm',
         revealed: phase !== 'idle',
         passed: event.passed,
-        failedOnce: false,
+        attempts: 0,
+        picked: undefined,
         playing: event.animate,
         hasCheckpoint: event.hasCheckpoint,
       };
@@ -89,10 +109,14 @@ export function reduce(state: FigureState, event: FigureEvent): FigureState {
       return { ...state, phase: 'task', revealed: true, lock: true };
     case 'pick':
       if (state.phase !== 'task') return state;
-      // A wrong pick hides the question, restores the text, and unlocks until the replay starts.
+      // A wrong pick keeps the card up with feedback: no scrolling, no hidden explanation.
       return event.correct
         ? passed(state)
-        : { ...state, phase: 'idle', revealed: false, failedOnce: true, lock: false };
+        : { ...state, phase: 'feedback', revealed: true, attempts: state.attempts + 1, picked: event.index, lock: true };
+    case 'review':
+      return state.phase === 'feedback' ? { ...state, phase: 'review', revealed: true, lock: true } : state;
+    case 'dismissReview':
+      return state.phase === 'review' ? { ...state, phase: 'feedback', revealed: true, lock: true } : state;
     case 'pass':
       return state.passed ? state : passed(state);
     case 'replay':
@@ -108,10 +132,16 @@ export function effectsOf(event: FigureEvent, prev: FigureState, next: FigureSta
   const out: FigureEffect[] = [];
   if (prev.lock !== next.lock) out.push(next.lock ? 'lock' : 'unlock');
   if (prev.phase !== next.phase) {
-    if (next.phase === 'task') out.push('hideText');
-    else if (prev.phase === 'task') out.push('showText');
+    if (next.phase === 'task' || next.phase === 'feedback' || next.phase === 'review') out.push('hideText');
+    else out.push('showText'); // the remaining phases are idle and confirm
     if (prev.phase === 'idle' && next.phase === 'confirm') out.push('offerConfirm');
   }
+  if (next.phase === 'confirm' && prev.phase !== 'confirm') out.push('focusCheckpoint', 'announceReveal');
+  if (next.phase === 'task' && prev.phase !== 'task') out.push('focusCheckpoint', 'announceQuestion');
+  if (event.type === 'pick' && !event.correct) out.push('announceFail', 'focusFeedback');
+  if (event.type === 'review') out.push('focusReview', 'announceReview');
+  if (event.type === 'dismissReview') out.push('focusCheckpoint');
+  if (event.type === 'replay' && prev.phase !== 'idle') out.push('focusSection');
   if ((event.type === 'pick' || event.type === 'pass') && !prev.passed && next.passed) out.push('passed');
   return out;
 }

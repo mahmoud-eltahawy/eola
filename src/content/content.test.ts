@@ -30,6 +30,8 @@ describe('content', () => {
       const r = await loadChapter(entry.id);
       if (!r.ok) throw new Error(r.error); // oxlint-disable-line project/no-throw -- test assertion
       const ch = r.value;
+      expect(ch.sections.length).toBe(entry.sections);
+      expect(entry.summary.length).toBeGreaterThan(0);
       const text = [ch.summary, ...ch.sections.map((s) => s.body), ...ch.glossary.map((g) => g[1]),
         ...ch.quiz.questions.flatMap((q) => [q.question, q.explanation, ...(q.kind === 'choice' ? q.answers : [])])];
       expect(text.flatMap(unknownTerms)).toEqual([]);

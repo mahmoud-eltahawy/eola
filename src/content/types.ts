@@ -28,12 +28,16 @@ export interface Checkpoint {
   /** Index into `answers`. */
   readonly correct: number;
   readonly explanation: Html;
+  /** Shown after repeated failures (authored `> [!TIP]`). */
+  readonly hint?: Html;
 }
 
 /** A lesson section: prose (authored in `lesson.md`, formatted at load) bound to a canvas scene. */
 export interface Section {
   readonly scene: Scene;
   readonly title: string;
+  /** Screen-reader description of the scene (authored `scene-alt`, or a title fallback). */
+  readonly sceneAlt: string;
   readonly body: Html;
   /** Must be passed (hard gate) before the reader can scroll past the section. */
   readonly checkpoint?: Checkpoint;
@@ -58,6 +62,7 @@ export interface Chapter {
 export interface CompiledSection {
   readonly title: string;
   readonly scene: string;
+  readonly sceneAlt?: string;
   readonly body: string;
   readonly checkpoint?: CompiledCheckpoint;
 }
@@ -83,6 +88,7 @@ export interface CompiledCheckpoint {
   readonly answers: readonly string[];
   readonly correct: number;
   readonly explanation: string;
+  readonly hint?: string;
 }
 
 /** The generated `compiled.ts` of a chapter: markdown and math already rendered to HTML strings. */

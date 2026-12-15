@@ -62,11 +62,12 @@ question, 3+ task-list answers (exactly one `- [x]`) and a `> [!NOTE]` explanati
 2. when it finishes, a green **«فهمت، أظهر السؤال»** button appears under the section text;
 3. clicking it swaps the button for the question and hides the section text (so it cannot be answered by copying it);
 4. a correct answer marks the section ✓, unlocks scrolling and moves to the next section;
-   a wrong answer hides the question, restores the text and **replays the animation** (the explanation is shown
-   next to the confirmation button on the retry).
+   a wrong answer keeps the card up with the explanation and two ways forward: replay the animation, or
+   review the section in a sheet (the sheet is scrollable; the gate stays hard). After two wrong attempts
+   the checkpoint's authored `> [!TIP]` hint appears.
 
-The gate is hard: while the confirmation or question is pending, scrolling stays locked (the rubber band bounces
-and pulses the card). Passed checkpoints are remembered per session (`app/state.ts`). Scenes with sliders are
+The gate is hard: while the confirmation, question, feedback or review is pending, scrolling stays locked
+(the rubber band bounces and pulses the card). Passed checkpoints are persisted (`app/state.ts`). Scenes with sliders are
 "hands-on": explore freely with the sliders, then the same checkpoint gate applies. The red skip button only
 finishes the animation; it does not bypass the checkpoint.
 
@@ -96,6 +97,7 @@ The first line of a section is its scene directive:
 ```md
 ## المتجه كسهم
 <!-- scene: physics -->
+<!-- scene-alt: سهم يطول ويقصر بينما يتغير عدد مكتوب تحته -->
 
 Prose in markdown, math in LaTeX: $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
 
@@ -103,6 +105,10 @@ Prose in markdown, math in LaTeX: $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
 > GitHub alerts become styled boxes (`TIP`, `NOTE`, `IMPORTANT`, `WARNING`, `CAUTION`).
 ```
 The scene name must exist in the chapter's `index.ts` scene map (`<!-- scene: span -->` may repeat).
+The optional `<!-- scene-alt: ... -->` line right after the scene directive is the canvas description
+for screen readers; without it the section title and the scene title are used. In a checkpoint, a
+`> [!TIP]` block after the `> [!NOTE]` explanation is the hint shown after two failed attempts
+(`quiz.md` has no hints).
 
 **`quiz.md`** — an optional `<!-- threshold: 0.7 -->` line (default 0.7), then one `##` per question:
 the heading is the question, task-list items are the answers (exactly one `- [x]`), and the explanation is

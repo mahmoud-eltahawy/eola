@@ -1,14 +1,39 @@
-import { createSignal, For, Show } from 'solid-js';
+import { createSignal, For, onCleanup, Show } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import type { ChapterId } from '~/core/chapterId';
 import { CURRICULUM } from '~/content/curriculum';
-import { resetAll } from './state';
+import { chapterComplete, overallProgress, resetAll } from './state';
 
 const PILL = 'rounded-full px-3 py-1 text-[13px] whitespace-nowrap no-underline';
+const NAV_PILL = 'flex size-9 shrink-0 items-center justify-center rounded-full bg-white/5 text-[15px] leading-none text-muted no-underline hover:text-fg';
 
 export function TopBar(props: { readonly current: ChapterId | undefined }): JSX.Element {
   // Reset is two-step: the first click arms it, so progress is never wiped by one stray click.
   const [armed, setArmed] = createSignal(false);
+  const index = (): number => CURRICULUM.findIndex((c) => c.id === props.current);
+  const previous = (): (typeof CURRICULUM)[number] | undefined => {
+    const i = index();
+    return i > 0 ? CURRICULUM[i - 1] : undefined;
+  };
+  const following = (): (typeof CURRICULUM)[number] | undefined => {
+    const i = index();
+    return i >= 0 && i < CURRICULUM.length - 1 ? CURRICULUM[i + 1] : undefined;
+  };
+  const progress = (): { readonly done: number; readonly total: number; readonly percent: number } => overallProgress(CURRICULUM);
+
+  // The figure sticks right below the bar, so its height is published as a CSS variable.
+  let headerRo: ResizeObserver | undefined;
+  const measureHeader = (el: HTMLElement): void => {
+    headerRo?.disconnect();
+    headerRo = new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--topbar-h', `${el.getBoundingClientRect().height}px`);
+    });
+    headerRo.observe(el);
+  };
+  onCleanup(() => {
+    headerRo?.disconnect();
+    document.documentElement.style.removeProperty('--topbar-h');
+  });
 
   // Bring the current episode into view once the strip is laid out.
   requestAnimationFrame(() => {
@@ -26,35 +51,59 @@ export function TopBar(props: { readonly current: ChapterId | undefined }): JSX.
   };
 
   return (
-    <header class="sticky top-0 z-30 flex items-center gap-4 border-b border-line bg-bg/90 px-5 py-2.5 backdrop-blur-md">
-      <a class="font-bold whitespace-nowrap text-accent no-underline" href="?">جوهر الجبر الخطي</a>
-      <nav class="episodes flex gap-1.5 overflow-x-auto [scrollbar-width:thin]" onWheel={onWheel}>
+    <header
+      ref={measureHeader}
+      class="sticky top-0 z-30 flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line bg-bg/90 pb-2.5 backdrop-blur-md"
+      style={{
+        'padding-top': 'calc(0.625rem + env(safe-area-inset-top))',
+        'padding-right': 'max(1.25rem, env(safe-area-inset-right))',
+        'padding-left': 'max(1.25rem, env(safe-area-inset-left))',
+      }}
+    >
+      <a class="order-1 font-bold whitespace-nowrap text-accent no-underline" href="?overview=1">جوهر الجبر الخطي</a>
+      <nav class="episodes order-3 flex min-w-0 basis-full gap-1.5 overflow-x-auto [scrollbar-width:thin] md:order-2 md:basis-auto md:flex-1" onWheel={onWheel}>
         <For each={CURRICULUM}>
           {(c, i) => (
             <Show
               when={c.ready}
-              fallback={<span class={`${PILL} bg-white/4 text-muted opacity-45`} title="قريبًا">{i() + 1}. {c.title}</span>}
+              fallback={<span class={`${PILL} bg-white/4 text-muted`} title="قريبًا">{i() + 1}. {c.title}</span>}
             >
               <a
                 href={`?chapter=${c.id}`}
+                aria-current={c.id === props.current ? 'page' : undefined}
                 class={`${PILL} ${c.id === props.current ? 'bg-accent font-semibold text-bg' : 'bg-white/5 text-muted hover:text-fg'}`}
               >
+                <Show when={chapterComplete(c.id, c.sections)}><span class="me-1 text-ok">✓</span></Show>
                 {i() + 1}. {c.title}
               </a>
             </Show>
           )}
         </For>
       </nav>
-      <div class="ms-auto flex shrink-0 items-center gap-1.5">
+      <div class="order-2 ms-auto flex shrink-0 flex-wrap items-center justify-end gap-1.5">
+        <Show when={previous()}>
+          {(c) => (
+            <a class={NAV_PILL} href={`?chapter=${c().id}`} aria-label={`الفصل السابق: ${c().title}`} title={`الفصل السابق: ${c().title}`}>→</a>
+          )}
+        </Show>
+        <Show when={following()}>
+          {(c) => (
+            <a class={NAV_PILL} href={`?chapter=${c().id}`} aria-label={`الفصل التالي: ${c().title}`} title={`الفصل التالي: ${c().title}`}>←</a>
+          )}
+        </Show>
+        <span class="rounded-full bg-white/5 px-2.5 py-1 font-mono text-[12px] whitespace-nowrap text-muted" title={`${progress().done} من ${progress().total} قسمًا`}>
+          <span class="sr-only">أكملت {progress().done} من {progress().total} قسمًا: </span>{progress().percent}%
+        </span>
         <Show
           when={armed()}
           fallback={
             <button
-              class="cursor-pointer rounded-full bg-white/5 px-3 py-1 text-[13px] whitespace-nowrap text-muted hover:text-fg"
+              class="cursor-pointer rounded-full bg-white/5 px-2.5 py-1 text-[13px] whitespace-nowrap text-muted hover:text-fg sm:px-3"
+              aria-label="إعادة ضبط التقدّم المحفوظ"
               title="إعادة ضبط التقدّم المحفوظ"
               onClick={() => { setArmed(true); }}
             >
-              ↺ إعادة الضبط
+              <span aria-hidden="true">↺</span><span class="hidden sm:inline"> إعادة الضبط</span>
             </button>
           }
         >

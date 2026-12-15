@@ -12,23 +12,30 @@ import { answerClass, statusLabel } from './ui';
 function Controls(props: { readonly scene: Scene }): JSX.Element {
   return (
     <Show when={props.scene.controls.length > 0}>
-      <div class="absolute inset-x-3 bottom-3 z-[8] grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-x-4 gap-y-1.5 rounded-xl bg-black/75 px-3.5 py-2.5 text-[13px] text-muted backdrop-blur-md [direction:ltr]">
+      <div
+        class="absolute inset-x-3 z-[8] grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-x-4 gap-y-1.5 rounded-xl bg-black/75 px-3.5 py-2.5 text-[13px] text-muted backdrop-blur-md [direction:ltr]"
+        style={{ bottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}
+      >
         <For each={props.scene.controls}>
           {(c) => {
             const value = (): number => valuesFor(props.scene)[c.id] ?? c.value;
+            const id = (): string => `slider-${props.scene.id}-${c.id}`;
             return (
               <label class="grid grid-cols-[auto_1fr_auto] items-center gap-2">
                 <span class="font-semibold text-fg">{c.label}</span>
                 <input
-                  class="w-full accent-accent"
+                  id={id()}
+                  class="h-11 w-full accent-accent"
                   type="range"
                   min={c.min}
                   max={c.max}
                   step={c.step}
                   value={value()}
+                  aria-label={c.label}
+                  aria-valuetext={`${c.label}: ${value()}`}
                   onInput={(e) => { setParam(props.scene.id, c.id, e.currentTarget.valueAsNumber); }}
                 />
-                <output class="min-w-[2.2em] text-end font-mono text-accent">{value()}</output>
+                <output for={id()} class="min-w-[2.2em] text-end font-mono text-accent">{value()}</output>
               </label>
             );
           }}
@@ -60,9 +67,18 @@ export function Figure(props: FigureProps): JSX.Element {
   let current: FigureState = initialFigureState;
   const [nudge, setNudge] = createSignal(false);
   const [passedFlash, setPassedFlash] = createSignal(false);
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [polite, setPolite] = createSignal('');
+  const [assertive, setAssertive] = createSignal('');
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const [reducedMotion, setReducedMotion] = createSignal(motionQuery.matches);
+  const onMotionChange = (e: MediaQueryListEvent): void => { setReducedMotion(e.matches); };
+  motionQuery.addEventListener('change', onMotionChange);
+  onCleanup(() => { motionQuery.removeEventListener('change', onMotionChange); });
   let hostEl: HTMLElement | undefined;
   let canvasEl: HTMLCanvasElement | undefined;
+  let cardEl: HTMLElement | undefined;
+  let feedbackEl: HTMLElement | undefined;
+  let reviewEl: HTMLElement | undefined;
   let teardownStage: (() => void) | undefined;
   let stopAttempts: (() => void) | undefined;
   let springTimer: ReturnType<typeof setTimeout> | undefined;
@@ -77,6 +93,44 @@ export function Figure(props: FigureProps): JSX.Element {
   const rubberRoot = (): HTMLElement | undefined => {
     const root = hostEl?.closest('[data-rubber-root]');
     return root instanceof HTMLElement ? root : undefined;
+  };
+
+  /** Announce through a live region; clearing first makes an identical message speak again. */
+  const announce = (kind: 'polite' | 'assertive', text: string): void => {
+    const set = kind === 'polite' ? setPolite : setAssertive;
+    set('');
+    requestAnimationFrame(() => { set(text); });
+  };
+
+  const focusSoon = (el: HTMLElement | undefined): void => {
+    if (el === undefined) return;
+    requestAnimationFrame(() => { el.focus({ preventScroll: true }); });
+  };
+
+  const focusCard = (): void => { focusSoon(cardEl); };
+  const focusFeedback = (): void => { focusSoon(feedbackEl); };
+  const focusReview = (): void => { focusSoon(reviewEl); };
+
+  const sectionIndex = (): number | undefined => {
+    const host = untrack(() => props.checkpointHost());
+    const raw = host?.getAttribute('data-index') ?? '';
+    const n = Number(raw);
+    return Number.isInteger(n) ? n : undefined;
+  };
+
+  const focusSection = (): void => {
+    const host = untrack(() => props.checkpointHost());
+    const heading = host?.querySelector('h2');
+    if (heading instanceof HTMLElement) focusSoon(heading);
+  };
+
+  const focusNextSection = (): void => {
+    const index = sectionIndex();
+    if (index === undefined) return;
+    const next = document.querySelector(`[data-index="${index + 1}"] h2`);
+    if (next instanceof HTMLElement) { focusSoon(next); return; }
+    const quiz = document.querySelector('[data-quiz-trigger]');
+    if (quiz instanceof HTMLElement) focusSoon(quiz);
   };
 
   const clearSpring = (): void => {
@@ -97,7 +151,7 @@ export function Figure(props: FigureProps): JSX.Element {
       root.style.transform = `translateY(${px}px)`;
       return;
     }
-    if (!spring || reducedMotion) {
+    if (!spring || reducedMotion()) {
       root.style.transition = '';
       root.style.willChange = '';
       root.style.transform = '';
@@ -135,7 +189,7 @@ export function Figure(props: FigureProps): JSX.Element {
     setScrollLocked(true);
     stopAttempts?.();
     stopAttempts = watchScrollAttempts({
-      onDrive: (shift) => { if (!reducedMotion) setShift(shift, false); },
+      onDrive: (shift) => { if (!reducedMotion()) setShift(shift, false); },
       onRelease: () => {
         setShift(0, true);
         // Read the machine now (never right after a write): the gesture ends long after the dispatch.
@@ -158,8 +212,10 @@ export function Figure(props: FigureProps): JSX.Element {
     setPassedFlash(true);
     if (flashTimer !== undefined) clearTimeout(flashTimer);
     flashTimer = setTimeout(() => { setPassedFlash(false); }, 1400);
+    announce('polite', 'أحسنت، تابع القراءة.');
     props.onCheckpointPassed();
     props.onAdvance();
+    focusNextSection();
   };
 
   const applyEffect = (effect: FigureEffect): void => {
@@ -169,6 +225,14 @@ export function Figure(props: FigureProps): JSX.Element {
       case 'hideText': markHost(true); return;
       case 'showText': markHost(false); return;
       case 'offerConfirm': requestAnimationFrame(scrollToCheckpoint); return;
+      case 'focusCheckpoint': focusCard(); return;
+      case 'focusFeedback': focusFeedback(); return;
+      case 'focusSection': focusSection(); return;
+      case 'focusReview': focusReview(); return;
+      case 'announceReveal': announce('polite', 'شاهدت الحركة. أكّد فهمك للمتابعة.'); return;
+      case 'announceQuestion': announce('polite', 'ظهر سؤال التحقق. أجب للمتابعة.'); return;
+      case 'announceFail': announce('assertive', 'إجابة غير صحيحة. اقرأ التفسير ثم أعد العرض أو راجع القسم.'); return;
+      case 'announceReview': announce('polite', 'مراجعة القسم. عد إلى السؤال حين تنتهي.'); return;
       case 'passed': announcePassed(); return;
     }
   };
@@ -197,8 +261,7 @@ export function Figure(props: FigureProps): JSX.Element {
     const s = current;
     if (cp === undefined || s.passed || s.phase !== 'task') return;
     const correct = i === cp.correct;
-    dispatch({ type: 'pick', correct });
-    if (!correct) stage()?.replay();
+    dispatch({ type: 'pick', correct, index: i });
   };
 
   const replay = (): void => {
@@ -260,9 +323,16 @@ export function Figure(props: FigureProps): JSX.Element {
   });
 
   return (
-    <section class="sticky top-[52px] z-[5] -mx-1 h-[40vh] self-start md:top-[60px] md:mx-0 md:my-2 md:h-[calc(100vh-76px)]">
+    <section class="sticky top-[var(--topbar-h,52px)] z-[5] -mx-1 h-[40dvh] self-start md:mx-0 md:my-2 md:h-[calc(100dvh-76px)]">
+      <div class="sr-only" aria-live="polite" aria-atomic="true">{polite()}</div>
+      <div class="sr-only" aria-live="assertive" aria-atomic="true">{assertive()}</div>
       <div class="relative h-full overflow-hidden rounded-[14px] border border-line" ref={(el) => { hostEl = el; mountStage(); }}>
-        <canvas class="absolute inset-0 block size-full cursor-grab touch-none" ref={(el) => { canvasEl = el; mountStage(); }} />
+        <canvas
+          class="absolute inset-0 block size-full cursor-grab touch-none"
+          ref={(el) => { canvasEl = el; mountStage(); }}
+          role="img"
+          aria-label={props.section?.sceneAlt ?? 'لوحة تفاعلية للفصل'}
+        />
         <Show when={props.section}>{(s) => <div class="pointer-events-none absolute top-4 left-1/2 z-[6] -translate-x-1/2 rounded-[7px] bg-black/50 px-5 py-2 text-[15px] font-semibold tracking-wide whitespace-nowrap text-accent backdrop-blur-md">{s().scene.title}</div>}</Show>
         <Show when={caption() !== ''}>
           <div class="pointer-events-none absolute start-3 bottom-3 z-[7] rounded-full bg-black/60 px-3 py-1 text-xs text-muted">
@@ -295,7 +365,14 @@ export function Figure(props: FigureProps): JSX.Element {
           <Show when={props.checkpointHost()}>
             {(mount) => (
               <Portal mount={mount()}>
-                <div data-checkpoint-slot class={`my-4 rounded-xl border p-4 ${nudge() ? 'border-bad ring-2 ring-bad/60' : 'border-line'} bg-panel/70`}>
+                <div
+                  data-checkpoint-slot
+                  ref={(el) => { cardEl = el; }}
+                  tabindex={-1}
+                  role="group"
+                  aria-label={machine().phase === 'review' ? 'مراجعة القسم' : 'سؤال التحقق'}
+                  class={`my-4 rounded-xl border p-4 ${nudge() ? 'border-bad ring-2 ring-bad/60' : 'border-line'} bg-panel/70`}
+                >
                   <Show when={machine().phase === 'confirm'}>
                     <button
                       class="w-full cursor-pointer rounded-lg bg-ok px-4 py-2.5 text-sm font-semibold text-bg hover:bg-ok/80"
@@ -303,8 +380,15 @@ export function Figure(props: FigureProps): JSX.Element {
                     >
                       فهمت، أظهر السؤال
                     </button>
-                    <Show when={machine().failedOnce ? checkpoint() : undefined}>
-                      {(cp) => <div class="rich mt-3 text-xs text-muted" innerHTML={cp().explanation} />}
+                    <Show when={machine().attempts > 0 ? checkpoint() : undefined}>
+                      {(cp) => (
+                        <>
+                          <div class="rich mt-3 text-xs text-muted" innerHTML={cp().explanation} />
+                          <Show when={machine().attempts >= 2 && cp().hint}>
+                            {(hint) => <div class="rich mt-2 rounded-lg border-s-[3px] border-accent bg-accent/8 px-3 py-2 text-xs" innerHTML={hint()} />}
+                          </Show>
+                        </>
+                      )}
                     </Show>
                   </Show>
                   <Show when={machine().phase === 'task' && checkpoint()}>
@@ -322,6 +406,57 @@ export function Figure(props: FigureProps): JSX.Element {
                       </>
                     )}
                   </Show>
+                  <Show when={machine().phase === 'feedback' && checkpoint()}>
+                    {(cp) => (
+                      <>
+                        <div class="mb-2 text-[11px] font-semibold tracking-[.12em] text-accent">تحقّق من فهمك</div>
+                        <p
+                          ref={(el) => { feedbackEl = el; }}
+                          tabindex={-1}
+                          aria-describedby="checkpoint-feedback-explanation"
+                          class="mb-2 text-sm font-semibold text-bad"
+                        >
+                          ✗ ليست الإجابة الصحيحة
+                        </p>
+                        <div class="rich mb-2 text-sm leading-[1.7]" innerHTML={cp().question} />
+                        <div class="mb-3 flex flex-col gap-1.5">
+                          <For each={cp().answers}>
+                            {(a, i) => (
+                              <div>
+                                <button disabled class={answerClass(i() === machine().picked ? 'wrong' : 'idle')} innerHTML={a} />
+                                <Show when={i() === machine().picked}><span class="sr-only">إجابتك الخاطئة</span></Show>
+                              </div>
+                            )}
+                          </For>
+                        </div>
+                        <div id="checkpoint-feedback-explanation" class="rich mb-3 text-sm leading-[1.7]" innerHTML={cp().explanation} />
+                        <Show when={machine().attempts >= 2 && cp().hint}>
+                          {(hint) => <div class="rich mb-3 rounded-lg border-s-[3px] border-accent bg-accent/8 px-3 py-2 text-sm" innerHTML={hint()} />}
+                        </Show>
+                        <div class="flex flex-col gap-1.5">
+                          <button class="cursor-pointer rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-bg hover:bg-accent-hover" onClick={replay}>
+                            أعد العرض
+                          </button>
+                          <button class="cursor-pointer rounded-lg border border-white/12 bg-white/5 px-4 py-2.5 text-sm font-medium text-fg hover:bg-white/10" onClick={() => { dispatch({ type: 'review' }); }}>
+                            راجع هذا القسم
+                          </button>
+                        </div>
+                      </>
+                    )}
+                  </Show>
+                  <Show when={machine().phase === 'review' && props.section}>
+                    {(s) => (
+                      <>
+                        <h3 ref={(el) => { reviewEl = el; }} tabindex={-1} class="mb-2 text-sm font-semibold text-accent">
+                          مراجعة: {s().title}
+                        </h3>
+                        <div class="rich mb-3 max-h-[55vh] overflow-y-auto rounded-lg border border-line bg-bg/40 p-3 text-sm leading-[1.8]" innerHTML={s().body} />
+                        <button class="w-full cursor-pointer rounded-lg border border-white/12 bg-white/5 px-4 py-2.5 text-sm font-medium text-fg hover:bg-white/10" onClick={() => { dispatch({ type: 'dismissReview' }); }}>
+                          عودة إلى السؤال
+                        </button>
+                      </>
+                    )}
+                  </Show>
                 </div>
               </Portal>
             )}
@@ -333,7 +468,14 @@ export function Figure(props: FigureProps): JSX.Element {
           </div>
         </Show>
         {/* progress of the current animation (always left-to-right) */}
-        <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[7] h-1 bg-white/10 [direction:ltr]">
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 z-[7] h-1 bg-white/10 [direction:ltr]"
+          role="progressbar"
+          aria-label="تقدم الحركة"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(status().fraction * 100)}
+        >
           <div class="h-full bg-accent" style={{ width: `${status().fraction * 100}%` }} />
         </div>
         <Show when={error()}>

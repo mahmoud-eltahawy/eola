@@ -5,6 +5,7 @@ import type { Chapter } from '~/content/types';
 import { chapterIdFromSearch } from '~/core/chapterId';
 import { tryAsync } from '~/core/result';
 import { Lesson } from './Lesson';
+import { Overview } from './Overview';
 import { QuizModal } from './QuizModal';
 import { activeSection, isPassed, markPassed, rememberQuiz, rememberSection } from './state';
 import { TopBar } from './TopBar';
@@ -23,7 +24,7 @@ const loadFigure = async (): Promise<{ readonly Figure: typeof import('./Figure'
 const Figure = lazy(loadFigure, { export: 'Figure' });
 
 /** Height/position shared by the figure, its skeleton and its failure notice. */
-const FIGURE_SHELL = 'sticky top-[52px] z-[5] -mx-1 h-[40vh] self-start md:top-[60px] md:mx-0 md:my-2 md:h-[calc(100vh-76px)]';
+const FIGURE_SHELL = 'sticky top-[var(--topbar-h,52px)] z-[5] -mx-1 h-[40dvh] self-start md:mx-0 md:my-2 md:h-[calc(100dvh-76px)]';
 
 /** Placeholder with the figure's exact dimensions, so the text does not jump when the chunk lands. */
 function FigureSkeleton(): JSX.Element {
@@ -129,6 +130,7 @@ const Failure = (props: { readonly message: string; readonly onRetry: () => void
 
 export function App(): JSX.Element {
   const id = chapterIdFromSearch(window.location.search);
+  const overview = new URLSearchParams(window.location.search).get('overview') === '1';
   const [attempt, setAttempt] = createSignal(0);
   // Async memo: <Loading> shows the fallback until the chapter chunk has arrived.
   // Reading the attempt counter makes a failed chunk load retryable.
@@ -136,6 +138,8 @@ export function App(): JSX.Element {
     attempt();
     return id.ok ? loadChapter(id.value) : Promise.resolve(id);
   });
+
+  if (overview) return <><TopBar current={undefined} /><Overview /></>;
 
   return (
     <>

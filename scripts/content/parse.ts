@@ -92,6 +92,8 @@ export interface CheckpointPart {
   readonly answers: readonly string[];
   readonly correct: number;
   readonly explanation: string;
+  /** Optional second hint, shown after repeated failures (`> [!TIP]` after the explanation). */
+  readonly hint?: string;
 }
 
 export interface QuotePart { readonly text: string; readonly attribution: string }
@@ -117,6 +119,8 @@ function takeQuote(preamble: string): { readonly quote: QuotePart | undefined; r
 export interface LessonSectionPart {
   readonly title: string;
   readonly scene: string;
+  /** Screen-reader description of the scene, from `<!-- scene-alt: ... -->`. */
+  readonly sceneAlt?: string;
   readonly body: string;
   readonly checkpoint?: CheckpointPart;
 }
@@ -128,13 +132,18 @@ export interface LessonPart {
 }
 
 interface AnswerLine { readonly text: string; readonly checked: boolean }
-interface AnswersAndNote { readonly answers: readonly AnswerLine[]; readonly note: string }
+interface AnswersAndNote { readonly answers: readonly AnswerLine[]; readonly note: string; readonly hint: string }
 
-/** Task-list answers (`- [ ] text`, exactly one style of `[x]`) and the `> [!NOTE]` explanation after them. */
+/**
+ * Task-list answers (`- [ ] text`, exactly one style of `[x]`), the `> [!NOTE]` explanation after
+ * them, and an optional `> [!TIP]` hint after the explanation (checkpoints only).
+ */
 function parseAnswersAndNote(body: string, where: string): Result<AnswersAndNote, string> {
   const answers: AnswerLine[] = [];
   const note: string[] = [];
+  const hint: string[] = [];
   let noteStarted = false;
+  let hintStarted = false;
   for (const line of body.split('\n')) {
     const answer = /^\s*[-*] \[( |x|X)\] (.*)$/.exec(line);
     if (answer !== null) {
@@ -143,21 +152,42 @@ function parseAnswersAndNote(body: string, where: string): Result<AnswersAndNote
     }
     if (/^\s*>/.test(line)) {
       const inner = line.replace(/^\s*> ?/, '');
-      const marker = /^\[!NOTE\][ \t]*(.*)$/.exec(inner);
-      if (marker !== null) {
+      const noteMarker = /^\[!NOTE\][ \t]*(.*)$/.exec(inner);
+      if (noteMarker !== null) {
+        if (hintStarted) return err(`${where}: the explanation must come before the hint`);
         noteStarted = true;
-        const first = marker[1] ?? '';
+        const first = noteMarker[1] ?? '';
         if (first !== '') note.push(first);
         continue;
       }
+      const hintMarker = /^\[!TIP\][ \t]*(.*)$/.exec(inner);
+      if (hintMarker !== null) {
+        if (!noteStarted) return err(`${where}: the explanation must start with "> [!NOTE]"`);
+        hintStarted = true;
+        const first = hintMarker[1] ?? '';
+        if (first !== '') hint.push(first);
+        continue;
+      }
       if (!noteStarted) return err(`${where}: the explanation must start with "> [!NOTE]"`);
-      note.push(inner);
+      (hintStarted ? hint : note).push(inner);
       continue;
     }
     if (line.trim() === '') continue;
     return err(`${where}: unexpected content "${line.trim()}" (answers are "- [ ] text", the explanation is "> [!NOTE]")`);
   }
-  return ok({ answers, note: note.join('\n').trim() });
+  return ok({ answers, note: note.join('\n').trim(), hint: hint.join('\n').trim() });
+}
+
+const SCENE_ALT_RE = /^<!--\s*scene-alt\s*:\s*(.*?)\s*-->$/;
+
+/** Optional `<!-- scene-alt: ... -->` right after the scene directive (never eats a `check` marker). */
+function takeSceneAlt(body: string): { readonly alt: string | undefined; readonly rest: string } {
+  const lines = body.split('\n');
+  let i = 0;
+  while (i < lines.length && (lines[i] ?? '').trim() === '') i++;
+  const m = SCENE_ALT_RE.exec((lines[i] ?? '').trim());
+  if (m === null) return { alt: undefined, rest: body.trim() };
+  return { alt: (m[1] ?? '').trim(), rest: lines.slice(i + 1).join('\n').trim() };
 }
 
 const CHECK_ANY = /^<!-- check: (.*) -->$/;
@@ -192,7 +222,7 @@ function parseCheckpoint(source: string, where: string): Result<CheckpointPart, 
   if (question === '') return err(`${where}: a question checkpoint needs question text before the answers`);
   const parsed = parseAnswersAndNote(lines.slice(firstAnswer).join('\n'), where);
   if (!parsed.ok) return err(parsed.error);
-  const { answers, note } = parsed.value;
+  const { answers, note, hint } = parsed.value;
   if (answers.length < 3) return err(`${where}: a checkpoint needs at least 3 answers`);
   const checked = answers.filter((a) => a.checked).length;
   if (checked !== 1) return err(`${where} must have exactly one checked answer, has ${checked}`);
@@ -203,6 +233,7 @@ function parseCheckpoint(source: string, where: string): Result<CheckpointPart, 
     answers: answers.map((a) => a.text),
     correct: answers.findIndex((a) => a.checked),
     explanation: note,
+    ...(hint === '' ? {} : { hint }),
   });
 }
 
@@ -215,10 +246,12 @@ export function parseLesson(md: string): Result<LessonPart, string> {
   const sections: LessonSectionPart[] = [];
   for (const [i, block] of split.blocks.entries()) {
     const where = `lesson.md: section ${i + 1} ("${block.heading}")`;
-    const { directive, rest: rawBody } = takeDirective(block.body);
+    const { directive, rest: afterScene } = takeDirective(block.body);
     if (directive === undefined) return err(`${where} is missing <!-- scene: name -->`);
     if (directive.key !== 'scene') return err(`${where}: unknown directive "${directive.key}" (only "scene")`);
     if (directive.value === '') return err(`${where}: empty scene name`);
+    const { alt, rest: rawBody } = takeSceneAlt(afterScene);
+    if (alt === '') return err(`${where}: empty scene-alt`);
     const { body, checked, source, bad } = splitCheck(rawBody);
     if (bad !== undefined) return err(`${where}: unknown check "${bad}" (only "question")`);
     if (body === '') return err(`${where} has no text`);
@@ -227,6 +260,7 @@ export function parseLesson(md: string): Result<LessonPart, string> {
     sections.push({
       title: block.heading,
       scene: directive.value,
+      ...(alt === undefined ? {} : { sceneAlt: alt }),
       body,
       ...(checkpoint === undefined ? {} : { checkpoint: checkpoint.value }),
     });
@@ -261,7 +295,8 @@ function parseQuestion(heading: string, body: string, n: number): Result<Questio
   const kind = directive?.value === 'boolean' ? 'boolean' : 'choice';
   const parsed = parseAnswersAndNote(rest, where);
   if (!parsed.ok) return err(parsed.error);
-  const { answers, note: explanation } = parsed.value;
+  const { answers, note: explanation, hint } = parsed.value;
+  if (hint !== '') return err(`${where}: a quiz question has no hint (only a checkpoint does)`);
   if (answers.length < 2) return err(`${where} needs at least two answers`);
   const correct = answers.findIndex((a) => a.checked);
   const checked = answers.filter((a) => a.checked).length;

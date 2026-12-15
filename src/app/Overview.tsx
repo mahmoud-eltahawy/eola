@@ -1,0 +1,94 @@
+import { For, Show } from 'solid-js';
+import type { JSX } from '@solidjs/web';
+import type { ChapterId } from '~/core/chapterId';
+import { CURRICULUM } from '~/content/curriculum';
+import thumb01 from '~/assets/thumbs/ch01.webp';
+import thumb02 from '~/assets/thumbs/ch02.webp';
+import thumb03 from '~/assets/thumbs/ch03.webp';
+import thumb04 from '~/assets/thumbs/ch04.webp';
+import thumb05 from '~/assets/thumbs/ch05.webp';
+import thumb06 from '~/assets/thumbs/ch06.webp';
+import thumb07 from '~/assets/thumbs/ch07.webp';
+import thumb08 from '~/assets/thumbs/ch08.webp';
+import thumb09 from '~/assets/thumbs/ch09.webp';
+import thumb10 from '~/assets/thumbs/ch10.webp';
+import thumb11 from '~/assets/thumbs/ch11.webp';
+import thumb12 from '~/assets/thumbs/ch12.webp';
+import thumb13 from '~/assets/thumbs/ch13.webp';
+import thumb14 from '~/assets/thumbs/ch14.webp';
+import thumb15 from '~/assets/thumbs/ch15.webp';
+import thumb16 from '~/assets/thumbs/ch16.webp';
+import { chapterComplete, overallProgress, passedIn } from './state';
+
+const THUMBS: Readonly<Partial<Record<ChapterId, string>>> = {
+  ch01: thumb01, ch02: thumb02, ch03: thumb03, ch04: thumb04,
+  ch05: thumb05, ch06: thumb06, ch07: thumb07, ch08: thumb08,
+  ch09: thumb09, ch10: thumb10, ch11: thumb11, ch12: thumb12,
+  ch13: thumb13, ch14: thumb14, ch15: thumb15, ch16: thumb16,
+};
+
+/** The chapters overview: objectives, thumbnails and per-chapter progress. */
+export function Overview(): JSX.Element {
+  const progress = (): { readonly done: number; readonly total: number; readonly percent: number } => overallProgress(CURRICULUM);
+  return (
+    <main class="mx-auto max-w-340 px-4 py-10 md:px-6">
+      <header class="mb-8">
+        <p class="mb-2 text-[13px] tracking-[.14em] text-accent">دليل الفصول</p>
+        <h1 class="mb-3 text-fluid-h1 font-semibold text-white">الفصول الستة عشر</h1>
+        <p class="max-w-160 leading-relaxed text-muted">
+          كل فصل يبدأ بفكرة محسوسة، يحرّكها على اللوحة، ثم يطلب منك تأكيد فهمك قبل أن تتقدم.
+          اختر فصلًا لتكمل من حيث توقفت.
+        </p>
+        <div class="mt-5 flex items-center gap-3">
+          <div
+            class="h-2 flex-1 overflow-hidden rounded-full bg-white/8"
+            role="progressbar"
+            aria-label="تقدمك في الكتاب"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={progress().percent}
+          >
+            <div class="h-full rounded-full bg-accent" style={{ width: `${progress().percent}%` }} />
+          </div>
+          <span class="shrink-0 font-mono text-sm text-muted">{progress().done}/{progress().total} · {progress().percent}%</span>
+        </div>
+      </header>
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <For each={CURRICULUM}>
+          {(c, i) => (
+            <a
+              href={`?chapter=${c.id}`}
+              class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel/60 no-underline transition hover:border-accent/60 hover:bg-panel"
+            >
+              <div class="relative aspect-[8/5] overflow-hidden bg-bg">
+                <Show
+                  when={THUMBS[c.id]}
+                  fallback={<div class="flex size-full items-center justify-center font-mono text-3xl text-muted">{i() + 1}</div>}
+                >
+                  {(src) => (
+                    <img src={src()} alt={`مشهد من ${c.title}`} loading="lazy" class="size-full object-cover opacity-80 transition group-hover:opacity-100" />
+                  )}
+                </Show>
+                <div class="absolute inset-x-0 bottom-0 flex items-center justify-between bg-linear-to-t from-bg to-transparent px-3 pt-8 pb-2">
+                  <span class="font-mono text-xs text-muted">{i() + 1} / {CURRICULUM.length}</span>
+                  <Show when={chapterComplete(c.id, c.sections)}>
+                    <span class="text-xs font-semibold text-ok">✓ مكتمل</span>
+                  </Show>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col p-4">
+                <h2 class="mb-1.5 text-lg font-semibold text-white group-hover:text-accent">{c.title}</h2>
+                <p class="mb-3 flex-1 text-sm leading-relaxed text-muted">{c.summary}</p>
+                <div class="flex items-center gap-2 text-xs text-muted">
+                  <span>{c.sections} أقسام</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{passedIn(c.id, c.sections)} مكتمل</span>
+                </div>
+              </div>
+            </a>
+          )}
+        </For>
+      </div>
+    </main>
+  );
+}

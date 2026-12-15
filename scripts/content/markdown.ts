@@ -1,5 +1,6 @@
 import { marked, type RendererThis, type Token, type TokenizerAndRendererExtension, type TokenizerThis, type Tokens } from 'marked';
 import { mathjax } from 'mathjax-full/js/mathjax.js';
+import { AssistiveMmlHandler } from 'mathjax-full/js/a11y/assistive-mml.js';
 import type { LiteDocument } from 'mathjax-full/js/adaptors/lite/Document.js';
 import { LiteElement } from 'mathjax-full/js/adaptors/lite/Element.js';
 import type { LiteText } from 'mathjax-full/js/adaptors/lite/Text.js';
@@ -36,7 +37,9 @@ const PACKAGES: readonly string[] =
   AllPackages.filter((p) => !['noundefined', 'noerrors', 'html', 'require'].includes(p));
 
 const adaptor = liteAdaptor();
-RegisterHTMLHandler(adaptor);
+// Assistive MML keeps the visual SVG aria-hidden and puts a real MathML tree (visually hidden)
+// next to it, which is what screen readers can actually read.
+AssistiveMmlHandler(RegisterHTMLHandler(adaptor));
 
 /** One MathJax document per chapter, so the SVG font cache only holds glyphs that chapter uses. */
 export interface MathRenderer {

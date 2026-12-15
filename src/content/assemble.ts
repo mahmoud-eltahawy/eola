@@ -12,6 +12,7 @@ function bindCheckpoint(cp: CompiledCheckpoint | undefined): Checkpoint | undefi
     answers: cp.answers.map((a) => mintHtml(a)),
     correct: cp.correct,
     explanation: mintHtml(cp.explanation),
+    ...(cp.hint === undefined ? {} : { hint: mintHtml(cp.hint) }),
   };
 }
 
@@ -32,6 +33,7 @@ export function bindChapter(
     sections.push({
       scene,
       title: s.title,
+      sceneAlt: s.sceneAlt ?? `${s.title} — ${scene.title}`,
       body: mintHtml(s.body),
       ...(checkpoint === undefined ? {} : { checkpoint }),
     });

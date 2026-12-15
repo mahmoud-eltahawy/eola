@@ -41,6 +41,16 @@ export function answerIcon(state: AnswerState): string {
   }
 }
 
+/** The same state as text, for screen readers (the glyph alone is not enough). */
+export function answerStateLabel(state: AnswerState): string {
+  switch (state) {
+    case 'idle': return '';
+    case 'correct': return 'إجابة صحيحة';
+    case 'wrong': return 'إجابة خاطئة';
+    default: return assertNever(state);
+  }
+}
+
 /** Caption under the figure; empty string = nothing to show. */
 export function statusLabel(s: StageStatus): string {
   switch (s.phase) {

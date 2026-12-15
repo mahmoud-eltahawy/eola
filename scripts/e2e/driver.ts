@@ -8,6 +8,7 @@
  * The reduced-motion preference (set in the throwaway Firefox profile) skips the animation to its
  * final frame, so the checkpoint confirmation appears immediately.
  */
+import axe from 'axe-core';
 import { loadProgress, type Progress } from '~/app/persistence';
 import ch01 from '~/content/ch01/compiled';
 import { err, ok, type Result } from '~/core/result';
@@ -51,6 +52,14 @@ function answerButtons(): HTMLButtonElement[] {
   return slot instanceof HTMLElement ? [...slot.querySelectorAll('button')] : [];
 }
 
+function slotButtonWithText(text: string): HTMLButtonElement | undefined {
+  return answerButtons().find((b) => b.textContent.includes(text));
+}
+
+function focusedText(): string {
+  return document.activeElement instanceof HTMLElement ? document.activeElement.textContent : '';
+}
+
 /** The section heading's text once it carries the ✓ pass mark. */
 function passedMark(index: number): string | undefined {
   const heading = document.querySelector(`[data-index="${index}"] h2`);
@@ -61,18 +70,22 @@ function passedMark(index: number): string | undefined {
 
 function isActiveSection(index: number): boolean {
   const section = document.querySelector(`[data-index="${index}"]`);
-  return section instanceof HTMLElement && section.className.includes('opacity-100');
+  return section instanceof HTMLElement && section.getAttribute('data-active') === 'true';
 }
 
 /** What the page looks like when a step times out: active section, visible text, and page errors. */
 function diagnostics(): string {
   const active = [...document.querySelectorAll('[data-index]')]
-    .filter((el) => el instanceof HTMLElement && el.className.includes('opacity-100'))
+    .filter((el) => el instanceof HTMLElement && el.getAttribute('data-active') === 'true')
     .map((el) => el.getAttribute('data-index') ?? '?');
   const slots = document.querySelectorAll('[data-checkpoint-slot]').length;
   const text = document.body.innerText.replace(/\s+/g, ' ').slice(0, 600);
   const stored = JSON.stringify(progress());
-  return `active=[${active.join(',')}] slots=${slots} stored=${stored} text="${text}" errors=[${pageErrors.join(' | ')}]`;
+  const rects = [...document.querySelectorAll('[data-index]')].slice(0, 5).map((el) => {
+    const r = el.getBoundingClientRect();
+    return `${el.getAttribute('data-index') ?? '?'}:${Math.round(r.top)}-${Math.round(r.bottom)}`;
+  }).join(',');
+  return `active=[${active.join(',')}] slots=${slots} h=${window.innerHeight} y=${Math.round(window.scrollY)} rects=[${rects}] stored=${stored} text="${text}" errors=[${pageErrors.join(' | ')}]`;
 }
 
 const progress = (): Progress => loadProgress(window.localStorage);
@@ -88,29 +101,86 @@ async function send(report: Report): Promise<void> {
   });
 }
 
+/** axe-core over the rendered page: a violation fails the run with its id and node count. */
+async function runAxe(): Promise<Result<string, string>> {
+  try {
+    const results = await axe.run(document, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+    });
+    if (results.violations.length === 0) return ok(`axe clean (${results.passes.length} rules passed)`);
+    const list = results.violations.map((v) => {
+      const nodes = v.nodes.slice(0, 8).map((n) => `${n.target.join(' ')} :: ${n.failureSummary ?? ''}`).join(' | ');
+      return `${v.id} [${v.impact ?? 'n/a'}] ×${v.nodes.length}: ${nodes}`;
+    }).join('\n');
+    return err(`axe violations:\n${list}`);
+  } catch (error: unknown) {
+    return err(`axe failed: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
 /** First visit: pass section 0's checkpoint, then reload once the progress is written. */
 async function passCheckpoint(): Promise<Result<string, string>> {
   const checkpoint = ch01.sections[0]?.checkpoint;
   if (checkpoint === undefined) return err('ch01 section 0 has no compiled checkpoint');
+  const trace: string[] = [`start:${activeSectionStored() ?? '?'}`];
+  const activeTrace: string[] = [];
+  const observer = new MutationObserver(() => {
+    const active = [...document.querySelectorAll('[data-index]')]
+      .filter((el) => el instanceof HTMLElement && el.getAttribute('data-active') === 'true')
+      .map((el) => el.getAttribute('data-index') ?? '?')
+      .join(',');
+    activeTrace.push(`${active}@${Math.round(window.scrollY)}`);
+  });
+  observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-active'] });
 
   const confirm = await waitFor('the checkpoint confirmation', () => buttonWithText('فهمت، أظهر السؤال'));
   if (!confirm.ok) return err(`${confirm.error} (${diagnostics()})`);
   confirm.value.click();
+  trace.push(`confirm:${activeSectionStored() ?? '?'}`);
 
   const answers = await waitFor('the checkpoint answers', () => {
     const shown = answerButtons();
     return shown.length === checkpoint.answers.length ? shown : undefined;
   });
   if (!answers.ok) return err(`${answers.error} (${diagnostics()})`);
-  const answer = answers.value[checkpoint.correct];
+  const focusedCard = await waitFor('focus on the checkpoint card', () => {
+    const active = document.activeElement;
+    return active instanceof HTMLElement && active.hasAttribute('data-checkpoint-slot') ? active : undefined;
+  });
+  if (!focusedCard.ok) return err(`${focusedCard.error} (${diagnostics()})`);
+
+  // One wrong attempt first: the card must stay, explain, and offer replay / review.
+  const wrongIndex = (checkpoint.correct + 1) % checkpoint.answers.length;
+  const wrong = answers.value[wrongIndex];
+  if (wrong === undefined) return err(`no answer button at index ${wrongIndex}`);
+  wrong.click();
+  trace.push(`wrong:${activeSectionStored() ?? '?'}`);
+  const feedback = await waitFor('the feedback card', () => slotButtonWithText('أعد العرض'));
+  if (!feedback.ok) return err(`${feedback.error} (${diagnostics()})`);
+  const focusedFeedback = await waitFor('focus on the feedback heading', () => focusedText().includes('ليست الإجابة الصحيحة') ? true : undefined);
+  if (!focusedFeedback.ok) return err(`${focusedFeedback.error} (${diagnostics()})`);
+  feedback.value.click();
+  trace.push(`replay:${activeSectionStored() ?? '?'}`);
+
+  const confirmAgain = await waitFor('the confirmation after replay', () => buttonWithText('فهمت، أظهر السؤال'));
+  if (!confirmAgain.ok) return err(`${confirmAgain.error} (${diagnostics()})`);
+  confirmAgain.value.click();
+  trace.push(`confirm2:${activeSectionStored() ?? '?'}`);
+  const answersAgain = await waitFor('the checkpoint answers after replay', () => {
+    const shown = answerButtons();
+    return shown.length === checkpoint.answers.length ? shown : undefined;
+  });
+  if (!answersAgain.ok) return err(`${answersAgain.error} (${diagnostics()})`);
+  const answer = answersAgain.value[checkpoint.correct];
   if (answer === undefined) return err(`no answer button at index ${checkpoint.correct}`);
   answer.click();
 
   const marked = await waitFor('the section ✓ mark', () => passedMark(0));
   if (!marked.ok) return err(`${marked.error} (${diagnostics()})`);
+  trace.push(`passed:${activeSectionStored() ?? '?'}`);
 
   const saved = await waitFor('the persisted active section', () => activeSectionStored() === 1 ? 1 : undefined);
-  if (!saved.ok) return saved;
+  if (!saved.ok) return err(`${saved.error}; trace=${trace.join(' → ')}; activeTrace=${activeTrace.join(' → ')} (${diagnostics()})`);
   if (!checkpointStored()) return err('the passed checkpoint was not written to storage');
 
   sessionStorage.setItem(STAGE_KEY, 'reload');
@@ -139,6 +209,8 @@ async function main(): Promise<void> {
         : { ok: false, stage: 'reload', detail: result.error });
       return;
     }
+    const a11y = await runAxe();
+    if (!a11y.ok) { await send({ ok: false, stage: 'a11y', detail: a11y.error }); return; }
     const result = await passCheckpoint();
     // On success the page is reloading; the second run reports.
     if (!result.ok) await send({ ok: false, stage: 'pass', detail: result.error });

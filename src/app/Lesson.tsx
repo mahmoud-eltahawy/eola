@@ -6,7 +6,7 @@ import { termHtml } from '~/core/markup';
 import { isScrollLocked } from './scrollLock';
 import { BTN_BASE, BTN_GHOST, BTN_SOLID } from './ui';
 
-const SECTION = 'min-h-[48vh] py-[4vh] transition-opacity duration-300 md:min-h-[62vh] md:py-[6vh]';
+const SECTION = 'min-h-[48vh] border-s-2 py-[4vh] ps-4 -ms-4 md:min-h-[62vh] md:py-[6vh]';
 
 interface LessonProps {
   readonly chapter: Chapter;
@@ -19,6 +19,14 @@ interface LessonProps {
 }
 
 export function Lesson(props: LessonProps): JSX.Element {
+  // Never jump over a section whose checkpoint has not passed: the gate stays hard even if a
+  // layout shift (a checkpoint card scrolling into view) moves a later section into the band.
+  const canActivate = (target: number): boolean => {
+    if (target <= props.active) return true;
+    for (let j = props.active; j < target; j += 1) if (!props.passed(j)) return false;
+    return true;
+  };
+
   // The section crossing the middle of the viewport drives the figure.
   const io = new IntersectionObserver(
     (entries) => {
@@ -27,7 +35,7 @@ export function Lesson(props: LessonProps): JSX.Element {
       for (const e of entries) {
         if (!e.isIntersecting) continue;
         const i = Number(e.target.getAttribute('data-index'));
-        if (Number.isInteger(i)) props.onActive(i);
+        if (Number.isInteger(i) && canActivate(i)) props.onActive(i);
       }
     },
     { rootMargin: '-45% 0px -45% 0px' },
@@ -41,25 +49,30 @@ export function Lesson(props: LessonProps): JSX.Element {
   };
 
   return (
-    <article class="pb-[30vh] text-base leading-loose text-[#c9d3df] md:text-[17px]">
+    <article class="pb-[30vh] text-fluid-base text-[#c9d3df]">
       <header class="pt-[8vh] pb-[4vh]">
         <Show when={props.chapter.quote}>
           {(q) => (
             <figure class="mb-7 text-center">
-              <blockquote class="text-[15px] leading-[1.9] text-muted italic" innerHTML={q().text} />
+              <blockquote class="font-serif text-[15px] leading-[1.9] text-muted italic" innerHTML={q().text} />
               <figcaption class="mt-1.5 text-xs tracking-wide text-muted">— {q().attribution}</figcaption>
             </figure>
           )}
         </Show>
         <div class="mb-2.5 text-[13px] tracking-[.14em] text-accent">{props.chapter.chapter}</div>
-        <h1 class="mb-3.5 text-[clamp(28px,3.4vw,40px)] leading-snug font-semibold text-white">{props.chapter.title}</h1>
+        <h1 class="mb-3.5 text-fluid-h1 font-semibold text-white">{props.chapter.title}</h1>
         <div class="rich" innerHTML={props.chapter.summary} />
       </header>
 
       <For each={props.chapter.sections}>
         {(s, i) => (
-          <section data-index={i()} class={`${SECTION} ${props.active === i() ? 'opacity-100' : 'opacity-40'}`} ref={(el) => { io.observe(el); props.onSectionEl(i(), el); }}>
-            <h2 class="mb-3 text-[22px] font-semibold text-white">
+          <section
+            data-index={i()}
+            data-active={props.active === i() ? 'true' : 'false'}
+            class={`${SECTION} ${props.active === i() ? 'border-accent' : 'border-transparent'}`}
+            ref={(el) => { io.observe(el); props.onSectionEl(i(), el); }}
+          >
+            <h2 tabindex={-1} class={`mb-3 text-fluid-h2 font-semibold ${props.active === i() ? 'text-white' : 'text-muted'}`}>
               {s.title}
               <Show when={props.passed(i())}><span class="ms-2 text-ok">✓</span></Show>
             </h2>
@@ -80,8 +93,9 @@ export function Lesson(props: LessonProps): JSX.Element {
       </Show>
 
       <footer class="flex flex-wrap gap-3 py-[6vh]">
-        <button class={`${BTN_BASE} ${BTN_SOLID}`} onClick={() => { props.onQuiz(); }}>اختبر فهمك</button>
+        <button data-quiz-trigger class={`${BTN_BASE} ${BTN_SOLID}`} onClick={() => { props.onQuiz(); }}>اختبر فهمك</button>
         <Show when={nextEntry()}>{(n) => <a class={`${BTN_BASE} ${BTN_GHOST}`} href={`?chapter=${n().id}`}>الفصل التالي ←</a>}</Show>
+        <a class={`${BTN_BASE} ${BTN_GHOST}`} href="?overview=1">كل الفصول</a>
       </footer>
     </article>
   );

@@ -99,8 +99,9 @@ async function main(): Promise<void> {
   const profile = mkdtempSync(join(tmpdir(), 'la-e2e-firefox-'));
   // Reduced motion skips every animation to its final frame, so the checkpoint is offered at once.
   writeFileSync(join(profile, 'user.js'), 'user_pref("ui.prefersReducedMotion", 1);\n');
+  const windowSize = process.env['E2E_WINDOW'] ?? '1280,900';
   const browser = Bun.spawn([
-    firefox, '--headless', '--no-remote', '--profile', profile, '--window-size=1280,900',
+    firefox, '--headless', '--no-remote', '--profile', profile, `--window-size=${windowSize}`,
     `http://127.0.0.1:${server.port}/?chapter=ch01&e2e=1`,
   ], { stdout: 'ignore', stderr: 'ignore' });
 

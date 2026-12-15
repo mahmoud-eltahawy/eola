@@ -21,6 +21,12 @@ function compileCheckpoint(cp: CheckpointPart, math: MathRenderer, where: string
   if (!question.ok) return err(`${where}: ${question.error}`);
   const explanation = fmtMarkdown(cp.explanation, math);
   if (!explanation.ok) return err(`${where}: ${explanation.error}`);
+  let hint: string | undefined;
+  if (cp.hint !== undefined) {
+    const compiled = fmtMarkdown(cp.hint, math);
+    if (!compiled.ok) return err(`${where} hint: ${compiled.error}`);
+    hint = compiled.value;
+  }
   const answers: string[] = [];
   for (const a of cp.answers) {
     const html = fmtInline(a, math);
@@ -33,6 +39,7 @@ function compileCheckpoint(cp: CheckpointPart, math: MathRenderer, where: string
     answers,
     correct: cp.correct,
     explanation: explanation.value,
+    ...(hint === undefined ? {} : { hint }),
   });
 }
 
@@ -79,6 +86,7 @@ export function compileChapter(src: ChapterMarkdown): Result<CompiledChapter, st
     sections.push({
       title: s.title,
       scene: s.scene,
+      ...(s.sceneAlt === undefined ? {} : { sceneAlt: s.sceneAlt }),
       body: body.value,
       ...(checkpoint === undefined ? {} : { checkpoint }),
     });
