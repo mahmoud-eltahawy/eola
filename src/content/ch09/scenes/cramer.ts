@@ -8,7 +8,7 @@ export default defineScene({
   id: 'ch09/cramer', title: 'قاعدة كرامر · Cramer’s rule', duration: 10, camera: '2d',
   controls: [
     control('a', 'a', 2), control('b', 'b', 1), control('c', 'c', 1), control('d', 'd', 2),
-    control('x', 'bx', 4, -4, 4, 1), control('y', 'by', 6, -4, 4, 1),
+    control('x', 'bx', 4, -8, 8, 1), control('y', 'by', 6, -8, 8, 1),
   ],
   draw(g, { params: { a, b, c, d, x, y } }) {
     drawGrid(g, { plane: 'xy', alpha: 0.3 });

@@ -2,3 +2,4 @@ node_modules
 dist
 *.log
 .night-shift
+tests/visual/diffs
