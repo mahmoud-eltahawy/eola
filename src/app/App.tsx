@@ -7,7 +7,7 @@ import { tryAsync } from '~/core/result';
 import { Lesson } from './Lesson';
 import { Overview } from './Overview';
 import { QuizModal } from './QuizModal';
-import { activeSection, isPassed, markPassed, rememberQuiz, rememberSection } from './state';
+import { activeSection, isPassed, markPassed, recordAttempt, rememberQuiz, rememberSection } from './state';
 import { TopBar } from './TopBar';
 import { BTN_BASE, BTN_GHOST } from './ui';
 
@@ -88,6 +88,7 @@ function ChapterView(props: { readonly chapter: Chapter }): JSX.Element {
               section={section()}
               checkpointPassed={passed(active())}
               onCheckpointPassed={() => { markPassed(key(active())); }}
+              onCheckpointAttempt={() => { recordAttempt(key(active())); }}
               onAdvance={advance}
               checkpointHost={() => sectionEls[active()]}
             />

@@ -5,7 +5,7 @@ set -euo pipefail
 PORT=${PORT:-4173}
 URL="http://127.0.0.1:${PORT}/"
 REPORT=/tmp/la-lighthouse
-RUNS=3
+RUNS=5
 
 CHROME=${CHROME_PATH:-$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux64/chrome 2>/dev/null | tail -n 1)}
 if [ -z "${CHROME:-}" ]; then
@@ -22,7 +22,8 @@ for _ in $(seq 1 100); do
   sleep 0.1
 done
 
-# Headless software rendering is noisy: take the median of three runs.
+# Headless software rendering is noisy: take the median of several runs.
+reports=()
 for i in $(seq 1 "$RUNS"); do
   CHROME_PATH="$CHROME" bunx lighthouse "$URL" \
     --only-categories=accessibility,performance,best-practices,seo \
@@ -32,9 +33,10 @@ for i in $(seq 1 "$RUNS"); do
     echo "lighthouse: run $i produced no report" >&2
     exit 1
   fi
+  reports+=("$REPORT-$i.json")
 done
 
-python3 - "$REPORT-1.json" "$REPORT-2.json" "$REPORT-3.json" <<'PY'
+python3 - "${reports[@]}" <<'PY'
 import json, statistics, sys
 runs = [json.load(open(path)) for path in sys.argv[1:]]
 bad = []

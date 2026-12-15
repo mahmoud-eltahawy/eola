@@ -5,7 +5,7 @@
  */
 
 export const STORAGE_KEY = 'jawhar-linear-progress';
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export interface QuizBest {
   readonly correct: number;
@@ -22,6 +22,8 @@ export interface Progress {
   readonly sliders: Readonly<Record<string, Readonly<Record<string, number>>>>;
   /** chapterId → best quiz result. */
   readonly quizzes: Readonly<Record<string, QuizBest>>;
+  /** `chapterId:sectionIndex` → wrong checkpoint attempts (local only, never sent anywhere). */
+  readonly attempts: Readonly<Record<string, number>>;
 }
 
 /** The subset of Web Storage this module needs (`localStorage`, or a fake in tests). */
@@ -32,7 +34,7 @@ export interface StorageLike {
 }
 
 export const emptyProgress = (): Progress => ({
-  version: SCHEMA_VERSION, checkpoints: {}, sections: {}, sliders: {}, quizzes: {},
+  version: SCHEMA_VERSION, checkpoints: {}, sections: {}, sliders: {}, quizzes: {}, attempts: {},
 });
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -51,6 +53,13 @@ function readIndexes(v: unknown): Record<string, number> {
   if (!isRecord(v)) return {};
   const out: Record<string, number> = {};
   for (const [k, x] of Object.entries(v)) if (typeof x === 'number' && Number.isInteger(x) && x >= 0) out[k] = x;
+  return out;
+}
+
+function readAttempts(v: unknown): Record<string, number> {
+  if (!isRecord(v)) return {};
+  const out: Record<string, number> = {};
+  for (const [k, x] of Object.entries(v)) if (typeof x === 'number' && Number.isInteger(x) && x > 0) out[k] = x;
   return out;
 }
 
@@ -84,7 +93,8 @@ function readQuizBests(v: unknown): Record<string, QuizBest> {
  * Decode persisted data into the current schema.
  * - version 0 (session-only era or garbage): nothing trustworthy to keep;
  * - a version from the future: discard rather than misread;
- * - version 1: keep every valid field and drop the rest.
+ * - version 1: keep the old fields, add the empty attempts map (v2);
+ * - version 2: keep every valid field and drop the rest.
  */
 export function migrate(raw: unknown): Progress {
   if (!isRecord(raw)) return emptyProgress();
@@ -96,6 +106,7 @@ export function migrate(raw: unknown): Progress {
     sections: readIndexes(raw['sections']),
     sliders: readSliders(raw['sliders']),
     quizzes: readQuizBests(raw['quizzes']),
+    attempts: readAttempts(raw['attempts']),
   };
 }
 
@@ -151,4 +162,9 @@ export function withQuiz(p: Progress, chapter: string, best: QuizBest): Progress
   const prev = p.quizzes[chapter];
   if (prev !== undefined && prev.correct >= best.correct) return p;
   return { ...p, quizzes: { ...p.quizzes, [chapter]: best } };
+}
+
+/** Count one more wrong attempt at a checkpoint. */
+export function withAttempt(p: Progress, key: string): Progress {
+  return { ...p, attempts: { ...p.attempts, [key]: (p.attempts[key] ?? 0) + 1 } };
 }

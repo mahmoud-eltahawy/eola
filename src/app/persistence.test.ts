@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import {
   emptyProgress, loadProgress, migrate, resetProgress, saveProgress, SCHEMA_VERSION, STORAGE_KEY,
-  withCheckpoint, withQuiz, withSection, withSlider,
+  withAttempt, withCheckpoint, withQuiz, withSection, withSlider,
   type Progress, type StorageLike,
 } from './persistence';
 
@@ -13,12 +13,15 @@ class MemoryStorage implements StorageLike {
 }
 
 const full = (): Progress =>
-  withQuiz(
-    withSlider(
-      withSection(withCheckpoint(emptyProgress(), 'ch01:0'), 'ch01', 3),
-      'ch01/addition', 'a', 1.5,
+  withAttempt(
+    withQuiz(
+      withSlider(
+        withSection(withCheckpoint(emptyProgress(), 'ch01:0'), 'ch01', 3),
+        'ch01/addition', 'a', 1.5,
+      ),
+      'ch01', { correct: 2, total: 3 },
     ),
-    'ch01', { correct: 2, total: 3 },
+    'ch01:0',
   );
 
 describe('progress persistence', () => {
@@ -66,7 +69,33 @@ describe('progress persistence', () => {
       sections: { ch01: 2 },
       sliders: { 'ch01/addition': { a: 2 } },
       quizzes: { ch01: { correct: 2, total: 3 } },
+      attempts: {},
     });
+  });
+
+  test('migration: v1 keeps its progress and starts an empty attempts map', () => {
+    const p = migrate({
+      version: 1,
+      checkpoints: { 'ch01:0': true },
+      sections: { ch01: 2 },
+      sliders: {},
+      quizzes: { ch01: { correct: 2, total: 3 } },
+    });
+    expect(p).toEqual({
+      version: SCHEMA_VERSION,
+      checkpoints: { 'ch01:0': true },
+      sections: { ch01: 2 },
+      sliders: {},
+      quizzes: { ch01: { correct: 2, total: 3 } },
+      attempts: {},
+    });
+    expect(migrate({ version: 2, attempts: { 'ch01:0': 2, bad: -1, worse: 1.5 } }).attempts).toEqual({ 'ch01:0': 2 });
+  });
+
+  test('wrong attempts accumulate', () => {
+    const once = withAttempt(emptyProgress(), 'ch01:0');
+    expect(once.attempts).toEqual({ 'ch01:0': 1 });
+    expect(withAttempt(once, 'ch01:0').attempts).toEqual({ 'ch01:0': 2 });
   });
 
   test('best quiz score only improves', () => {

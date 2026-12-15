@@ -49,6 +49,8 @@ interface FigureProps {
   readonly section: Section | undefined;
   readonly checkpointPassed: boolean;
   readonly onCheckpointPassed: () => void;
+  /** One wrong answer: local attempt statistics only. */
+  readonly onCheckpointAttempt: () => void;
   /** Called after a checkpoint passes: the app moves to the next section. */
   readonly onAdvance: () => void;
   /** Text-column element of the active section: the checkpoint card renders there, not on the canvas. */
@@ -261,6 +263,7 @@ export function Figure(props: FigureProps): JSX.Element {
     const s = current;
     if (cp === undefined || s.passed || s.phase !== 'task') return;
     const correct = i === cp.correct;
+    if (!correct) props.onCheckpointAttempt();
     dispatch({ type: 'pick', correct, index: i });
   };
 

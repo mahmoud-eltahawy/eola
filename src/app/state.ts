@@ -1,7 +1,7 @@
 import { createSignal } from 'solid-js';
 import type { ParamValues, Scene } from '~/engine/types';
 import {
-  loadProgress, resetProgress, saveProgress, withCheckpoint, withQuiz, withSection, withSlider,
+  loadProgress, resetProgress, saveProgress, withAttempt, withCheckpoint, withQuiz, withSection, withSlider,
   type Progress, type QuizBest, type StorageLike,
 } from './persistence';
 
@@ -66,6 +66,16 @@ export function overallProgress(chapters: readonly { readonly id: string; readon
 }
 
 export const markPassed = (key: string): void => { update((p) => withCheckpoint(p, key)); };
+
+/** One more wrong checkpoint attempt (kept on this device only). */
+export const recordAttempt = (key: string): void => { update((p) => withAttempt(p, key)); };
+
+/** Total wrong attempts in a chapter, for the overview. */
+export const attemptsIn = (chapter: string, sections: number): number => {
+  let n = 0;
+  for (let i = 0; i < sections; i += 1) n += progress().attempts[`${chapter}:${i}`] ?? 0;
+  return n;
+};
 
 export const setParam = (sceneId: string, id: string, value: number): void => {
   update((p) => withSlider(p, sceneId, id, value));

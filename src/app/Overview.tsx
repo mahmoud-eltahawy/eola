@@ -18,7 +18,7 @@ import thumb13 from '~/assets/thumbs/ch13.webp';
 import thumb14 from '~/assets/thumbs/ch14.webp';
 import thumb15 from '~/assets/thumbs/ch15.webp';
 import thumb16 from '~/assets/thumbs/ch16.webp';
-import { chapterComplete, overallProgress, passedIn } from './state';
+import { attemptsIn, chapterComplete, overallProgress, passedIn } from './state';
 
 const THUMBS: Readonly<Partial<Record<ChapterId, string>>> = {
   ch01: thumb01, ch02: thumb02, ch03: thumb03, ch04: thumb04,
@@ -63,6 +63,10 @@ export function Overview(): JSX.Element {
           <span>{c.sections} sections</span>
           <span aria-hidden="true">·</span>
           <span>{passedIn(c.id, c.sections)} complete</span>
+          <Show when={attemptsIn(c.id, c.sections) > 0}>
+            <span aria-hidden="true">·</span>
+            <span>{attemptsIn(c.id, c.sections)} attempts</span>
+          </Show>
         </div>
       </div>
     </>
