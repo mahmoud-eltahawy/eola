@@ -1,6 +1,6 @@
 <!-- threshold: 0.7 -->
 
-## إلى أين ترسل المصفوفة $\begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}$ المتجه $\hat{\imath}$؟
+## Where does the matrix $\begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}$ send $\hat{\imath}$?
 
 - [ ] $(2, 1)$
 - [ ] $(0, 3)$
@@ -8,9 +8,9 @@
 - [ ] $(1, 3)$
 
 > [!NOTE]
-> صورة $\hat{\imath}$ هي {{column|العمود الأول}}: $(2, 0)$.
+> The image of $\hat{\imath}$ is the {{column|first column}}: $(2, 0)$.
 
-## ما محدد المصفوفة $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$؟
+## What is the determinant of $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$?
 
 - [ ] 5
 - [x] 6
@@ -18,19 +18,19 @@
 - [ ] 1
 
 > [!NOTE]
-> $ad - bc = 2\cdot 3 - 0 = 6$: تتضاعف المساحات 6 مرات.
+> $ad - bc = 2\cdot 3 - 0 = 6$: areas are multiplied by 6.
 
-## ماذا يعني أن محدد التحويل صفر؟
+## What does it mean for a map to have determinant zero?
 
-- [ ] لا يتغير شيء
-- [ ] ينعكس الاتجاه
-- [ ] تتضاعف المساحات
-- [x] ينهار الفضاء على بُعد أقل
+- [ ] Nothing changes
+- [ ] Orientation flips
+- [ ] Areas are doubled
+- [x] Space collapses onto a lower dimension
 
 > [!NOTE]
-> المساحة تصير صفرًا: كل المستوى يُضغط على خط أو نقطة.
+> The area becomes zero: the whole plane is squeezed onto a line or a point.
 
-## أي مصفوفة تمثل تكبيرًا في كل الاتجاهات بالمعامل 2؟
+## Which matrix scales every direction by 2?
 
 - [ ] $\begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$
 - [x] $\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$
@@ -38,9 +38,9 @@
 - [ ] $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
 
 > [!NOTE]
-> العمودان $(2,0)$ و$(0,2)$: كل اتجاه يتضاعف طوله، فالمحدد 4 والمساحات تتضاعف 4 مرات.
+> The columns are $(2,0)$ and $(0,2)$: every direction doubles in length, so the determinant is 4 and areas are multiplied by 4.
 
-## إلى أين ترسل المصفوفة $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ المتجه $\hat{\imath}$؟
+## Where does the matrix $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ send $\hat{\imath}$?
 
 - [ ] $(1, 0)$
 - [x] $(0, 1)$
@@ -48,9 +48,9 @@
 - [ ] $(0, 0)$
 
 > [!NOTE]
-> العمود الأول هو $(0, 1)$: التحويل يبدّل المحورين (انعكاس حول $y = x$).
+> The first column is $(0, 1)$: the map swaps the axes (a reflection across $y = x$).
 
-## لتطبيق التحويل $A$ أولًا ثم $B$، نضرب المصفوفتين بترتيب...
+## To apply map $A$ first and then map $B$, we multiply the matrices in the order…
 
 - [ ] $A B$
 - [ ] $A + B$
@@ -58,4 +58,4 @@
 - [ ] $A - B$
 
 > [!NOTE]
-> {{composition}}: المصفوفة الأقرب إلى المتجه تُطبَّق أولًا، فالناتج $B(A(v)) = (BA)\,v$.
+> {{composition}}: the matrix closest to the vector acts first, so the result is $B(A(v)) = (BA)\,v$.

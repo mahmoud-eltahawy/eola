@@ -19,7 +19,7 @@ const diamond = (p: Pt, r: number): readonly Pt[] => [
 ];
 
 export default defineScene({
-  id: 'ch03/det', title: 'المحدد · Determinant', duration: 9.5, camera: '2d',
+  id: 'ch03/det', title: 'Determinant', duration: 9.5, camera: '2d',
   draw(g, { t }) {
     const m = morphKeys(KEYS, t);
     const [a, b, c, d] = m;

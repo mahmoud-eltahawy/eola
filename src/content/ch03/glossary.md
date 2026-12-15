@@ -1,27 +1,27 @@
 ## {{linTransform}}
 
-دالة تحرّك المستوى مع إبقاء الأصل ثابتًا والخطوط مستقيمة ومتوازية متساوية التباعد.
+A function that moves the plane while keeping the origin fixed and grid lines straight, parallel and evenly spaced.
 
 ## {{matrix}}
 
-جدول أعمدته هي صور متجهي الأساس بعد التحويل.
+A table whose columns are the images of the basis vectors under the map.
 
 ## {{matVec}}
 
-اضرب $x$ في العمود الأول و$y$ في العمود الثاني ثم اجمع.
+Multiply $x$ by the first column, $y$ by the second, then add.
 
 ## {{image}}
 
-مجموعة كل النواتج الممكنة للتحويل: هي {{span|الفضاء المولَّد}} من أعمدة مصفوفته.
+The set of every possible output of the map: the {{span}} of the columns of its matrix. Also called the range.
 
 ## {{composition}}
 
-تطبيق تحويل بعد آخر: $B \circ A$ يعني طبّق $A$ أولًا ثم $B$، ومصفوفته $BA$.
+Applying one map after another: $B \circ A$ means apply $A$ first, then $B$, and its matrix is $BA$.
 
 ## {{determinant}}
 
-معامل تغيّر المساحات؛ صفره يعني انهيار بُعد، وسالبه يعني انقلاب الاتجاه.
+The factor by which areas change; zero means a dimension collapsed, and a negative value means orientation flipped.
 
 ## {{unitSquare}}
 
-المربع الذي رؤوسه $(0,0)$ و$(1,0)$ و$(1,1)$ و$(0,1)$، ومساحته 1.
+The square with corners $(0,0)$, $(1,0)$, $(1,1)$ and $(0,1)$, with area 1.

@@ -15,8 +15,8 @@ const U = [2, 1] as const;
 const V = [1, 0.5] as const;
 
 export default defineScene({
-  id: 'ch03/nonlinear', title: 'هل هو خطي؟ · Is it linear?', duration: 10, camera: '2d',
-  controls: [control('s', 'إزاحة الأصل', 0, -1, 1, 1), control('k', 'انحناء', 1, 0, 1, 0.25)],
+  id: 'ch03/nonlinear', title: 'Is it linear?', duration: 10, camera: '2d',
+  controls: [control('s', 'Origin shift', 0, -1, 1, 1), control('k', 'Curvature', 1, 0, 1, 0.25)],
   draw(g, { params: { s, k } }) {
     drawGrid(g, { plane: 'xy', alpha: 0.25 });
 

@@ -1,77 +1,81 @@
-# المصفوفات كتحويلات خطية
+# Matrices as linear maps
 
-{{matrix}} ليست جدول أرقام، بل **حركة** تحرّك {{coordPlane}} كله. ستجد هنا ما درسته في الثانوية عن {{row|الصفوف}} و{{column|الأعمدة}} و{{determinant}}، لكن مع معناه الهندسي.
+A {{matrix}} is not a table of numbers: it is a **motion** that moves the whole {{coordPlane}}. You will meet {{row|rows}}, {{column|columns}} and the {{determinant}} again, but now with their geometric meaning.
 
-## ما معنى «تحويل»؟
+- See what makes a map linear: a fixed origin and straight, evenly spaced grid lines.
+- Read a matrix as the destination of the basis vectors.
+- Compose maps by multiplying matrices, and measure area change with the determinant.
+
+## What does “transformation” mean?
 <!-- scene: matrix -->
-<!-- scene-alt: شبكة مربعة تتحول بسلاسة عبر عدة مصفوفات: دوران، ثم قص، ثم تمدد، ثم انعكاس، ثم عودة إلى الأصل. يتغير شكل الشبكة ومعه سهمان يمثلان صورتي î وĵ ومصفوفة الأرقام المعروضة. -->
+<!-- scene-alt: A square grid morphing smoothly through several matrices: rotation, shear, stretch, reflection, then back to the start. The grid shape changes together with two arrows for the images of î and ĵ and the matrix of numbers shown. -->
 
-{{linTransform}} دالة: تُدخل متجهًا وتخرج متجهًا. تخيّل {{coordPlane}} ورقة مطاطية: تمسك {{origin}} وتحرّك الورقة (تدويرها أو شدّها أو قلبها).
+A {{linTransform}} is a function: it takes a vector and returns a vector. Picture the {{coordPlane}} as a rubber sheet: pin the {{origin}} and move the sheet (rotate it, stretch it, flip it).
 
-يكون التحويل **خطيًا** بشرطين: **{{origin}} ثابتة**، و**خطوط الشبكة تبقى مستقيمة ومتوازية ومتساوية التباعد**. لو انحنت الخطوط (كما في دوّامة) فهو ليس خطيًا.
+A map is **linear** when two things hold: the **origin stays fixed**, and **grid lines stay straight, parallel and evenly spaced**. If the lines bend (as in a swirl), the map is not linear.
 
-وبصيغة جبرية أدق: $T(u+v) = T(u) + T(v)$ و$T(cu) = cT(u)$ لكل متجهين $u, v$ ولكل عدد $c$. الشرطان الهندسيان هما الصورة المرئية لهاتين الخاصيتين.
+More precisely, in algebra: $T(u+v) = T(u) + T(v)$ and $T(cu) = cT(u)$ for all vectors $u, v$ and every number $c$. The two geometric conditions are the visible form of these two properties.
 
 > [!TIP]
-> شاهد كيف تتغير الشبكة في كل حركة، وتأكد أن خطوطها تبقى مستقيمة.
+> Watch the grid after each motion and check that its lines stay straight.
 
 <!-- check: question -->
-تحويل يحرّك نقطة الأصل إلى $(1,0)$ ويترك كل الخطوط مستقيمة: هل هو خطي؟
+A map sends the origin to $(1,0)$ and keeps every line straight. Is it linear?
 
-- [x] لا، لأن نقطة الأصل لم تبقَ ثابتة
-- [ ] نعم، لأن الخطوط بقيت مستقيمة
-- [ ] نعم، لأن كل شيء تحرّك بمقدار واحد
-- [ ] لا، لأن المساحات تغيّرت
+- [x] No, because the origin did not stay fixed
+- [ ] Yes, because the lines stayed straight
+- [ ] Yes, because everything moved by one unit
+- [ ] No, because areas changed
 
 > [!NOTE]
-> الشرط الأول هو تثبيت نقطة الأصل: الإزاحة المنتظمة تكسره حتى لو بقيت الخطوط مستقيمة.
+> The first condition is a fixed origin: a uniform shift breaks it even when all lines stay straight.
 
 > [!TIP]
-> جرّب تطبيق التحويل على المتجه الصفري: أي إزاحة تخرجه من الصفر، والتحويل الخطي يجب أن يتركه في مكانه.
+> Apply the map to the zero vector: any shift moves it away from zero, but a linear map must leave it in place.
 
-## هل هو خطي؟
+## Is it linear?
 <!-- scene: nonlinear -->
-<!-- scene-alt: شبكة تنحني مع تغيّر المنزلقين: أحدهما يزيح كل شيء أفقيًا والآخر يقوّس الخطوط. يظهر مربع وحدة مشوّه، والمتجهان T(u) وT(v)، ويُقارن T(u + v) بالطرف الآخر T(u) + T(v) عبر خطوط متقطعة. -->
+<!-- scene-alt: A grid bending as two sliders change: one shifts everything horizontally and the other curves the lines. A distorted unit square appears, along with the vectors T(u) and T(v), and T(u + v) is compared with T(u) + T(v) through dashed lines. -->
 
-بعد أن رأينا الشرطين، سنختبرهما واحدًا واحدًا.
+Now test the two conditions one at a time.
 
-جرّب بنفسك: التحويل $T(x, y) = (x + s + k\,y^2,\; y)$. المنزلق $s$ يزيح كل شيء أفقيًا، والمنزلق $k$ يحني الخطوط.
+Try it: the map $T(x, y) = (x + s + k\,y^2,\; y)$. The slider $s$ shifts everything horizontally and $k$ bends the lines.
 
-راقب الشرطين: هل الأصل ثابتة؟ هل الخطوط مستقيمة؟ ستعرف أنه خطي عندما يعود كل شيء مستقيمًا والأصل مكانه.
+Watch the conditions: is the origin fixed? Are the lines straight? The map is linear exactly when everything is straight again and the origin is back home.
 
-السهم الذهبي هو $T(u+v)$، والخط المتقطع البنفسجي هو $T(u) + T(v)$: عندما يتطابقان يكون التحويل خطيًا.
+The gold arrow is $T(u+v)$ and the dashed purple line is $T(u) + T(v)$: when they coincide, the map is linear.
 
 <!-- check: question -->
-عند $s = 1$ و$k = 0$: هل $T(u+v) = T(u) + T(v)$؟
+With $s = 1$ and $k = 0$: is $T(u+v) = T(u) + T(v)$?
 
-- [x] لا، الطرفان يختلفان بمقدار $(1,0)$
-- [ ] نعم، لأن الخطوط مستقيمة
-- [ ] نعم دائمًا
-- [ ] لا، لأن الخطوط منحنية
+- [x] No, the two sides differ by $(1,0)$
+- [ ] Yes, because the lines are straight
+- [ ] Yes, always
+- [ ] No, because the lines are curved
 
 > [!NOTE]
-> $T$ تضيف الإزاحة مرة واحدة في $T(u+v)$، ومرتين في $T(u) + T(v)$.
+> $T$ adds the shift once in $T(u+v)$ and twice in $T(u) + T(v)$.
 
 > [!TIP]
-> اختبر بمثال رقمي صغير: احسب الطرفين لـ$u$ و$v$ بسيطين بدلًا من الحكم من الشكل.
+> Test a small numerical example: compute both sides for simple $u$ and $v$ instead of judging from the picture.
 
-## الأعمدة هي وجهة الأساس
+## The columns are where the basis goes
 <!-- scene: matrix -->
-<!-- scene-alt: شبكة مربعة تتحول بسلاسة عبر عدة مصفوفات: دوران، ثم قص، ثم تمدد، ثم انعكاس، ثم عودة إلى الأصل. يتغير شكل الشبكة ومعه سهمان يمثلان صورتي î وĵ ومصفوفة الأرقام المعروضة. -->
+<!-- scene-alt: The same grid morphing through rotation, shear, stretch and reflection, with the two arrows for the images of î and ĵ and the current matrix shown. -->
 
-إذن ما الذي يجعل تحويلًا خطيًا؟ الجواب مفاجئ: العمودان.
+So what makes a map linear? The surprising answer: its columns.
 
-يكفي أن نعرف أين ذهب $\hat{\imath}$ و$\hat{\jmath}$ ({{basisVectors}})، لأن أي متجه هو {{linComb}} منهما: ما جرى لهما يجري للتركيب كله.
+It is enough to know where $\hat{\imath}$ and $\hat{\jmath}$ go (the {{basisVectors}}), because every vector is a {{linComb}} of them: whatever happens to the two basis vectors happens to the whole combination.
 
-ومن الخطية: أي متجه $x\hat{\imath} + y\hat{\jmath}$ يذهب إلى $xT(\hat{\imath}) + yT(\hat{\jmath})$ — لا نحتاج إلا وجهة الأساس.
+By linearity, a vector $x\hat{\imath} + y\hat{\jmath}$ goes to $xT(\hat{\imath}) + yT(\hat{\jmath})$: we only need the destinations of the basis vectors.
 
-لذلك نكتب مكان $\hat{\imath}$ الجديد في {{column|العمود الأول}} ومكان $\hat{\jmath}$ في {{column|العمود الثاني}}. المصفوفة $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ ترسل $\hat{\imath}$ إلى $(a, c)$ و$\hat{\jmath}$ إلى $(b, d)$.
+So we write the new $\hat{\imath}$ in the {{column|first column}} and the new $\hat{\jmath}$ in the {{column|second column}}. The matrix $\begin{pmatrix} a & b \\ c & d \end{pmatrix}$ sends $\hat{\imath}$ to $(a, c)$ and $\hat{\jmath}$ to $(b, d)$.
 
 > [!TIP]
-> السهم الأخضر هو العمود الأول، والأحمر هو العمود الثاني. المصفوفة المعروضة في الأعلى تتغير معهما.
+> The green arrow is the first column and the red arrow is the second. The matrix shown above changes with them.
 
 <!-- check: question -->
-المصفوفة $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$: إلى أين ترسل $\hat{\imath}$؟
+For the matrix $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$: where does $\hat{\imath}$ go?
 
 - [x] $(1, 3)$
 - [ ] $(2, 4)$
@@ -79,18 +83,18 @@
 - [ ] $(3, 4)$
 
 > [!NOTE]
-> صورة $\hat{\imath}$ هي العمود الأول: $(1, 3)$.
+> The image of $\hat{\imath}$ is the first column: $(1, 3)$.
 
 > [!TIP]
-> $\hat{\imath}$ هو المتجه $(1,0)$، فطبّق عليه المصفوفة إن لم تتذكر أين تقرأها.
+> $\hat{\imath}$ is the vector $(1,0)$; apply the matrix to it if you forget where to read the answer.
 
-## احسب بنفسك
+## Compute it yourself
 <!-- scene: play -->
-<!-- scene-alt: شبكة تتحول حسب مصفوفة قابلة للتحكم بأربعة منزلقات، ومعها منزلقان للمتجه المدخل. تظهر صورة المتجه بالبنفسجي، وعمودا المصفوفة، والمعادلة Mv = الناتج مع قيمة المحدد. -->
+<!-- scene-alt: A grid transformed by a matrix controlled by four sliders, plus two sliders for the input vector. The image of the vector appears in purple, together with the matrix columns, the equation Mv = output, and the determinant value. -->
 
-عرفنا معنى المصفوفة. الآن لنحسب بها.
+We know what a matrix means. Now let us compute with it.
 
-{{matVec}}: اضرب $x$ في العمود الأول و$y$ في الثاني ثم اجمع:
+{{matVec}}: multiply $x$ by the first column and $y$ by the second, then add:
 
 $$
 \begin{pmatrix} a & b \\ c & d \end{pmatrix}
@@ -99,39 +103,39 @@ $$
 = \begin{pmatrix} ax + by \\ cx + dy \end{pmatrix}
 $$
 
-**مثال:** المصفوفة $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ على $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ تعطي $1\cdot\begin{pmatrix} 1 \\ 0 \end{pmatrix} + 1\cdot\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
+**Example:** the matrix $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ applied to $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ gives $1\cdot\begin{pmatrix} 1 \\ 0 \end{pmatrix} + 1\cdot\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
 
-كل المتجهات الممكنة الناتجة تسمى {{image}}. وبما أن الناتج دائمًا $x(\text{العمود } 1) + y(\text{العمود } 2)$، فإن {{image}} = {{span}} أعمدة المصفوفة. إذا انهار العمودان على خط، انهارت الصورة خطًا أيضًا (تذكر «حين يضيع بُعد» في الفصل الثاني).
+The set of all possible outputs is called the {{image}}. Since every output is $x(\text{column } 1) + y(\text{column } 2)$, the {{image}} is the {{span}} of the matrix's columns. If both columns collapse onto a line, the image collapses to a line too (remember “when a dimension is lost” from chapter 2).
 
 > [!TIP]
-> **ربط بالكتاب المدرسي:** هذا هو «ضرب مصفوفة في مصفوفة عمود» بقاعدة «صف في عمود» التي درستها، لكننا الآن نرى المعنى: كل ناتج هو {{linComb}} للأعمدة.
+> “Row times column” is the same computation you may have seen before; the column picture explains *why* it works: every output is a {{linComb}} of the columns.
 
 <!-- check: question -->
-هل $\begin{pmatrix} 3 \\ 1 \end{pmatrix}$ في صورة المصفوفة $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$؟
+Is $\begin{pmatrix} 3 \\ 1 \end{pmatrix}$ in the image of $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$?
 
-- [x] نعم، لأن $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ أحد النواتج الممكنة
-- [ ] لا، ليست في الصورة
-- [ ] نعم، لأن $\begin{pmatrix} 3 \\ 0 \end{pmatrix}$ أحد النواتج
-- [ ] نعم فقط إذا كان المحدد صفرًا
+- [x] Yes, because $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ is one possible input
+- [ ] No, it is not in the image
+- [ ] Yes, because $\begin{pmatrix} 3 \\ 0 \end{pmatrix}$ is one possible output
+- [ ] Yes only if the determinant is zero
 
 > [!NOTE]
-> نحل $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$: من الصف الثاني $y = 1$، ومن الأول $x + 2 = 3$ أي $x = 1$. إذن $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ ناتجها.
+> Solve $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$: the second row gives $y = 1$, then the first gives $x + 2 = 3$, so $x = 1$. Thus $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ is an input that produces it.
 
 > [!TIP]
-> كون الهدف في الصورة يعني وجود مدخل ينتج عنه؛ جرّب إيجاد هذا المدخل بدلًا من الحكم بالنظر.
+> Being in the image means some input produces the target; try to find that input instead of judging by eye.
 
-## التركيب
+## Composition
 <!-- scene: compose -->
-<!-- scene-alt: شبكة تتحول بتركيب قص ثم دوران حسب المنزلقين. يظهر مربع أولي، وصورته بعد القص فقط بخط باهت، وصورته النهائية بعد التحويلين، مع مصفوفة التركيب وتسمية B(A(□)). -->
+<!-- scene-alt: A grid transformed by a shear followed by a rotation, controlled by two sliders. An original square, its image after the shear only in a faint line, and its final image after both maps appear, with the composed matrix and the label B(A(□)). -->
 
-ماذا لو طبقنا تحويلين وراء بعض؟
+What if we apply two maps in a row?
 
-طبّق تحويلًا $A$ ثم تحويلًا $B$: الناتج تحويل واحد جديد هو {{composition}} $B \circ A$. تخيّل أنك تصوّر صورة ثم تكبّرها: النتيجة كأنك صوّرتها بعدسة واحدة مختلفة. جرّب: القص يغيّر المربع أولًا (الإطار الباهت)، ثم الدوران يلوي كل شيء.
+Apply a map $A$ and then a map $B$: the result is one new map, the {{composition}} $B \circ A$. Picture taking a photo and then enlarging it: the result is like taking it with one different lens. Try it: the shear changes the square first (the faint frame), then the rotation bends everything.
 
-مصفوفة التركيب هي **حاصل ضرب** المصفوفتين $BA$ (بترتيب التطبيق من اليمين إلى اليسار). ولاحظ أن $AB$ ليس بالضرورة $BA$: الترتيب يهم.
+The matrix of the composition is the **product** of the two matrices, $BA$ (in application order, right to left). And note that $AB$ is not necessarily $BA$: order matters.
 
 <!-- check: question -->
-طبّقنا الدوران $90^\circ$ عكس عقارب الساعة: $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ على $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$. ما الناتج؟
+We apply the $90^\circ$ counter-clockwise rotation $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ to $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$. What is the result?
 
 - [x] $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$
 - [ ] $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$
@@ -139,40 +143,43 @@ $$
 - [ ] $\begin{pmatrix} 0 \\ -1 \end{pmatrix}$
 
 > [!NOTE]
-> $1 \cdot \begin{pmatrix} 0 \\ 1 \end{pmatrix} + 0 \cdot \begin{pmatrix} -1 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$: السهم الذي كان يمينًا يصبح أعلى.
+> $1 \cdot \begin{pmatrix} 0 \\ 1 \end{pmatrix} + 0 \cdot \begin{pmatrix} -1 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$: the arrow that pointed right now points up.
 
 > [!TIP]
-> تخيّل السهم على المحور الأفقي الموجب: أين يصبح بعد ربع دورة عكس عقارب الساعة؟
+> Picture the arrow on the positive horizontal axis: where does it go after a quarter turn counter-clockwise?
 
-## المحدد
+## The determinant
 <!-- scene: det -->
-<!-- scene-alt: شبكة ومربع وحدة تتحولان عبر مصفوفات تمدد ثم انهيار ثم انعكاس. تظهر قيمة المحدد والمصفوفة، وعلى اتجاه الانهيار نقطتان تتحرك صورتاهما نحو الأصل كلما اقترب المحدد من الصفر. -->
+<!-- scene-alt: A grid and unit square transforming through matrices that stretch, then collapse, then reflect. The determinant value and matrix appear; along the collapse direction, two points and their images crawl toward the origin as the determinant approaches zero. -->
 
-بقي سؤال: هل يمكن تلخيص التحويل برقم واحد؟
+One question remains: can a whole map be summarized by a single number?
 
-التحويل يمدّ كل المساحات أو يضغطها **بنفس النسبة**. تخيّل كل شكل في المستوى يتضاعف أو ينضغط بالنسبة نفسها. {{unitSquare}} مساحته 1، فمساحة صورته تساوي هذه النسبة، وهي {{determinant}}.
+A map stretches or compresses every area by the **same factor**. Picture every shape in the plane growing or shrinking by that one factor. The {{unitSquare}} has area 1, so the area of its image is exactly that factor: the {{determinant}}.
 
-مثال: $\begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}$ يمدّ المربع إلى مستطيل $3\times 2$، فالمحدد 6. وبالصيغة التي تعرفها: $\det = ad - bc = 3\cdot 2 - 0 = 6$.
+Example: $\begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}$ stretches the square into a $3\times 2$ rectangle, so the determinant is 6. With the familiar formula: $\det = ad - bc = 3\cdot 2 - 0 = 6$.
 
-**صفر** يعني أن المستوى انهار على خط (فقدنا بُعدًا، كما في «حين يضيع بُعد») وأن المصفوفة **ليس لها معكوس**. و**سالب** يعني أن الاتجاه انقلب كالمرآة.
+**Zero** means the plane collapsed onto a line (a dimension was lost, as in “when a dimension is lost”) and the matrix has **no inverse**. A **negative** determinant means orientation flipped, like a mirror.
 
-في الشكل: الخط المتقطع اتجاه ينهار — كل نقطة عليه تزحف نحو الأصل، وتصل إليه تمامًا عندما يصبح المحدد صفرًا.
+In the figure, the dashed line is the collapsing direction: every point on it crawls toward the origin and reaches it exactly when the determinant is zero.
 
-هذا معاينة فقط: سنعرف {{determinant}} تعريفًا دقيقًا لاحقًا عند الحديث عن المعكوس. الآن جرّب القص $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$: الشكل يتغير تمامًا، لكن مساحته؟ المحدد 1.
+This is only a preview: we will define the determinant precisely later, with the inverse. For now try the shear $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$: the shape changes completely, but its area? The determinant is 1.
+
+> [!WARNING]
+> Common misconception: a determinant of 1 does not mean the map does nothing. A shear has determinant 1 and moves almost every point.
 
 > [!THINK]
-> فكّر: هل يوجد تحويل خطي يرسل كل متجه إلى الصفر؟
+> Is there a linear map that sends every vector to the zero vector?
 
 <!-- check: question -->
-محدد مصفوفة القص $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ يساوي 1. ماذا يعني ذلك؟
+The determinant of the shear $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ is 1. What does that mean?
 
-- [x] المساحة لا تتغير، لكن المربع يصبح متوازي أضلاع
-- [ ] التحويل لا يفعل شيئًا
-- [ ] المساحات تتضاعف
-- [ ] المستوى انهار على خط
+- [x] Area is unchanged, but the square becomes a parallelogram
+- [ ] The map does nothing
+- [ ] Areas double
+- [ ] The plane collapsed onto a line
 
 > [!NOTE]
-> المحدد يقيس تغيّر المساحة فقط: القص يغيّر الشكل دون تغيير المساحة.
+> The determinant measures area change only: a shear changes the shape without changing the area.
 
 > [!TIP]
-> تخيّل دفع رزمة أوراق جانبية: الشكل يميل، لكن كمية الورق نفسها. المحدد يتابع كمية الورق لا ميلها.
+> Picture pushing a stack of papers sideways: the stack leans, but the amount of paper stays the same. The determinant tracks the paper, not the lean.

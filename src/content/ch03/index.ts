@@ -14,5 +14,5 @@ const SCENES: Readonly<Record<string, Scene>> = { matrix, play, det, nonlinear, 
 
 /** The chapter chunk's entry point: bind the compiled markdown to its scenes. */
 export default function chapter(): Result<Chapter, string> {
-  return bindChapter(compiled, 'الفصل الثالث', SCENES);
+  return bindChapter(compiled, 'Chapter 3', SCENES);
 }

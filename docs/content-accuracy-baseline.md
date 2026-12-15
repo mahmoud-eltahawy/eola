@@ -11,6 +11,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 |---|---|---|---|---|---|
 | ch01 · Vectors | 8 | 8 | 8 | 67 | 0 |
 | ch02 · Linear Combinations and Basis | 5 | 5 | 6 | 36 | 0 |
+| ch03 · Matrices and Transformations | 6 | 6 | 6 | 37 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -331,3 +332,139 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{independent}}: No vector in the set can be built from the others; the only recipe for the zero vector is the trivial one.
 - [ ] {{basis}}: A linearly independent set whose span is the whole space.
 - [ ] {{dimension}}: The number of vectors in any basis of a space: how many independent directions describe it.
+
+## ch03 · Matrices and Transformations
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `matrix`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `nonlinear`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `matrix`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `play`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 5 `compose`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 6 `det`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: What does “transformation” mean? · scene ch03/matrix
+
+- [ ] line 9: `(1,0)`
+
+#### Section 2: Is it linear? · scene ch03/nonlinear
+
+- [ ] line 3: `T(x, y) = (x + s + k\,y^2,\; y)`
+- [ ] line 8: `s = 1`
+- [ ] line 8: `k = 0`
+- [ ] line 9: `(1,0)`
+
+#### Section 3: The columns are where the basis goes · scene ch03/matrix
+
+- [ ] line 11: `\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}`
+- [ ] line 12: `(1, 3)`
+- [ ] line 13: `(2, 4)`
+- [ ] line 14: `(1, 2)`
+- [ ] line 15: `(3, 4)`
+- [ ] line 16: `(1, 3)`
+
+#### Section 4: Compute it yourself · scene ch03/play
+
+- [ ] line 12: `\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}`
+- [ ] line 12: `\begin{pmatrix} 1 \\ 1 \end{pmatrix}`
+- [ ] line 12: `1\cdot\begin{pmatrix} 1 \\ 0 \end{pmatrix} + 1\cdot\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}`
+- [ ] line 14: `x(\text{column } 1) + y(\text{column } 2)`
+- [ ] line 18: `\begin{pmatrix} 3 \\ 1 \end{pmatrix}`
+- [ ] line 18: `\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}`
+- [ ] line 19: `\begin{pmatrix} 1 \\ 1 \end{pmatrix}`
+- [ ] line 21: `\begin{pmatrix} 3 \\ 0 \end{pmatrix}`
+- [ ] line 23: `\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}`
+- [ ] line 23: `y = 1`
+- [ ] line 23: `x + 2 = 3`
+- [ ] line 23: `x = 1`
+- [ ] line 23: `\begin{pmatrix} 1 \\ 1 \end{pmatrix}`
+
+#### Section 5: Composition · scene ch03/compose
+
+- [ ] line 6: `90^\circ`
+- [ ] line 6: `\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`
+- [ ] line 6: `\begin{pmatrix} 1 \\ 0 \end{pmatrix}`
+- [ ] line 7: `\begin{pmatrix} 0 \\ 1 \end{pmatrix}`
+- [ ] line 8: `\begin{pmatrix} 1 \\ 0 \end{pmatrix}`
+- [ ] line 9: `\begin{pmatrix} -1 \\ 0 \end{pmatrix}`
+- [ ] line 10: `\begin{pmatrix} 0 \\ -1 \end{pmatrix}`
+- [ ] line 11: `1 \cdot \begin{pmatrix} 0 \\ 1 \end{pmatrix} + 0 \cdot \begin{pmatrix} -1 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}`
+
+#### Section 6: The determinant · scene ch03/det
+
+- [ ] line 5: `\begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}`
+- [ ] line 5: `3\times 2`
+- [ ] line 5: `\det = ad - bc = 3\cdot 2 - 0 = 6`
+- [ ] line 11: `\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}`
+- [ ] line 18: `\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}`
+
+### Checkpoints
+
+- [ ] Section 1 (What does “transformation” mean?):
+  Question: A map sends the origin to $(1,0)$ and keeps every line straight. Is it linear?
+    Answers: ✓ No, because the origin did not stay fixed | · Yes, because the lines stayed straight | · Yes, because everything moved by one unit | · No, because areas changed
+    Explanation: The first condition is a fixed origin: a uniform shift breaks it even when all lines stay straight.
+- [ ] Section 2 (Is it linear?):
+  Question: With $s = 1$ and $k = 0$: is $T(u+v) = T(u) + T(v)$?
+    Answers: ✓ No, the two sides differ by $(1,0)$ | · Yes, because the lines are straight | · Yes, always | · No, because the lines are curved
+    Explanation: $T$ adds the shift once in $T(u+v)$ and twice in $T(u) + T(v)$.
+- [ ] Section 3 (The columns are where the basis goes):
+  Question: For the matrix $\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$: where does $\hat{\imath}$ go?
+    Answers: ✓ $(1, 3)$ | · $(2, 4)$ | · $(1, 2)$ | · $(3, 4)$
+    Explanation: The image of $\hat{\imath}$ is the first column: $(1, 3)$.
+- [ ] Section 4 (Compute it yourself):
+  Question: Is $\begin{pmatrix} 3 \\ 1 \end{pmatrix}$ in the image of $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$?
+    Answers: ✓ Yes, because $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ is one possible input | · No, it is not in the image | · Yes, because $\begin{pmatrix} 3 \\ 0 \end{pmatrix}$ is one possible output | · Yes only if the determinant is zero
+    Explanation: Solve $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$: the second row gives $y = 1$, then the first gives $x + 2 = 3$, so $x = 1$. Thus $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ is an input that produces it.
+- [ ] Section 5 (Composition):
+  Question: We apply the $90^\circ$ counter-clockwise rotation $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ to $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$. What is the result?
+    Answers: ✓ $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$ | · $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ | · $\begin{pmatrix} -1 \\ 0 \end{pmatrix}$ | · $\begin{pmatrix} 0 \\ -1 \end{pmatrix}$
+    Explanation: $1 \cdot \begin{pmatrix} 0 \\ 1 \end{pmatrix} + 0 \cdot \begin{pmatrix} -1 \\ 0 \end{pmatrix} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$: the arrow that pointed right now points up.
+- [ ] Section 6 (The determinant):
+  Question: The determinant of the shear $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ is 1. What does that mean?
+    Answers: ✓ Area is unchanged, but the square becomes a parallelogram | · The map does nothing | · Areas double | · The plane collapsed onto a line
+    Explanation: The determinant measures area change only: a shear changes the shape without changing the area.
+
+### Quiz keys
+
+- [ ] Question 1:
+  Where does the matrix $\begin{pmatrix} 2 & 1 \\ 0 & 3 \end{pmatrix}$ send $\hat{\imath}$?
+    Answers: · $(2, 1)$ | · $(0, 3)$ | ✓ $(2, 0)$ | · $(1, 3)$
+    Explanation: The image of $\hat{\imath}$ is the {{column|first column}}: $(2, 0)$.
+- [ ] Question 2:
+  What is the determinant of $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$?
+    Answers: · 5 | ✓ 6 | · 0 | · 1
+    Explanation: $ad - bc = 2\cdot 3 - 0 = 6$: areas are multiplied by 6.
+- [ ] Question 3:
+  What does it mean for a map to have determinant zero?
+    Answers: · Nothing changes | · Orientation flips | · Areas are doubled | ✓ Space collapses onto a lower dimension
+    Explanation: The area becomes zero: the whole plane is squeezed onto a line or a point.
+- [ ] Question 4:
+  Which matrix scales every direction by 2?
+    Answers: · $\begin{pmatrix} 2 & 0 \\ 0 & 1 \end{pmatrix}$ | ✓ $\begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$ | · $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$ | · $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$
+    Explanation: The columns are $(2,0)$ and $(0,2)$: every direction doubles in length, so the determinant is 4 and areas are multiplied by 4.
+- [ ] Question 5:
+  Where does the matrix $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ send $\hat{\imath}$?
+    Answers: · $(1, 0)$ | ✓ $(0, 1)$ | · $(1, 1)$ | · $(0, 0)$
+    Explanation: The first column is $(0, 1)$: the map swaps the axes (a reflection across $y = x$).
+- [ ] Question 6:
+  To apply map $A$ first and then map $B$, we multiply the matrices in the order…
+    Answers: · $A B$ | · $A + B$ | ✓ $B A$ | · $A - B$
+    Explanation: {{composition}}: the matrix closest to the vector acts first, so the result is $B(A(v)) = (BA)\,v$.
+
+### Terms
+
+- [ ] {{linTransform}}: A function that moves the plane while keeping the origin fixed and grid lines straight, parallel and evenly spaced.
+- [ ] {{matrix}}: A table whose columns are the images of the basis vectors under the map.
+- [ ] {{matVec}}: Multiply $x$ by the first column, $y$ by the second, then add.
+- [ ] {{image}}: The set of every possible output of the map: the {{span}} of the columns of its matrix. Also called the range.
+- [ ] {{composition}}: Applying one map after another: $B \circ A$ means apply $A$ first, then $B$, and its matrix is $BA$.
+- [ ] {{determinant}}: The factor by which areas change; zero means a dimension collapsed, and a negative value means orientation flipped.
+- [ ] {{unitSquare}}: The square with corners $(0,0)$, $(1,0)$, $(1,1)$ and $(0,1)$, with area 1.

@@ -8,7 +8,7 @@ const KEYS: readonly Mat2[] = [[1, 0, 0, 1], [0, -1, 1, 0], [1, 1, 0, 1], [2, 0,
 const f = (n: number): string => n.toFixed(1);
 
 export default defineScene({
-  id: 'ch03/matrix', title: 'التحويل الخطي · Linear transformation', duration: 15, camera: '2d',
+  id: 'ch03/matrix', title: 'Linear transformation', duration: 15, camera: '2d',
   draw(g, { t }) {
     const m = morphKeys(KEYS, t);
     const [a, b, c, d] = m;

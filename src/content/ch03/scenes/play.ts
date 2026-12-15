@@ -5,7 +5,7 @@ import { control, defineScene } from '~/engine/scene';
 const f = (n: number): string => (Math.round(n * 10) / 10).toString();
 
 export default defineScene({
-  id: 'ch03/play', title: 'ضرب مصفوفة في متجه · Matrix–vector product', duration: 10, camera: '2d',
+  id: 'ch03/play', title: 'Matrix–vector product', duration: 10, camera: '2d',
   controls: [
     control('a', 'a', 1), control('b', 'b', 1), control('c', 'c', 0), control('d', 'd', 1),
     control('x', 'x', 1, -2, 2), control('y', 'y', 1, -2, 2),

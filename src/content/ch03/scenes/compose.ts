@@ -10,8 +10,8 @@ const f = (n: number): string => (Math.round(n * 10) / 10).toString();
 const apply = (m: Mat2, p: Pt): Pt => [m[0] * p[0] + m[1] * p[1], m[2] * p[0] + m[3] * p[1]];
 
 export default defineScene({
-  id: 'ch03/compose', title: 'تركيب تحويلين · Composition', duration: 10, camera: '2d',
-  controls: [control('s', 'قص', 1, -2, 2, 0.5), control('deg', 'دوران', 0, -90, 90, 15)],
+  id: 'ch03/compose', title: 'Composition', duration: 10, camera: '2d',
+  controls: [control('s', 'Shear', 1, -2, 2, 0.5), control('deg', 'Rotation', 0, -90, 90, 15)],
   draw(g, { params: { s, deg } }) {
     const th = deg * DEG;
     // A = shear, then B = rotation: the composite is B·A (apply A first).
