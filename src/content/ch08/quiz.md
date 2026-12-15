@@ -1,36 +1,36 @@
 <!-- threshold: 0.7 -->
 
-## مصفوفة $2\times 3$: كم عمودًا لها؟
+## A $2\times 3$ matrix: how many columns does it have?
 
 - [ ] 2
 - [x] 3
 - [ ] 6
-- [ ] حسب المدخل
+- [ ] Depends on the input
 
 > [!NOTE]
-> $m \times n$ تعني $m$ صفوفًا و$n$ أعمدة: هنا 3 أعمدة، كل منها في المستوى.
+> $m \times n$ means $m$ rows and $n$ columns: here 3 columns, each in the plane.
 
-## أين تقع أعمدة مصفوفة $2\times 3$؟
+## Where do the columns of a $2\times 3$ matrix live?
 
-- [ ] في الفضاء الثلاثي
-- [x] في المستوى
-- [ ] على خط واحد دائمًا
-- [ ] لا معنى لها
+- [ ] In 3D space
+- [x] In the plane
+- [ ] Always on one line
+- [ ] They have no meaning
 
 > [!NOTE]
-> عدد صفوفها 2، فكل عمود خانتان: متجه في المستوى.
+> It has 2 rows, so each column has two entries: a vector in the plane.
 
-## ما ناتج ضرب مصفوفة $2\times 3$ في مصفوفة $3\times 2$؟
+## What is the product of a $2\times 3$ matrix and a $3\times 2$ matrix?
 
 - [ ] $3\times 3$
 - [ ] $2\times 3$
 - [x] $2\times 2$
-- [ ] لا يمكن الضرب
+- [ ] The product is impossible
 
 > [!NOTE]
-> الأبعاد الداخلية (3) تتطابق، فيبقى الخارجيان: $2\times 2$.
+> The inner dimensions (3) match, so the outer dimensions remain: $2\times 2$.
 
-## ما رتبة $\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$؟
+## What is the rank of $\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$?
 
 - [ ] 3
 - [x] 2
@@ -38,24 +38,24 @@
 - [ ] 0
 
 > [!NOTE]
-> عمودان مستقلان فقط (الثالث صفر)، والرتبة لا تتجاوز عدد الصفوف.
+> Only two independent columns (the third is zero), and the rank cannot exceed the number of rows.
 
-## هل يمكن أن تكون رتبة مصفوفة $3\times 2$ هي 3؟
+## Can a $3\times 2$ matrix have rank 3?
 
-- [ ] نعم دائمًا
-- [ ] نعم إذا كانت الأعمدة مستقلة
-- [x] لا، الأقصى 2
-- [ ] فقط إذا كان المحدد صفرًا
-
-> [!NOTE]
-> الرتبة ≤ أصغر البعدين: عمودان فقط، فالأقصى 2.
-
-## لماذا نستخدم المصفوفات غير المربعة؟
-
-- [ ] لأنها أسهل في المعكوس
-- [x] للتغيير بين الأبعاد ولضغط المعلومة
-- [ ] لأن المربعة لا تعمل
-- [ ] لأنها قد تكون لها رتبة كاملة
+- [ ] Yes, always
+- [ ] Yes, if its columns are independent
+- [x] No, the maximum is 2
+- [ ] Only if its determinant is zero
 
 > [!NOTE]
-> مثل الكاميرا (3D → 2D) أو إسقاط بيانات عالية الأبعاد على المستوى.
+> Rank ≤ the smaller dimension: with only two columns, the maximum is 2.
+
+## Why do we use non-square matrices?
+
+- [ ] Because they are easier to invert
+- [x] To change dimensions and compress information
+- [ ] Because square matrices do not work
+- [ ] Because they may have full rank
+
+> [!NOTE]
+> Like a camera (3D → 2D) or projecting high-dimensional data onto the plane.

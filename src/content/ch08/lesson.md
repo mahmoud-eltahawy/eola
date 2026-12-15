@@ -1,44 +1,44 @@
-# المصفوفات غير المربعة
+# Non-square matrices
 
-حتى الآن كانت كل مصفوفاتنا مربعة: تدخل متجهًا في المستوى وتخرجه في المستوى نفسه. لكن المصفوفة يمكن أن تغيّر عدد الأبعاد، وهذه {{nonsquare}} مفيدة في البيانات والرسومات.
+Until now every matrix was square: a vector in the plane went into a vector in the plane. But a matrix can change the number of dimensions, and these {{nonsquare}} matrices are useful in data and graphics.
 
-- ترى مصفوفة 3×2 ترفع المستوى إلى الفضاء، ومصفوفة 2×3 تسقط الفضاء على المستوى.
-- تفهم أن الرتبة لا تتجاوز أصغر بُعد.
-- تعرف لماذا لا معكوس لها بالمعنى المعتاد.
+- See a $3\times 2$ matrix lift the plane into space, and a $2\times 3$ matrix project space onto the plane.
+- Understand that rank never exceeds the smaller dimension.
+- Know why there is no inverse in the usual sense.
 
-## من المستوى إلى الفضاء
+## From the plane to space
 <!-- scene: to3d -->
-<!-- scene-alt: فضاء ثلاثي الأبعاد بمحاور وشبكة. يظهر متجها الأعمدة u وv بمنزلقين يتحكمان في ارتفاع كل عمود، والمستوى الذي يولّدانه داخل الفضاء مع تسمية صورة î وĵ. -->
+<!-- scene-alt: A 3D space with axes and a grid. The two column vectors u and v appear with sliders controlling each column's height, and the plane they span inside the space is labelled with the images of î and ĵ. -->
 
-مصفوفة 3×2 لها عمودان، كل منهما متجه في الفضاء. المدخل من المستوى (خانتان) والمخرج في الفضاء (ثلاث). الصورة مستوى (أو خط) داخل الفضاء، لا يملؤه أبدًا.
+A $3\times 2$ matrix has two columns, each a vector in space. The input comes from the plane (two entries) and the output lives in space (three). The image is a plane (or a line) inside space; it never fills the space.
 
-تخيّل ورقة مسطحة تُرفع داخل الغرفة: تبقى مسطحة مهما مِلتها. جرّب المنزلقين لتميل هذا المستوى.
+Picture a flat sheet lifted into a room: it stays flat however you tilt it. Try the sliders to tilt that plane.
 
 <!-- check: question -->
-مصفوفة 3×2 تأخذ متجهًا من أين وتعطيه أين؟
+A $3\times 2$ matrix takes a vector from where and gives it where?
 
-- [x] من المستوى إلى الفضاء
-- [ ] من الفضاء إلى المستوى
-- [ ] من المستوى إلى المستوى
-- [ ] من الفضاء إلى الفضاء
+- [x] From the plane to space
+- [ ] From space to the plane
+- [ ] From the plane to the plane
+- [ ] From space to space
 
 > [!NOTE]
-> عمودان = مدخل بخانتين، وكل عمود في 3D = مخرج بثلاث.
+> Two columns = two input entries, and each column lives in 3D = three output entries.
 
 > [!TIP]
-> المدخل بعدد الأعمدة، والمخرج بعدد الصفوف؛ لا تقرأ الأبعاد من الاسم $3\times2$ بالترتيب الذي يبدو طبيعيًا.
+> The input dimension is the number of columns and the output dimension is the number of rows; do not read $3\times2$ in the order that feels natural.
 
-## من الفضاء إلى المستوى
+## From space to the plane
 <!-- scene: to2d -->
-<!-- scene-alt: شبكة مستوية تظهر عليها ثلاثة أعمدة لمصفوفة 2×3 واحدًا بعد الآخر. يوضح النص أن للمصفوفة ثلاثة مدخلات ومخرجين، وأن الصورة هي مدى الأعمدة. -->
+<!-- scene-alt: A flat grid where the three columns of a 2×3 matrix appear one after another. The text shows that the matrix has three inputs and two outputs, and that its image is the span of the columns. -->
 
-مصفوفة 2×3: ثلاثة أعمدة، كلها في المستوى. المدخل في الفضاء والمخرج في المستوى. الصورة هي مدى الأعمدة الثلاثة.
+A $2\times 3$ matrix: three columns, all in the plane. The input is in space and the output is in the plane. The image is the span of the three columns.
 
 > [!TIP]
-> هذا هو نفس ما تفعله الكاميرا: العالم ثلاثي الأبعاد، والصورة مسطحة بخانتين.
+> This is exactly what a camera does: the world is three-dimensional and the picture is flat, with two entries.
 
 <!-- check: question -->
-ما أقصى بُعد لصورة مصفوفة 2×3؟
+What is the largest possible dimension of the image of a $2\times 3$ matrix?
 
 - [ ] 3
 - [x] 2
@@ -46,53 +46,56 @@
 - [ ] 0
 
 > [!NOTE]
-> المخرج بخانتين فقط، فلا يمكن أن يتجاوز المستوى.
+> The output has only two entries, so it can never exceed the plane.
 
 > [!TIP]
-> الصورة تعيش في المخرج، لا في المدخل. مهما كبر المدخل، لا تتجاوز الصورة مكان هبوطه.
+> The image lives in the output, not the input. However large the input, the image cannot outgrow where it lands.
 
-## الرتبة تحدد ما بقي
+## Rank decides what survives
 <!-- scene: rankns -->
-<!-- scene-alt: شبكة إحداثيات فيها عمود أول ثابت وعمودان آخران يتحركان حتى يصطفا على استقامته. تنخفض الرتبة من 2 إلى 1 ويظهر خط متقطع عندها. -->
+<!-- scene-alt: A coordinate grid with one fixed first column and two more columns moving until they line up with it. The rank drops from 2 to 1 and a dashed line appears at that moment. -->
 
-{{rank}} لا تتجاوز أصغر بُعد. في الشكل تصطف الأعمدة الثلاثة على خط فتنخفض الرتبة من 2 إلى 1.
+The {{rank}} never exceeds the smaller dimension. In the figure the three columns line up, so the rank drops from 2 to 1.
 
 > [!TIP]
-> لمصفوفة $m \times n$: البعد الأقصى للصورة هو $\min(m, n)$. أي شيء إضافي زائد.
+> For an $m \times n$ matrix, the largest possible image dimension is $\min(m, n)$. Anything beyond that is redundant.
 
 <!-- check: question -->
-ما أقصى رتبة لمصفوفة 3×2؟
+What is the largest possible rank of a $3\times 2$ matrix?
 
 - [x] 2
 - [ ] 3
 - [ ] 6
-- [ ] لا حد
+- [ ] No limit
 
 > [!NOTE]
-> الرتبة ≤ أصغر البعدين = 2.
+> Rank ≤ the smaller of the two dimensions = 2.
 
 > [!TIP]
-> لديك عمودان فقط، فكم اتجاهًا مستقلًا يمكن أن يكونا؟
+> You have only two columns, so how many independent directions can they give?
 
-## الأبعاد ليست متساوية
+## Dimensions are not equal
 <!-- scene: to2d -->
-<!-- scene-alt: شبكة مستوية تظهر عليها ثلاثة أعمدة لمصفوفة 2×3 واحدًا بعد الآخر. يوضح النص أن للمصفوفة ثلاثة مدخلات ومخرجين، وأن الصورة هي مدى الأعمدة. -->
+<!-- scene-alt: The same flat grid with the three columns of a 2×3 matrix appearing one by one, showing that there are three inputs and two outputs and that the image is their span. -->
 
-المصفوفة غير المربعة لا معكوس لها بالمعنى المعتاد: قد تضيع معلومة ولا يمكن استرجاعها. لهذا نستخدمها حيث نريد فقدانًا مضبوطًا: ضغط صورة، إسقاط بيانات ثلاثية على المستوى، أو تحويل إحداثيات العالم إلى الشاشة.
+A non-square matrix has no inverse in the usual sense: information may be lost and cannot be recovered. That is why we use them where we want controlled loss: image compression, projecting 3D data onto the plane, or mapping world coordinates to the screen.
+
+> [!WARNING]
+> Common misconception: full rank does not make a non-square matrix invertible. Only square matrices can have a two-sided inverse.
 
 > [!THINK]
-> فكّر: ماذا تضيع حين تُسقط العالم على صورة؟
+> What is lost when you project the world onto a picture?
 
 <!-- check: question -->
-هل للمصفوفة 3×2 معكوس؟
+Does a $3\times 2$ matrix have an inverse?
 
-- [x] لا، فصورتها مستوى داخل الفضاء ولا تغطي كل الفضاء
-- [ ] نعم دائمًا
-- [ ] نعم إذا كانت رتبتها 2
-- [ ] فقط إذا كانت أعمدةها متساوية
+- [x] No: its image is a plane inside space and does not cover all of space
+- [ ] Yes, always
+- [ ] Yes, if its rank is 2
+- [ ] Only if its columns are equal
 
 > [!NOTE]
-> لا يمكن الرجوع لكل نقطة في الفضاء، لأن التحويل لم يصل إليها أصلًا.
+> You cannot return to every point of space, because the map never reaches them in the first place.
 
 > [!TIP]
-> المعكوس يحتاج أن يغطي المخرج كله؛ مستوى داخل غرفة لا يملأ الغرفة. والرتبة الكاملة لا تغيّر ذلك.
+> An inverse needs to cover the whole output; a plane inside a room does not fill the room. Having full rank does not change that.

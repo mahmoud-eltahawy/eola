@@ -16,6 +16,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch05 · Dot and Cross Products | 6 | 6 | 6 | 25 | 0 |
 | ch06 · Eigenvalues and Eigenvectors | 5 | 5 | 6 | 21 | 0 |
 | ch07 · Abstract Spaces and SVD | 6 | 6 | 6 | 23 | 0 |
+| ch08 · Non-square Matrices | 4 | 4 | 6 | 6 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -984,3 +985,91 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{polynomial}}: $ax^2 + bx + c$ and friends: they add and scale like vectors, and their coordinates are their coefficients.
 - [ ] {{ellipse}}: The image of a circle under a linear map: its axes point along the singular directions and their lengths are the singular values.
 - [ ] {{orthonormal}}: A basis whose vectors are mutually perpendicular and each of length 1: the matrices $U$ and $V$ in the SVD choose one.
+
+## ch08 · Non-square Matrices
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `to3d`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `to2d`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `rankns`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `to2d`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: From the plane to space · scene ch08/to3d
+
+- [ ] line 1: `3\times 2`
+- [ ] line 4: `3\times 2`
+
+#### Section 2: From space to the plane · scene ch08/to2d
+
+- [ ] line 1: `2\times 3`
+- [ ] line 5: `2\times 3`
+
+#### Section 3: Rank decides what survives · scene ch08/rankns
+
+- [ ] line 5: `3\times 2`
+
+#### Section 4: Dimensions are not equal · scene ch08/to2d
+
+- [ ] line 8: `3\times 2`
+
+### Checkpoints
+
+- [ ] Section 1 (From the plane to space):
+  Question: A $3\times 2$ matrix takes a vector from where and gives it where?
+    Answers: ✓ From the plane to space | · From space to the plane | · From the plane to the plane | · From space to space
+    Explanation: Two columns = two input entries, and each column lives in 3D = three output entries.
+- [ ] Section 2 (From space to the plane):
+  Question: What is the largest possible dimension of the image of a $2\times 3$ matrix?
+    Answers: · 3 | ✓ 2 | · 1 | · 0
+    Explanation: The output has only two entries, so it can never exceed the plane.
+- [ ] Section 3 (Rank decides what survives):
+  Question: What is the largest possible rank of a $3\times 2$ matrix?
+    Answers: ✓ 2 | · 3 | · 6 | · No limit
+    Explanation: Rank ≤ the smaller of the two dimensions = 2.
+- [ ] Section 4 (Dimensions are not equal):
+  Question: Does a $3\times 2$ matrix have an inverse?
+    Answers: ✓ No: its image is a plane inside space and does not cover all of space | · Yes, always | · Yes, if its rank is 2 | · Only if its columns are equal
+    Explanation: You cannot return to every point of space, because the map never reaches them in the first place.
+
+### Quiz keys
+
+- [ ] Question 1:
+  A $2\times 3$ matrix: how many columns does it have?
+    Answers: · 2 | ✓ 3 | · 6 | · Depends on the input
+    Explanation: $m \times n$ means $m$ rows and $n$ columns: here 3 columns, each in the plane.
+- [ ] Question 2:
+  Where do the columns of a $2\times 3$ matrix live?
+    Answers: · In 3D space | ✓ In the plane | · Always on one line | · They have no meaning
+    Explanation: It has 2 rows, so each column has two entries: a vector in the plane.
+- [ ] Question 3:
+  What is the product of a $2\times 3$ matrix and a $3\times 2$ matrix?
+    Answers: · $3\times 3$ | · $2\times 3$ | ✓ $2\times 2$ | · The product is impossible
+    Explanation: The inner dimensions (3) match, so the outer dimensions remain: $2\times 2$.
+- [ ] Question 4:
+  What is the rank of $\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$?
+    Answers: · 3 | ✓ 2 | · 1 | · 0
+    Explanation: Only two independent columns (the third is zero), and the rank cannot exceed the number of rows.
+- [ ] Question 5:
+  Can a $3\times 2$ matrix have rank 3?
+    Answers: · Yes, always | · Yes, if its columns are independent | ✓ No, the maximum is 2 | · Only if its determinant is zero
+    Explanation: Rank ≤ the smaller dimension: with only two columns, the maximum is 2.
+- [ ] Question 6:
+  Why do we use non-square matrices?
+    Answers: · Because they are easier to invert | ✓ To change dimensions and compress information | · Because square matrices do not work | · Because they may have full rank
+    Explanation: Like a camera (3D → 2D) or projecting high-dimensional data onto the plane.
+
+### Terms
+
+- [ ] {{nonsquare}}: A matrix whose number of rows differs from its number of columns: it maps between spaces of different dimensions.
+- [ ] {{rank}}: The dimension of the image: the number of independent columns. It never exceeds the smaller dimension of the matrix.
+- [ ] {{columnSpace}}: The span of the columns, that is, every possible output.
+- [ ] {{dimension}}: The number of coordinates: the length of the vectors in the space involved.
+- [ ] {{image}}: What the map actually reaches: the space spanned by the columns of the matrix.
+- [ ] {{span}}: The set of every linear combination of a given set of vectors.

@@ -1,23 +1,23 @@
 ## {{nonsquare}}
 
-مصفوفة عدد صفوفها يختلف عن عدد أعمدتها: تحوّل بين فضاءين مختلفي البعد.
+A matrix whose number of rows differs from its number of columns: it maps between spaces of different dimensions.
 
 ## {{rank}}
 
-بُعد الصورة: عدد الأعمدة المستقلة. لا تتجاوز أصغر بُعد للمصفوفة.
+The dimension of the image: the number of independent columns. It never exceeds the smaller dimension of the matrix.
 
 ## {{columnSpace}}
 
-مدى الأعمدة، أي كل المخرجات الممكنة.
+The span of the columns, that is, every possible output.
 
 ## {{dimension}}
 
-عدد الأبعاد: طول المتجهات في الفضاء المعني.
+The number of coordinates: the length of the vectors in the space involved.
 
 ## {{image}}
 
-ما يصل إليه التحويل فعلًا: الفضاء المولَّد من أعمدة المصفوفة.
+What the map actually reaches: the space spanned by the columns of the matrix.
 
 ## {{span}}
 
-مجموعة كل التركيبات الخطية لمتجهات معطاة.
+The set of every linear combination of a given set of vectors.

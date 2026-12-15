@@ -8,7 +8,7 @@ const C1: Pt = [2, 1];
 
 /** Rank can never exceed the smaller dimension: three columns in the plane are at most rank 2. */
 export default defineScene({
-  id: 'ch08/rankns', title: 'الرتبة · Rank of a non-square matrix', duration: 10, camera: '2d',
+  id: 'ch08/rankns', title: 'Rank of a non-square matrix', duration: 10, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.3 });
     const k = Math.max(0, Math.min(1, progress(t, 2, 5)));

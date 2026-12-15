@@ -6,7 +6,7 @@ import type { Pt } from '~/engine/types';
 
 /** A 3×2 matrix: two columns in space, fed by a 2D input; its image is a plane inside 3D. */
 export default defineScene({
-  id: 'ch08/to3d', title: 'من المستوى إلى الفضاء · 2D → 3D', duration: 10, camera: '3d',
+  id: 'ch08/to3d', title: '2D → 3D', duration: 10, camera: '3d',
   controls: [control('uz', 'z(î)', 0, -2, 2), control('vz', 'z(ĵ)', 0, -2, 2)],
   draw(g, { params: { uz, vz } }) {
     drawGrid(g, { plane: 'xz', alpha: 0.35, fade: true });
