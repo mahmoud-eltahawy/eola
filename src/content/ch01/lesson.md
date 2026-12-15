@@ -116,7 +116,7 @@ A student's marks are recorded in the order mathematics, then physics: 90 and 80
 
 ## Add the steps
 <!-- scene: addition -->
-<!-- scene-alt: A coordinate grid with vector u, then vector v drawn from the tip of u. The resultant u + v appears from the origin, with every arrow labelled. -->
+<!-- scene-alt: A coordinate grid with u fixed and v controlled by two sliders. The red arrow starts at the tip of u, and the gold arrow from the origin is the sum u + v, labelled with its coordinates. -->
 
 We can describe one motion. What if we perform two motions in a row?
 
@@ -127,6 +127,8 @@ Picture walking to the market and then from the market to your home: the net res
 And with numbers? $\begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 3 \\ -1 \end{pmatrix} = \begin{pmatrix} 4 \\ 1 \end{pmatrix}$: add each {{component}} to its matching component. The picture and the arithmetic agree.
 
 Order does not matter: $u + v = v + u$, which is why the parallelogram picture works too.
+
+Move the sliders for $v_x$ and $v_y$: the red step and the gold sum update immediately. Try making $v$ point opposite to $u$.
 
 > [!THINK]
 > Before reading on: predict the end point of $\begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 3 \\ -1 \end{pmatrix}$ by walking the two steps in your head.

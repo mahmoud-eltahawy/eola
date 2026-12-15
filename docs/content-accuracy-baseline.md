@@ -90,14 +90,14 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 #### Section 5: Add the steps · scene ch01/addition
 
 - [ ] line 7: `\begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 3 \\ -1 \end{pmatrix} = \begin{pmatrix} 4 \\ 1 \end{pmatrix}`
-- [ ] line 12: `\begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 3 \\ -1 \end{pmatrix}`
-- [ ] line 13: `\begin{pmatrix} 2 \\ -1 \end{pmatrix} + \begin{pmatrix} -3 \\ 4 \end{pmatrix}`
-- [ ] line 14: `\begin{pmatrix} 1 \\ 3 \end{pmatrix}`
-- [ ] line 15: `\begin{pmatrix} -1 \\ 3 \end{pmatrix}`
-- [ ] line 16: `\begin{pmatrix} -1 \\ -3 \end{pmatrix}`
-- [ ] line 17: `\begin{pmatrix} 5 \\ 3 \end{pmatrix}`
-- [ ] line 18: `2 + (-3) = -1`
-- [ ] line 18: `-1 + 4 = 3`
+- [ ] line 14: `\begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 3 \\ -1 \end{pmatrix}`
+- [ ] line 15: `\begin{pmatrix} 2 \\ -1 \end{pmatrix} + \begin{pmatrix} -3 \\ 4 \end{pmatrix}`
+- [ ] line 16: `\begin{pmatrix} 1 \\ 3 \end{pmatrix}`
+- [ ] line 17: `\begin{pmatrix} -1 \\ 3 \end{pmatrix}`
+- [ ] line 18: `\begin{pmatrix} -1 \\ -3 \end{pmatrix}`
+- [ ] line 19: `\begin{pmatrix} 5 \\ 3 \end{pmatrix}`
+- [ ] line 20: `2 + (-3) = -1`
+- [ ] line 20: `-1 + 4 = 3`
 
 #### Section 6: Repeat or reverse a step · scene ch01/scaling
 
