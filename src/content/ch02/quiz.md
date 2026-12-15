@@ -1,6 +1,6 @@
 <!-- threshold: 0.7 -->
 
-## ما التركيبة الخطية $3\hat{\imath} + 2\hat{\jmath}$؟
+## What is the linear combination $3\hat{\imath} + 2\hat{\jmath}$?
 
 - [ ] $\begin{pmatrix} 2 \\ 3 \end{pmatrix}$
 - [x] $\begin{pmatrix} 3 \\ 2 \end{pmatrix}$
@@ -8,48 +8,48 @@
 - [ ] $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$
 
 > [!NOTE]
-> نضرب $\hat{\imath} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ في 3 و$\hat{\jmath} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ في 2 ثم نجمع.
+> Multiply $\hat{\imath} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ by 3 and $\hat{\jmath} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ by 2, then add.
 
-## ما مدى المتجهين $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ و$\begin{pmatrix} 2 \\ 4 \end{pmatrix}$؟
+## What is the span of $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ and $\begin{pmatrix} 2 \\ 4 \end{pmatrix}$?
 
-- [ ] المستوى كله
-- [ ] نقطة الأصل فقط
-- [ ] لا يمكن تحديده
-- [x] خط مستقيم
+- [ ] The whole plane
+- [ ] Only the origin
+- [ ] It cannot be determined
+- [x] A straight line
 
 > [!NOTE]
-> الثاني ضعف الأول، فهما {{dependent}} ويقعان على خط واحد.
+> The second is twice the first, so they are {{dependent}} and lie on one line.
 
-## هل يشكّل $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ و$\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ أساسًا للمستوى؟
+## Do $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ and $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ form a basis for the plane?
 <!-- type: boolean -->
 
-- [x] صحيح
-- [ ] خطأ
+- [x] True
+- [ ] False
 
 > [!NOTE]
-> نعم، فهما {{independent}} و{{span|مداهما}} {{coordPlane}} كله.
+> Yes: they are {{independent}} and their {{span}} is the whole {{coordPlane}}.
 
-## إذا كان $w = 2v$، فما الفضاء المولَّد من $v$ و$w$؟
+## If $w = 2v$, what is the span of $v$ and $w$?
 
-- [x] خط يمر بالأصل
-- [ ] المستوى كله
-- [ ] نقطة واحدة
-- [ ] الفضاء الثلاثي
+- [x] A line through the origin
+- [ ] The whole plane
+- [ ] A single point
+- [ ] Three-dimensional space
 
 > [!NOTE]
-> $w$ لا يضيف اتجاهًا جديدًا: كل التركيبات تقع على امتداد $v$.
+> $w$ adds no new direction: every combination lies along $v$.
 
-## كم متجهًا يحتاج أي أساس للمستوى؟
+## How many vectors does any basis of the plane need?
 
 - [ ] 1
 - [ ] 3
 - [x] 2
-- [ ] يعتمد على المتجهات
+- [ ] It depends on the vectors
 
 > [!NOTE]
-> {{dimension}} المستوى هو 2: أساس واحد ناقص لا يمدّ، وزائد يجعلها {{dependent}}.
+> The {{dimension}} of the plane is 2: one fewer cannot span it, and one more makes the set {{dependent}}.
 
-## ما أصغر عدد من المتجهات يمدّ الفضاء الثلاثي؟
+## What is the smallest number of vectors that span three-dimensional space?
 
 - [ ] 2
 - [ ] 4
@@ -57,4 +57,4 @@
 - [x] 3
 
 > [!NOTE]
-> تحتاج 3 اتجاهات مستقلة لبلوغ أي نقطة $(x, y, z)$.
+> You need 3 independent directions to reach any point $(x, y, z)$.

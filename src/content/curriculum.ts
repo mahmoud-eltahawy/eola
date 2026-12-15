@@ -15,7 +15,7 @@ export interface CurriculumEntry {
 /** The whole course. `ready: false` entries have no content yet. */
 export const CURRICULUM: readonly CurriculumEntry[] = [
   { id: 'ch01', title: 'Vectors', ready: true, sections: 8, summary: 'Arrows, lists and rules: one idea of addition and scaling that works everywhere.' },
-  { id: 'ch02', title: 'Linear Combinations and Basis', ready: false, sections: 5, summary: 'Building vectors from other vectors: span, independence and basis.' },
+  { id: 'ch02', title: 'Linear Combinations and Basis', ready: true, sections: 5, summary: 'Building vectors from other vectors: span, independence and basis.' },
   { id: 'ch03', title: 'Matrices and Transformations', ready: false, sections: 6, summary: 'A matrix is a map: its columns are where the basis vectors go; composition is multiplication; the determinant measures area.' },
   { id: 'ch04', title: 'Equations and the Inverse Matrix', ready: false, sections: 7, summary: 'Solving systems geometrically: intersections, inverses, column space, null space and rank.' },
   { id: 'ch05', title: 'Dot and Cross Products', ready: false, sections: 6, summary: 'The dot product measures projection and angle; the cross product gives a perpendicular vector and an area.' },

@@ -1,26 +1,30 @@
-# التركيب الخطي والفضاء المولَّد والأساس
+# Linear combinations, span and basis
 
-عندما تكتب $\begin{pmatrix} 3 \\ 2 \end{pmatrix}$ فأنت تعطي **وصفة** لبناء {{vector}} من متجهات جاهزة. تخيّل صندوق مكعبات: المكعبات قليلة، والتركيبات لا نهائية. هذا الفصل عن المتجهات وما يمكن بناؤه منها. في الثانوية تعاملت مع هذه الفكرة حين كتبت متجهًا بدلالة {{basisVectors}}؛ هنا نأخذها أبعد.
+When you write $\begin{pmatrix} 3 \\ 2 \end{pmatrix}$ you are giving a **recipe** for building a {{vector}} from ready-made vectors. Picture a box of blocks: a few blocks, infinitely many combinations. This chapter is about vectors and what can be built from them.
 
-## الإحداثيات وصفة
+- Build vectors from a basis.
+- See when two vectors fill the plane or collapse to a line.
+- Separate independence from the number of vectors, and arrive at basis and dimension.
+
+## Coordinates are a recipe
 <!-- scene: lincomb -->
-<!-- scene-alt: شبكة إحداثيات عليها متجها الوحدة î وĵ. يتحرك معاملان دوريًا، فيظهر المتجه aî + bĵ ومعه تسمية بالأرقام الحالية. -->
+<!-- scene-alt: A coordinate grid with the unit vectors î and ĵ. Two coefficients move periodically, showing the vector aî + bĵ with its current numeric label. -->
 
-في الفصل الأول كان المتجه سهمًا أو قائمة. الآن ننظر إليه كـ**وصفة**: متجهات جاهزة نمزجها.
+In chapter 1 a vector was an arrow or a list. Now look at it as a **recipe**: ready-made vectors that we mix.
 
-خذ متجهين طول كل منهما 1: $\hat{\imath}$ يشير في اتجاه {{xAxis}} و$\hat{\jmath}$ في اتجاه {{yAxis}}. هما {{basisVectors}}.
+Take two vectors of length 1: $\hat{\imath}$ points along the {{xAxis}} and $\hat{\jmath}$ along the {{yAxis}}. They are the {{basisVectors}}.
 
-الإحداثيات $\begin{pmatrix} 3 \\ 2 \end{pmatrix}$ تعني: خذ **3** نسخ من $\hat{\imath}$ و**2** من $\hat{\jmath}$ وضعها خلف بعض، أي $3\hat{\imath} + 2\hat{\jmath}$. الأعداد 3 و2 هي {{scalar|أعداد حقيقية}} تمدّ متجهي الأساس.
+The coordinates $\begin{pmatrix} 3 \\ 2 \end{pmatrix}$ mean: take **3** copies of $\hat{\imath}$ and **2** copies of $\hat{\jmath}$, place them tip to tail, that is $3\hat{\imath} + 2\hat{\jmath}$. The numbers 3 and 2 are {{scalar|scalars}} that stretch the basis vectors.
 
-كتابة مثل $a\hat{\imath} + b\hat{\jmath}$ تسمى {{linComb}}.
+An expression like $a\hat{\imath} + b\hat{\jmath}$ is a {{linComb}}.
 
-لا شيء يفرض أن يكونا $\hat{\imath}$ و$\hat{\jmath}$: أي متجهين مستقلين يصلحان، وهذا ما سنراه بعد قليل.
+Nothing forces the basis to be $\hat{\imath}$ and $\hat{\jmath}$: any two independent vectors work, as we will see shortly.
 
 > [!TIP]
-> **ربط بالكتاب المدرسي:** الكتاب يرمز لمتجهي الوحدة بـ س و ص (وع في الفضاء)، ويطلب منك «التعبير عن متجه بدلالة متجهات الوحدة الأساسية»: هذه هي الفكرة نفسها بالضبط.
+> Other books write $\mathbf{i}$ and $\mathbf{j}$ without hats, or give a row of coefficients. They are the same object; the column form is the one that multiplies cleanly by a matrix.
 
 <!-- check: question -->
-ما التركيبة $2\hat{\imath} - \hat{\jmath}$؟
+What is the combination $2\hat{\imath} - \hat{\jmath}$?
 
 - [ ] $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$
 - [ ] $\begin{pmatrix} -1 \\ 2 \end{pmatrix}$
@@ -28,21 +32,21 @@
 - [ ] $\begin{pmatrix} 1 \\ -2 \end{pmatrix}$
 
 > [!NOTE]
-> كل معامل يضاعف نسخ متجهه: $2$ نسختان من $\hat{\imath}$ و$-1$ نسخة واحدة معكوسة من $\hat{\jmath}$، فتصبح القائمة $(2, -1)$.
+> Each coefficient multiplies copies of its vector: $2$ copies of $\hat{\imath}$ and $-1$ copy of $\hat{\jmath}$, which is one copy reversed. The list is $(2, -1)$.
 
 > [!TIP]
-> المعامل الأول يخص المحور الأفقي والثاني الرأسي، والإشارة السالبة تخص $\hat{\jmath}$ وحده.
+> The first coefficient belongs to the horizontal axis and the second to the vertical; the minus sign applies to $\hat{\jmath}$ alone.
 
-## جرّب بنفسك
+## Try it yourself
 <!-- scene: build -->
-<!-- scene-alt: شبكة إحداثيات مع منزلقين a وb. يتكون المتجه من a نسخ من î ثم b نسخ من ĵ، ويظهر الناتج (a، b) مع خط متقطع وتسميات المقادير الحالية. -->
+<!-- scene-alt: A coordinate grid with two sliders a and b. The vector is built from a copies of î and then b copies of ĵ, with the resulting (a, b) shown beside a dashed guide and the current values labelled. -->
 
-قبل أن نغيّر متجهي الأساس، جرّب الوصفة بيديك.
+Before changing the basis, try the recipe by hand.
 
-حرّك المنزلقين $a$ و$b$. السهم الأخضر هو $a$ نسخ من $\hat{\imath}$ والأحمر هو $b$ نسخ من $\hat{\jmath}$، والذهبي هو النتيجة، وبجانبه {{vector}} الناتج بالأرقام.
+Move the sliders $a$ and $b$. The green arrow is $a$ copies of $\hat{\imath}$, the red arrow is $b$ copies of $\hat{\jmath}$, and the gold arrow is the result. The list beside it is the resulting {{vector}} in numbers.
 
 <!-- check: question -->
-لتصل إلى $\begin{pmatrix} -2 \\ 1 \end{pmatrix}$، ماذا تضبط للمنزلقين؟
+To reach $\begin{pmatrix} -2 \\ 1 \end{pmatrix}$, what should the sliders be?
 
 - [ ] $a = 1,\; b = -2$
 - [x] $a = -2,\; b = 1$
@@ -50,63 +54,63 @@
 - [ ] $a = -2,\; b = -1$
 
 > [!NOTE]
-> القائمة $\begin{pmatrix} a \\ b \end{pmatrix}$ نفسها: $a$ هو الإحداثي الأول و$b$ الثاني.
+> The list is $\begin{pmatrix} a \\ b \end{pmatrix}$ itself: $a$ is the first coordinate and $b$ the second.
 
 > [!TIP]
-> المنزلق $a$ يضاعف $\hat{\imath}$ الأفقي، و$b$ يضاعف $\hat{\jmath}$ الرأسي؛ لا تبدّل بينهما.
+> The slider $a$ multiplies the horizontal $\hat{\imath}$ and $b$ multiplies the vertical $\hat{\jmath}$; don't swap them.
 
-## الفضاء المولَّد
+## Span
 <!-- scene: span -->
-<!-- scene-alt: شبكة إحداثيات عليها المتجه v والمتجه w. تمتلئ المنطقة أولًا بنقاط ذهبية تمثل كل التركيبات av + bw، ثم ينزلق w حتى يصبح موازيًا لـv فتنهار النقاط إلى خط واحد. -->
+<!-- scene-alt: A coordinate grid with vectors v and w. The region first fills with golden dots representing every combination av + bw, then w slides until it is parallel to v and the dots collapse onto a single line. -->
 
-ماذا لو لم نستخدم $\hat{\imath}$ و$\hat{\jmath}$؟ بدّل الآن متجهي الأساس بأي متجهين $v$ و$w$ في الشكل.
+What if we don't use $\hat{\imath}$ and $\hat{\jmath}$? Replace the basis with any two vectors $v$ and $w$ in the figure.
 
-كل نقطة **ذهبية** هي نهاية متجه ناتج عن $a\cdot v + b\cdot w$ بقيم مختلفة لـ$a$ و$b$. تخيّل أنك تلوّن كل مكان يمكن أن تصل إليه بالوصفات الممكنة.
+Every **gold dot** is the endpoint of a vector $a\cdot v + b\cdot w$ for some values of $a$ and $b$. Imagine colouring every place you can reach with every possible recipe.
 
-مجموعة كل هذه النقاط تسمى {{span}}. في أغلب الحالات يملأ متجهان {{coordPlane}} كله، ما لم يكن أحدهما مضاعفًا للآخر.
+The set of all these points is called the {{span}}. In most cases two vectors fill the whole {{coordPlane}}, unless one is a multiple of the other.
 
-> [!TIP]
-> **توقّع قبل أن تنظر:** سيبدأ $w$ في التحرك. ماذا تتوقع أن يحدث للنقاط الذهبية إذا أصبح $w$ موازيًا لـ$v$؟
+> [!THINK]
+> Predict before you look: $w$ is about to move. What do you expect to happen to the gold dots when $w$ becomes parallel to $v$?
 
 <!-- check: question -->
-إذا كان $w$ موازيًا لـ$v$، فما الفضاء المولَّد منهما؟
+If $w$ is parallel to $v$, what is the span of the two vectors?
 
-- [ ] المستوى كله
-- [x] خط مستقيم
-- [ ] نقطة واحدة
-- [ ] الفضاء الثلاثي
+- [ ] The whole plane
+- [x] A straight line
+- [ ] A single point
+- [ ] Three-dimensional space
 
 > [!NOTE]
-> بلا اتجاه جديد، كل التراكيب $a v + b w$ تقع على خط واحد: $w$ لا يضيف بُعدًا.
+> With no new direction, every combination $a v + b w$ lies on one line: $w$ adds no dimension.
 
 > [!TIP]
-> عدد المتجهات ليس هو البعد: قد يكون لديك متجهان ومع ذلك لا يفتحان إلا خطًا.
+> The number of vectors is not the dimension: you can have two vectors that open only a line.
 
-## حين يضيع بُعد
+## When a dimension is lost
 <!-- scene: span -->
-<!-- scene-alt: شبكة إحداثيات عليها المتجه v والمتجه w. تمتلئ المنطقة أولًا بنقاط ذهبية تمثل كل التركيبات av + bw، ثم ينزلق w حتى يصبح موازيًا لـv فتنهار النقاط إلى خط واحد. -->
+<!-- scene-alt: The same sliding w vector: once w is parallel to v, the golden cloud of all combinations is a single line instead of the plane. -->
 
-إن كانت الحركة قد انتهت، اضغط «↻ أعد العرض» في الشكل وراقب: يتحرك $w$ حتى يصبح على امتداد $v$.
+If the animation has ended, press **Replay** in the figure and watch: $w$ moves until it lies along $v$.
 
-### أولًا: الاعتماد الخطي
+### First: linear dependence
 
-تنهار كل النقاط على **خط واحد**، لأن $w$ لا يضيف اتجاهًا جديدًا: يمكن بناؤه من $v$ وحده. نقول إن المتجهين {{dependent}}، وإلا فهما {{independent}}.
+All the dots collapse onto **one line**, because $w$ adds no new direction: it can be built from $v$ alone. We say the vectors are {{dependent}}; otherwise they are {{independent}}.
 
-بصيغة أدق: مجموعة المتجهات {{independent}} إذا كانت الطريقة الوحيدة للحصول على المتجه الصفري هي أخذ صفر نسخة من كل متجه («الوصفة التافهة»). وإلا فهي {{dependent}}.
+More precisely: a set of vectors is {{independent}} if the only way to get the zero vector is to take zero copies of every vector (the “trivial recipe”). If any other recipe exists, the set is {{dependent}}.
 
-### ثانيًا: الاختبار العملي
+### Second: the practical test
 
-جرّب الطريقة التي تستخدمها في المسائل: نفترض $a\begin{pmatrix} 1 \\ 2 \end{pmatrix} + b\begin{pmatrix} 2 \\ 4 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$. من الخانة الأولى $a + 2b = 0$، ومن الثانية $2a + 4b = 0$ — نفس المعادلة. حل غير تافه: $a = 2,\; b = -1$، ووجوده يعني {{dependent}}. أما $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ و$\begin{pmatrix} 2 \\ 0 \end{pmatrix}$ فلا ينجح معهما إلا $a = b = 0$، فهما {{independent}}.
+Assume $a\begin{pmatrix} 1 \\ 2 \end{pmatrix} + b\begin{pmatrix} 2 \\ 4 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$. The first slot gives $a + 2b = 0$ and the second gives $2a + 4b = 0$ — the same equation. A non-trivial solution is $a = 2,\; b = -1$, so the pair is {{dependent}}. For $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ and $\begin{pmatrix} 2 \\ 0 \end{pmatrix}$, only $a = b = 0$ works, so they are {{independent}}.
 
-### ثالثًا: الأساس والبُعد
+### Third: basis and dimension
 
-{{basis}} لفضاء ما: متجهات مستقلة خطيًا ومداها الفضاء كله. وفي المستوى: لا بد للأساس من **متجهين بالضبط** — لا واحد (لا يمدّ المستوى) ولا ثلاثة (أحدها زائد دائمًا، لأن كل متجه إضافي يمكن كتابته من متجهين مستقلين). هذا العدد الثابت يسمى {{dimension}}.
+A {{basis}} of a space is a linearly independent set that spans the whole space. In the plane a basis has **exactly two** vectors: one is too few (it cannot span the plane), and three is too many (one is always redundant, because any extra vector can be written from two independent ones). This fixed number is the {{dimension}}.
 
-> [!TIP]
-> خطأ شائع: ثلاثة متجهات في المستوى ليست أساسًا، لأن أحدها زائد دائمًا.
+> [!WARNING]
+> Common misconception: three vectors in the plane are not a basis just because there are more of them. One of them is always redundant.
 
 <!-- check: question -->
-أي من هذه المجموعات أساس للمستوى؟
+Which of these sets is a basis for the plane?
 
 - [ ] $\left\{\hat{\imath}\right\}$
 - [ ] $\left\{\hat{\imath},\, 2\hat{\imath}\right\}$
@@ -114,26 +118,26 @@
 - [x] $\left\{\hat{\imath},\, \hat{\jmath}\right\}$
 
 > [!NOTE]
-> $\hat{\imath}$ و$\hat{\jmath}$ مستقلان ويمدان المستوى كله. $\left\{\hat{\imath}\right\}$ لا يمدّ إلا خطًا، و$\left\{\hat{\imath},\, 2\hat{\imath}\right\}$ كلاهما على خط واحد، والمجموعتان الأخيرتان كذلك: $\begin{pmatrix} 2 \\ 4 \end{pmatrix}$ مضاعف لـ$\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ فلا يضيف اتجاهًا.
+> $\hat{\imath}$ and $\hat{\jmath}$ are independent and span the whole plane. $\left\{\hat{\imath}\right\}$ spans only a line; $\left\{\hat{\imath},\, 2\hat{\imath}\right\}$ are both on one line; and so are the last pair, since $\begin{pmatrix} 2 \\ 4 \end{pmatrix}$ is a multiple of $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ and adds no direction.
 
 > [!TIP]
-> الأساس يحتاج إلى استقلال وإلى تغطية المستوى معًا، وليس إلى أكبر عدد من المتجهات.
+> A basis needs both independence and full coverage of the plane, not the largest possible number of vectors.
 
-## أساس آخر
+## Another basis
 <!-- scene: skewed -->
-<!-- scene-alt: شبكة إحداثيات عليها أساس آخر v وw وهدف ثابت معلَّم. يغيّر المنزلقان a وb التركيبة av + bw خطوة بخطوة، ويظهر المتجه الناتج مع تسمية الوصفة الحالية. -->
+<!-- scene-alt: A coordinate grid with another basis v and w and a fixed target marked. The sliders a and b change the combination av + bw step by step, showing the resulting vector and the current recipe. -->
 
-كل ما بنيناه حتى الآن كان بالمتجهين $\hat{\imath}$ و$\hat{\jmath}$. لكن الوصفة تعتمد على اختيار الأساس: تخيّل أنك تصل إلى البيت نفسه من شارعين مختلفين.
+Everything so far was built with $\hat{\imath}$ and $\hat{\jmath}$. But the recipe depends on the choice of basis: imagine reaching the same house from two different streets.
 
-الإحداثيات ليست صفة للمتجه وحده، بل للمتجه **مع الأساس المختار**. الهدف نفسه $(5, 1)$ يمكن الوصول إليه بوصفة من $v$ و$w$ بدلًا من $\hat{\imath}$ و$\hat{\jmath}$، لكن الأرقام ستكون مختلفة.
+Coordinates are not a property of the vector alone, but of the vector **together with the chosen basis**. The same target $(5, 1)$ can be reached by a recipe in $v$ and $w$ instead of $\hat{\imath}$ and $\hat{\jmath}$, but the numbers will be different.
 
-هذا هو الدرس الذي ستحمله معك إلى المصفوفات: كل ما نكتبه كأرقام يعتمد على الأساس الذي اخترناه.
+This is the lesson you carry into matrices: everything we write as numbers depends on the basis we chose.
 
 > [!THINK]
-> فكّر: هل توجد وصفة لكل هدف مهما كان الأساس؟
+> Is there a recipe for every target, whatever the basis?
 
 <!-- check: question -->
-الهدف $(5, 1)$ تحقق بالوصفة $2v - w$. ما إحداثياته بالنسبة للأساس $\{v, w\}$؟
+The target $(5, 1)$ is reached by the recipe $2v - w$. What are its coordinates relative to the basis $\{v, w\}$?
 
 - [x] $\begin{pmatrix} 2 \\ -1 \end{pmatrix}$
 - [ ] $\begin{pmatrix} 5 \\ 1 \end{pmatrix}$
@@ -141,7 +145,7 @@
 - [ ] $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$
 
 > [!NOTE]
-> الإحداثيات بالنسبة لأساس آخر هي **معاملات** التركيبة $(2, -1)$، لا أرقام النقطة نفسها $(5, 1)$.
+> Coordinates relative to another basis are the **coefficients** of the combination, $(2, -1)$, not the numbers of the point itself, $(5, 1)$.
 
 > [!TIP]
-> تخيّل أنك تشرح الوصفة لشخص لا يعرف إلا $v$ و$w$: ماذا تخبره؟
+> Imagine explaining the recipe to someone who knows only $v$ and $w$: what do you tell them?

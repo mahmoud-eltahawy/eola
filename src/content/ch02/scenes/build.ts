@@ -3,7 +3,7 @@ import { addLabel, addMatrixLabel, drawGrid, drawPolyline, drawVector3 } from '~
 import { control, defineScene } from '~/engine/scene';
 
 export default defineScene({
-  id: 'ch02/build', title: 'ابنِ المتجه بنفسك', duration: 10, camera: '2d',
+  id: 'ch02/build', title: 'Build the vector yourself', duration: 10, camera: '2d',
   controls: [control('a', 'a', 3, -4, 4), control('b', 'b', 2, -4, 4)],
   draw(g, { params: { a, b } }) {
     drawGrid(g, { plane: 'xy', alpha: 0.5 });

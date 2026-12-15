@@ -10,6 +10,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | Chapter | Sections | Checkpoints | Quiz questions | Math claims | Automated problems |
 |---|---|---|---|---|---|
 | ch01 · Vectors | 8 | 8 | 8 | 67 | 0 |
+| ch02 · Linear Combinations and Basis | 5 | 5 | 6 | 36 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -202,3 +203,131 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{dimension}}: The number of entries in a list, or more generally the number of vectors in a basis: the number of independent directions needed to describe the space.
 - [ ] {{resultant}}: The single vector that has the same effect as adding two vectors.
 - [ ] {{scalar}}: A plain number that scales a vector: it stretches, shrinks or reverses it.
+
+## ch02 · Linear Combinations and Basis
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `lincomb`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `build`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `span`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `span`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 5 `skewed`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Coordinates are a recipe · scene ch02/lincomb
+
+- [ ] line 5: `\begin{pmatrix} 3 \\ 2 \end{pmatrix}`
+- [ ] line 5: `3\hat{\imath} + 2\hat{\jmath}`
+- [ ] line 13: `2\hat{\imath} - \hat{\jmath}`
+- [ ] line 14: `\begin{pmatrix} 2 \\ 1 \end{pmatrix}`
+- [ ] line 15: `\begin{pmatrix} -1 \\ 2 \end{pmatrix}`
+- [ ] line 16: `\begin{pmatrix} 2 \\ -1 \end{pmatrix}`
+- [ ] line 17: `\begin{pmatrix} 1 \\ -2 \end{pmatrix}`
+- [ ] line 18: `2`
+- [ ] line 18: `-1`
+- [ ] line 18: `(2, -1)`
+
+#### Section 2: Try it yourself · scene ch02/build
+
+- [ ] line 4: `\begin{pmatrix} -2 \\ 1 \end{pmatrix}`
+- [ ] line 5: `a = 1,\; b = -2`
+- [ ] line 6: `a = -2,\; b = 1`
+- [ ] line 7: `a = 2,\; b = 1`
+- [ ] line 8: `a = -2,\; b = -1`
+
+#### Section 3: Span · scene ch02/span
+
+- No numeric claims.
+
+#### Section 4: When a dimension is lost · scene ch02/span
+
+- [ ] line 11: `a\begin{pmatrix} 1 \\ 2 \end{pmatrix} + b\begin{pmatrix} 2 \\ 4 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}`
+- [ ] line 11: `a + 2b = 0`
+- [ ] line 11: `2a + 4b = 0`
+- [ ] line 11: `a = 2,\; b = -1`
+- [ ] line 11: `\begin{pmatrix} 1 \\ 2 \end{pmatrix}`
+- [ ] line 11: `\begin{pmatrix} 2 \\ 0 \end{pmatrix}`
+- [ ] line 11: `a = b = 0`
+- [ ] line 21: `\left\{\hat{\imath},\, 2\hat{\imath}\right\}`
+- [ ] line 22: `\left\{\begin{pmatrix} 1 \\ 2 \end{pmatrix},\, \begin{pmatrix} 2 \\ 4 \end{pmatrix}\right\}`
+- [ ] line 24: `\left\{\hat{\imath},\, 2\hat{\imath}\right\}`
+- [ ] line 24: `\begin{pmatrix} 2 \\ 4 \end{pmatrix}`
+- [ ] line 24: `\begin{pmatrix} 1 \\ 2 \end{pmatrix}`
+
+#### Section 5: Another basis · scene ch02/skewed
+
+- [ ] line 3: `(5, 1)`
+- [ ] line 9: `(5, 1)`
+- [ ] line 9: `2v - w`
+- [ ] line 10: `\begin{pmatrix} 2 \\ -1 \end{pmatrix}`
+- [ ] line 11: `\begin{pmatrix} 5 \\ 1 \end{pmatrix}`
+- [ ] line 12: `\begin{pmatrix} -1 \\ 2 \end{pmatrix}`
+- [ ] line 13: `\begin{pmatrix} 1 \\ 1 \end{pmatrix}`
+- [ ] line 14: `(2, -1)`
+- [ ] line 14: `(5, 1)`
+
+### Checkpoints
+
+- [ ] Section 1 (Coordinates are a recipe):
+  Question: What is the combination $2\hat{\imath} - \hat{\jmath}$?
+    Answers: · $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$ | · $\begin{pmatrix} -1 \\ 2 \end{pmatrix}$ | ✓ $\begin{pmatrix} 2 \\ -1 \end{pmatrix}$ | · $\begin{pmatrix} 1 \\ -2 \end{pmatrix}$
+    Explanation: Each coefficient multiplies copies of its vector: $2$ copies of $\hat{\imath}$ and $-1$ copy of $\hat{\jmath}$, which is one copy reversed. The list is $(2, -1)$.
+- [ ] Section 2 (Try it yourself):
+  Question: To reach $\begin{pmatrix} -2 \\ 1 \end{pmatrix}$, what should the sliders be?
+    Answers: · $a = 1,\; b = -2$ | ✓ $a = -2,\; b = 1$ | · $a = 2,\; b = 1$ | · $a = -2,\; b = -1$
+    Explanation: The list is $\begin{pmatrix} a \\ b \end{pmatrix}$ itself: $a$ is the first coordinate and $b$ the second.
+- [ ] Section 3 (Span):
+  Question: If $w$ is parallel to $v$, what is the span of the two vectors?
+    Answers: · The whole plane | ✓ A straight line | · A single point | · Three-dimensional space
+    Explanation: With no new direction, every combination $a v + b w$ lies on one line: $w$ adds no dimension.
+- [ ] Section 4 (When a dimension is lost):
+  Question: Which of these sets is a basis for the plane?
+    Answers: · $\left\{\hat{\imath}\right\}$ | · $\left\{\hat{\imath},\, 2\hat{\imath}\right\}$ | · $\left\{\begin{pmatrix} 1 \\ 2 \end{pmatrix},\, \begin{pmatrix} 2 \\ 4 \end{pmatrix}\right\}$ | ✓ $\left\{\hat{\imath},\, \hat{\jmath}\right\}$
+    Explanation: $\hat{\imath}$ and $\hat{\jmath}$ are independent and span the whole plane. $\left\{\hat{\imath}\right\}$ spans only a line; $\left\{\hat{\imath},\, 2\hat{\imath}\right\}$ are both on one line; and so are the last pair, since $\begin{pmatrix} 2 \\ 4 \end{pmatrix}$ is a multiple of $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ and adds no direction.
+- [ ] Section 5 (Another basis):
+  Question: The target $(5, 1)$ is reached by the recipe $2v - w$. What are its coordinates relative to the basis $\{v, w\}$?
+    Answers: ✓ $\begin{pmatrix} 2 \\ -1 \end{pmatrix}$ | · $\begin{pmatrix} 5 \\ 1 \end{pmatrix}$ | · $\begin{pmatrix} -1 \\ 2 \end{pmatrix}$ | · $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$
+    Explanation: Coordinates relative to another basis are the **coefficients** of the combination, $(2, -1)$, not the numbers of the point itself, $(5, 1)$.
+
+### Quiz keys
+
+- [ ] Question 1:
+  What is the linear combination $3\hat{\imath} + 2\hat{\jmath}$?
+    Answers: · $\begin{pmatrix} 2 \\ 3 \end{pmatrix}$ | ✓ $\begin{pmatrix} 3 \\ 2 \end{pmatrix}$ | · $\begin{pmatrix} 5 \\ 0 \end{pmatrix}$ | · $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$
+    Explanation: Multiply $\hat{\imath} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ by 3 and $\hat{\jmath} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ by 2, then add.
+- [ ] Question 2:
+  What is the span of $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ and $\begin{pmatrix} 2 \\ 4 \end{pmatrix}$?
+    Answers: · The whole plane | · Only the origin | · It cannot be determined | ✓ A straight line
+    Explanation: The second is twice the first, so they are {{dependent}} and lie on one line.
+- [ ] Question 3:
+  Do $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ and $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ form a basis for the plane?
+    Answers: ✓ True | · False
+    Explanation: Yes: they are {{independent}} and their {{span}} is the whole {{coordPlane}}.
+- [ ] Question 4:
+  If $w = 2v$, what is the span of $v$ and $w$?
+    Answers: ✓ A line through the origin | · The whole plane | · A single point | · Three-dimensional space
+    Explanation: $w$ adds no new direction: every combination lies along $v$.
+- [ ] Question 5:
+  How many vectors does any basis of the plane need?
+    Answers: · 1 | · 3 | ✓ 2 | · It depends on the vectors
+    Explanation: The {{dimension}} of the plane is 2: one fewer cannot span it, and one more makes the set {{dependent}}.
+- [ ] Question 6:
+  What is the smallest number of vectors that span three-dimensional space?
+    Answers: · 2 | · 4 | · 1 | ✓ 3
+    Explanation: You need 3 independent directions to reach any point $(x, y, z)$.
+
+### Terms
+
+- [ ] {{basisVectors}}: $\hat{\imath} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ and $\hat{\jmath} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$: the standard unit vectors of the plane.
+- [ ] {{linComb}}: A vector of the form $a\cdot v + b\cdot w$: stretch each vector, then add them.
+- [ ] {{span}}: The set of every linear combination of a given set of vectors.
+- [ ] {{dependent}}: One vector can be built from the others, so the set adds no new direction.
+- [ ] {{independent}}: No vector in the set can be built from the others; the only recipe for the zero vector is the trivial one.
+- [ ] {{basis}}: A linearly independent set whose span is the whole space.
+- [ ] {{dimension}}: The number of vectors in any basis of a space: how many independent directions describe it.

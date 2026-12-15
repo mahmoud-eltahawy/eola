@@ -3,7 +3,7 @@ import { addLabel, drawGrid, drawVector3 } from '~/engine/draw';
 import { defineScene } from '~/engine/scene';
 
 export default defineScene({
-  id: 'ch02/lincomb', title: 'التركيب الخطي · Linear combination', duration: 12, camera: '2d',
+  id: 'ch02/lincomb', title: 'Linear combination', duration: 12, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.5 });
     const a = 2 * Math.sin(t * 0.6);

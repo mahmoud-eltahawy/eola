@@ -8,14 +8,14 @@ const W = [-1, 1] as const;
 const TARGET = [5, 1] as const;
 
 export default defineScene({
-  id: 'ch02/skewed', title: 'أساس آخر · Another basis', duration: 10, camera: '2d',
+  id: 'ch02/skewed', title: 'Another basis', duration: 10, camera: '2d',
   controls: [control('a', 'a', 0, -2, 2), control('b', 'b', 0, -3, 2)],
   draw(g, { params: { a, b } }) {
     drawGrid(g, { plane: 'xy', alpha: 0.3 });
 
     const [tx, ty] = TARGET;
     drawPolyline(g, [[tx - 0.3, ty], [tx, ty + 0.3], [tx + 0.3, ty], [tx, ty - 0.3], [tx - 0.3, ty]], COL.muted, { dashed: true, alpha: 0.9 });
-    addLabel(g, 'الهدف', [tx + 0.45, ty + 0.45], css(COL.muted), { fontSize: 40 });
+    addLabel(g, 'target', [tx + 0.45, ty + 0.45], css(COL.muted), { fontSize: 40 });
 
     // the ingredients
     drawVector3(g, [0, 0], V, COL.v, { alpha: 0.55, headLength: 0.22 });

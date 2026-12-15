@@ -13,5 +13,5 @@ const SCENES: Readonly<Record<string, Scene>> = { lincomb, build, span, skewed }
 
 /** The chapter chunk's entry point: bind the compiled markdown to its scenes. */
 export default function chapter(): Result<Chapter, string> {
-  return bindChapter(compiled, 'الفصل الثاني', SCENES);
+  return bindChapter(compiled, 'Chapter 2', SCENES);
 }

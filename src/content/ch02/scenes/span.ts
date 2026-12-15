@@ -8,7 +8,7 @@ const V = [2, 1] as const;
 const W0 = [-1, 2] as const;
 
 export default defineScene({
-  id: 'ch02/span', title: 'الفضاء المولَّد · Span', duration: 10, camera: '2d',
+  id: 'ch02/span', title: 'Span', duration: 10, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.3 });
     // w slides onto the line through v between t=4 and t=7

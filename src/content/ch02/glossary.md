@@ -1,27 +1,27 @@
 ## {{basisVectors}}
 
-$\hat{\imath} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ و$\hat{\jmath} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ (س و ص في الكتاب المدرسي): متجها الوحدة الأساسيان للمستوى.
+$\hat{\imath} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ and $\hat{\jmath} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$: the standard unit vectors of the plane.
 
 ## {{linComb}}
 
-متجه من الشكل $a\cdot v + b\cdot w$: تمديد كل متجه ثم جمعهما.
+A vector of the form $a\cdot v + b\cdot w$: stretch each vector, then add them.
 
 ## {{span}}
 
-مجموعة كل التراكيب الخطية الممكنة لمتجهات معطاة.
+The set of every linear combination of a given set of vectors.
 
 ## {{dependent}}
 
-يمكن بناء أحد المتجهات من الباقي، فلا يضيف بُعدًا.
+One vector can be built from the others, so the set adds no new direction.
 
 ## {{independent}}
 
-لا يمكن بناء أي متجه منها من الباقي.
+No vector in the set can be built from the others; the only recipe for the zero vector is the trivial one.
 
 ## {{basis}}
 
-مجموعة متجهات مستقلة خطيًا ومداها الفضاء كله.
+A linearly independent set whose span is the whole space.
 
 ## {{dimension}}
 
-عدد متجهات أي أساس للفضاء: عدد الأبعاد اللازمة لوصفه.
+The number of vectors in any basis of a space: how many independent directions describe it.
