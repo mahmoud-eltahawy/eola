@@ -10,7 +10,7 @@ const diamond = (p: Pt, r: number): readonly Pt[] => [
 ];
 
 export default defineScene({
-  id: 'ch06/eigencalc', title: 'حل المعادلة المميزة · Characteristic equation', duration: 11, camera: '2d',
+  id: 'ch06/eigencalc', title: 'Characteristic equation', duration: 11, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.3 });
     const pts: Pt[] = [];

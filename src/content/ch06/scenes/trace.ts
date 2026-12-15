@@ -7,7 +7,7 @@ const KEYS: readonly Mat2[] = [[2, 0, 0, 3], [2, 1, 1, 2], [1, 1, 0, 1], [0, 1, 
 
 /** λ₁ + λ₂ = trace and λ₁λ₂ = determinant: two numbers summarize the eigenvalues. */
 export default defineScene({
-  id: 'ch06/trace', title: 'الأثر والمحدد · Trace and determinant', duration: 12, camera: '2d',
+  id: 'ch06/trace', title: 'Trace and determinant', duration: 12, camera: '2d',
   draw(g, { t }) {
     const m = morphKeys(KEYS, t);
     drawTransformedGrid(g, m, 8);

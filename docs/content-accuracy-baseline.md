@@ -14,6 +14,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch03 · Matrices and Transformations | 6 | 6 | 6 | 37 | 0 |
 | ch04 · Equations and the Inverse Matrix | 7 | 7 | 6 | 48 | 0 |
 | ch05 · Dot and Cross Products | 6 | 6 | 6 | 25 | 0 |
+| ch06 · Eigenvalues and Eigenvectors | 5 | 5 | 6 | 21 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -750,3 +751,114 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{orthogonal}}: At right angles: the angle between them is $90^\circ$, that is, $u \cdot v = 0$.
 - [ ] {{magnitude}}: The length of a vector: $|v| = \sqrt{v_x^2 + v_y^2}$.
 - [ ] {{direction}}: The way a vector points; it alone (with the length) determines the unit vector.
+
+## ch06 · Eigenvalues and Eigenvectors
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `eigen`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `eigenplay`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `eigenstretch`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `eigencalc`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 5 `trace`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Vectors whose direction does not change · scene ch06/eigen
+
+- No numeric claims.
+
+#### Section 2: Try it yourself · scene ch06/eigenplay
+
+- [ ] line 7: `\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}`
+
+#### Section 3: The eigenvalue is a scaling factor · scene ch06/eigenstretch
+
+- [ ] line 1: `\lambda = 2`
+- [ ] line 1: `\lambda = \frac{1}{2}`
+- [ ] line 7: `\lambda = -1`
+- [ ] line 12: `-1`
+
+#### Section 4: Computing them · scene ch06/eigencalc
+
+- [ ] line 1: `(A - \lambda I) v = 0`
+- [ ] line 1: `v \neq 0`
+- [ ] line 3: `\det(A - \lambda I) = 0`
+- [ ] line 7: `\begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}`
+- [ ] line 7: `\lambda^2 - 5\lambda + 6`
+- [ ] line 10: `\lambda^2 - 5\lambda + 6 = 0`
+- [ ] line 13: `\begin{pmatrix} 3 & 0 \\ 0 & -1 \end{pmatrix}`
+- [ ] line 14: `-1`
+- [ ] line 16: `-3`
+
+#### Section 5: The trace–determinant shortcut · scene ch06/trace
+
+- [ ] line 1: `2\times 2`
+- [ ] line 1: `\lambda_1, \lambda_2`
+- [ ] line 4: `\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`
+- [ ] line 4: `90^\circ`
+- [ ] line 12: `90^\circ`
+- [ ] line 17: `-2`
+- [ ] line 17: `-3`
+
+### Checkpoints
+
+- [ ] Section 1 (Vectors whose direction does not change):
+  Question: What is the definition of an eigenvector?
+    Answers: ✓ A vector whose direction does not change under the map (its length or sign may change) | · A vector of length 1 | · A vector perpendicular to the columns of the matrix | · Any vector in a diagonal matrix
+    Explanation: The condition is $A v = \lambda v$: the output lies on the same line as $v$, and that is all we need.
+- [ ] Section 2 (Try it yourself):
+  Question: For the diagonal matrix $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$, what are its eigenvalues?
+    Answers: ✓ 2 and 3 | · 0 and 0 | · 5 and 6 | · 1 and 1
+    Explanation: In a diagonal matrix every axis is an eigen-direction, and the eigenvalue is the diagonal entry: the stretch is 2 in x and 3 in y.
+- [ ] Section 3 (The eigenvalue is a scaling factor):
+  Question: If $\lambda = -1$, what happens to the eigenvector?
+    Answers: ✓ Its length stays the same and its direction reverses | · It becomes zero | · Its length doubles | · Nothing changes
+    Explanation: Multiplying by $-1$ keeps the length and flips the direction: the vector goes to the opposite point on the same line.
+- [ ] Section 4 (Computing them):
+  Question: What are the eigenvalues of $\begin{pmatrix} 3 & 0 \\ 0 & -1 \end{pmatrix}$?
+    Answers: ✓ 3 and $-1$ | · 3 and 1 | · $-3$ and 1 | · 0 and 0
+    Explanation: The matrix is diagonal: the values are on the diagonal, and the eigen-directions are the axes.
+- [ ] Section 5 (The trace–determinant shortcut):
+  Question: A matrix has trace 5 and determinant 6. What are its eigenvalues?
+    Answers: ✓ 2 and 3 | · 5 and 6 | · 1 and 6 | · $-2$ and $-3$
+    Explanation: Look for two numbers that add to 5 and multiply to 6: they are 2 and 3.
+
+### Quiz keys
+
+- [ ] Question 1:
+  Which of these is an eigenvector of $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$?
+    Answers: ✓ $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$ | · $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$ | · $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ | · $\begin{pmatrix} 2 \\ 3 \end{pmatrix}$
+    Explanation: $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 2 \\ 0 \end{pmatrix} = 2\begin{pmatrix} 1 \\ 0 \end{pmatrix}$: the direction did not change.
+- [ ] Question 2:
+  What does a negative eigenvalue mean?
+    Answers: · There is no eigenvector | ✓ A stretch together with a direction flip | · Space collapsed onto a line | · The determinant is always positive
+    Explanation: $A v = \lambda v$ with $\lambda < 0$: the same line, but on the opposite side.
+- [ ] Question 3:
+  Why do we solve $\det(A - \lambda I) = 0$?
+    Answers: · Because the determinant is always zero | ✓ Because $A - \lambda I$ must collapse to have a non-zero solution | · Because eigenvalues are the diagonal entries | · Because the identity matrix solves everything
+    Explanation: A non-zero $v$ in the null space of $A - \lambda I$ means its columns are dependent, that is, its determinant is zero.
+- [ ] Question 4:
+  What are the eigenvalues of the shear $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$?
+    Answers: · 0 and 1 | · 2 only | ✓ 1 (repeated) | · 1 and 2
+    Explanation: $\det(A - \lambda I) = (1-\lambda)^2$: the root 1 is repeated, and the eigen-direction is the x-axis only.
+- [ ] Question 5:
+  What is the trace of $\begin{pmatrix} 4 & 2 \\ 1 & 3 \end{pmatrix}$?
+    Answers: · 6 | ✓ 7 | · 10 | · 12
+    Explanation: The trace is the sum of the diagonal entries: $4 + 3 = 7$.
+- [ ] Question 6:
+  If the two eigenvalues are 2 and 5, what is the determinant?
+    Answers: · 3 | · 7 | ✓ 10 | · 25
+    Explanation: The product of the eigenvalues is the determinant: $2 \times 5 = 10$.
+
+### Terms
+
+- [ ] {{eigenvector}}: A non-zero vector that stays on its line after the map: $A v = \lambda v$.
+- [ ] {{eigenvalue}}: The stretch factor $\lambda$ along an eigen-direction; it may be negative, which reverses the direction.
+- [ ] {{trace}}: The sum of the diagonal entries: for a $2\times 2$ matrix it equals $\lambda_1 + \lambda_2$.
+- [ ] {{characteristicPoly}}: $\det(A - \lambda I)$: the polynomial whose roots are the eigenvalues.
+- [ ] {{diagonalMatrix}}: A matrix with zeros off the diagonal: its eigenvalues are the diagonal entries and its eigen-directions are the axes.

@@ -8,7 +8,7 @@ const V: Pt = [1, 0.5];
 
 /** Along an eigenvector: M v = λ v. λ scales the length, and a negative λ flips the direction. */
 export default defineScene({
-  id: 'ch06/eigenstretch', title: 'القيمة الذاتية عامل تمدد · Scaling factor', duration: 11, camera: '2d',
+  id: 'ch06/eigenstretch', title: 'Scaling factor', duration: 11, camera: '2d',
   draw(g, { t }) {
     drawInfiniteLine(g, [0, 0], V, COL.muted, { dashed: true, alpha: 0.4 });
     let lambda = 1;

@@ -11,7 +11,7 @@ const PROBES: readonly Pt[] = Array.from({ length: 8 }, (_, i): Pt => {
 
 /** Hunt for the directions the matrix leaves on their line: those are the eigenvectors. */
 export default defineScene({
-  id: 'ch06/eigenplay', title: 'اصطد الاتجاه الثابت · Hunt the eigenvector', duration: 10, camera: '2d',
+  id: 'ch06/eigenplay', title: 'Hunt the eigenvector', duration: 10, camera: '2d',
   controls: [control('a', 'a', 2), control('b', 'b', 1), control('c', 'c', 1), control('d', 'd', 2)],
   draw(g, { params: { a, b, c, d } }) {
     const m: Mat2 = [a, b, c, d];

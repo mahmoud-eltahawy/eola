@@ -1,19 +1,19 @@
 ## {{eigenvector}}
 
-متجه غير صفري يبقى على خطه بعد التحويل: $A v = \lambda v$.
+A non-zero vector that stays on its line after the map: $A v = \lambda v$.
 
 ## {{eigenvalue}}
 
-معامل التمدد $\lambda$ في الاتجاه الذاتي؛ قد يكون سالبًا فيعكس الاتجاه.
+The stretch factor $\lambda$ along an eigen-direction; it may be negative, which reverses the direction.
 
 ## {{trace}}
 
-مجموع عنصري القطر: يساوي $\lambda_1 + \lambda_2$ للمصفوفة $2\times 2$.
+The sum of the diagonal entries: for a $2\times 2$ matrix it equals $\lambda_1 + \lambda_2$.
 
 ## {{characteristicPoly}}
 
-$\det(A - \lambda I)$: كثير حدود جذوره هي القيم الذاتية.
+$\det(A - \lambda I)$: the polynomial whose roots are the eigenvalues.
 
 ## {{diagonalMatrix}}
 
-مصفوفة أصفارها خارج القطر: قيمها الذاتية هي عناصر القطر، واتجاهاتها المحاور.
+A matrix with zeros off the diagonal: its eigenvalues are the diagonal entries and its eigen-directions are the axes.

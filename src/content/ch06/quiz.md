@@ -1,6 +1,6 @@
 <!-- threshold: 0.7 -->
 
-## أي مما يلي متجه ذاتي للمصفوفة $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$؟
+## Which of these is an eigenvector of $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$?
 
 - [x] $\begin{pmatrix} 1 \\ 0 \end{pmatrix}$
 - [ ] $\begin{pmatrix} 1 \\ 1 \end{pmatrix}$
@@ -8,39 +8,39 @@
 - [ ] $\begin{pmatrix} 2 \\ 3 \end{pmatrix}$
 
 > [!NOTE]
-> $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 2 \\ 0 \end{pmatrix} = 2\begin{pmatrix} 1 \\ 0 \end{pmatrix}$: الاتجاه لم يتغير.
+> $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} 2 \\ 0 \end{pmatrix} = 2\begin{pmatrix} 1 \\ 0 \end{pmatrix}$: the direction did not change.
 
-## ماذا تعني القيمة الذاتية السالبة؟
+## What does a negative eigenvalue mean?
 
-- [ ] لا يوجد متجه ذاتي
-- [x] التمدد مع انعكاس الاتجاه
-- [ ] انهيار الفضاء على خط
-- [ ] أن المحدد موجب دائمًا
-
-> [!NOTE]
-> $A v = \lambda v$ مع $\lambda < 0$: نفس المستقيم، لكن في الجهة المقابلة.
-
-## لماذا نحل $\det(A - \lambda I) = 0$؟
-
-- [ ] لأن المحدد دائمًا صفر
-- [x] لأن $A - \lambda I$ يجب أن تنهار ليكون لها حل غير صفري
-- [ ] لأن القيم الذاتية أقطار المصفوفة
-- [ ] لأن المصفوفة المحايدة تحل كل شيء
+- [ ] There is no eigenvector
+- [x] A stretch together with a direction flip
+- [ ] Space collapsed onto a line
+- [ ] The determinant is always positive
 
 > [!NOTE]
-> $v \neq 0$ في فضاء عدم $A - \lambda I$ يعني أعمدة مترابطة، أي محدد صفر.
+> $A v = \lambda v$ with $\lambda < 0$: the same line, but on the opposite side.
 
-## ما القيم الذاتية لمصفوفة القص $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$؟
+## Why do we solve $\det(A - \lambda I) = 0$?
 
-- [ ] 0 و1
-- [ ] 2 فقط
-- [x] 1 (مكررة)
-- [ ] 1 و2
+- [ ] Because the determinant is always zero
+- [x] Because $A - \lambda I$ must collapse to have a non-zero solution
+- [ ] Because eigenvalues are the diagonal entries
+- [ ] Because the identity matrix solves everything
 
 > [!NOTE]
-> $\det(A - \lambda I) = (1-\lambda)^2$: الجذر 1 مكرر، والاتجاه الذاتي هو المحور x فقط.
+> A non-zero $v$ in the null space of $A - \lambda I$ means its columns are dependent, that is, its determinant is zero.
 
-## ما أثر المصفوفة $\begin{pmatrix} 4 & 2 \\ 1 & 3 \end{pmatrix}$؟
+## What are the eigenvalues of the shear $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$?
+
+- [ ] 0 and 1
+- [ ] 2 only
+- [x] 1 (repeated)
+- [ ] 1 and 2
+
+> [!NOTE]
+> $\det(A - \lambda I) = (1-\lambda)^2$: the root 1 is repeated, and the eigen-direction is the x-axis only.
+
+## What is the trace of $\begin{pmatrix} 4 & 2 \\ 1 & 3 \end{pmatrix}$?
 
 - [ ] 6
 - [x] 7
@@ -48,9 +48,9 @@
 - [ ] 12
 
 > [!NOTE]
-> الأثر هو مجموع عنصري القطر: $4 + 3 = 7$.
+> The trace is the sum of the diagonal entries: $4 + 3 = 7$.
 
-## إذا كانت القيمتان الذاتيتان 2 و5، فما المحدد؟
+## If the two eigenvalues are 2 and 5, what is the determinant?
 
 - [ ] 3
 - [ ] 7
@@ -58,4 +58,4 @@
 - [ ] 25
 
 > [!NOTE]
-> حاصل ضرب القيمتين يساوي المحدد: $2 \times 5 = 10$.
+> The product of the eigenvalues is the determinant: $2 \times 5 = 10$.

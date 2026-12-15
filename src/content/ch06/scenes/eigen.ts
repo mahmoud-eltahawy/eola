@@ -8,7 +8,7 @@ const A: Mat2 = [2, 1, 1, 2];
 
 /** Most directions get rotated by A; a few special ones only stretch. Watch the probe turn. */
 export default defineScene({
-  id: 'ch06/eigen', title: 'اتجاهات لا تُلوّى · Unrotated directions', duration: 12, camera: '2d',
+  id: 'ch06/eigen', title: 'Unrotated directions', duration: 12, camera: '2d',
   draw(g, { t }) {
     drawTransformedGrid(g, A, 8);
     const phi = t * 0.5;

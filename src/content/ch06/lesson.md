@@ -1,145 +1,148 @@
-# القيم والمتجهات الذاتية
+# Eigenvalues and eigenvectors
 
-بعض التحويلات لها اتجاهات خاصة: تمدّها ولا تلويها. هذه الاتجاهات تكشف «هيكل» التحويل، وستكون مفتاح الفصل السابع.
+Some maps have special directions: they stretch them without twisting. These directions reveal the “skeleton” of the map, and they are the key to chapter 7.
 
-- ترى أن {{eigenvector}} اتجاه يبقى على خطه بعد التحويل.
-- تعطي {{eigenvalue}} معنى التمدد (أو الانقلاب).
-- تحسبها من المعادلة المميزة، وتختصرها بخدعة الأثر والمحدد.
+- See an {{eigenvector}} as a direction that stays on its line after the map.
+- Give the {{eigenvalue}} the meaning of a stretch (or a flip).
+- Compute them from the characteristic equation, and shortcut with trace and determinant.
 
-## متجهات لا يتغير اتجاهها
+## Vectors whose direction does not change
 <!-- scene: eigen -->
-<!-- scene-alt: شبكة مشوهة بتحويل ثابت، وسهم يدور حول الأصل مع صورة له بعد التحويل. عندما تكون الصورة على استقامة السهم الأصلي يتغير لونها وتظهر التسمية Av = λv. -->
+<!-- scene-alt: A grid distorted by a fixed map, with an arrow rotating around the origin and a copy of it after the map. When the copy stays on the original arrow's line, it changes colour and the label Av = λv appears. -->
 
-في الشكل سهم يتحرك في كل الاتجاهات، ونسخته بعد التحويل. غالبًا يُلوى السهم، لكن في لحظات معينة يبقى على خطه: هذا هو {{eigenvector}}، ومعامل تمدده هو {{eigenvalue}}.
+In the figure an arrow sweeps through every direction, with its copy after the map. Usually the arrow is twisted, but at certain moments it stays on its line: that is an {{eigenvector}}, and its stretch factor is the {{eigenvalue}}.
 
-بصيغة واحدة: $A v = \lambda v$ — التحويل لا يغيّر الاتجاه، بل يضرب الطول في $\lambda$.
+In one formula: $A v = \lambda v$: the map does not change the direction, it multiplies the length by $\lambda$.
 
-لماذا نهتم؟ لأن الاتجاه الذاتي يكشف ما يفعله التحويل حقًا: عليه يصبح التحويل مجرد ضرب في عدد، بلا أي التواء.
+Why care? Because an eigen-direction reveals what the map really does: along it, the map is just multiplication by a number, with no twisting at all.
 
-تخيّل تحويلًا يشدّ ورقة: بعض الخطوط تتمدد فقط، وبعضها يلوى. الخطوط التي تتمدد فقط هي الاتجاهات الذاتية.
+Picture stretching a sheet of paper: some lines only lengthen, others also turn. The lines that only lengthen are the eigen-directions.
 
 > [!TIP]
-> الاتجاه الذاتي هو «المستقيم الذي لا يلوى»: كل الاتجاهات الأخرى تنعطف، وهو يبقى على خطه.
+> An eigen-direction is “the line that does not bend”: every other direction turns, this one stays on its line.
 
 <!-- check: question -->
-ما تعريف المتجه الذاتي؟
+What is the definition of an eigenvector?
 
-- [x] متجه لا يتغير اتجاهه تحت التحويل (قد يتغير طوله أو إشارته)
-- [ ] متجه طوله 1
-- [ ] متجه عمودي على أعمدة المصفوفة
-- [ ] أي متجه في مصفوفة قطرية
+- [x] A vector whose direction does not change under the map (its length or sign may change)
+- [ ] A vector of length 1
+- [ ] A vector perpendicular to the columns of the matrix
+- [ ] Any vector in a diagonal matrix
 
 > [!NOTE]
-> الشرط $A v = \lambda v$: الناتج على نفس مستقيم $v$، وهذا كل المطلوب.
+> The condition is $A v = \lambda v$: the output lies on the same line as $v$, and that is all we need.
 
 > [!TIP]
-> المهم هو المستقيم الذي يبقى، لا الطول ولا الاتجاهية: قد يتمدد المتجه أو ينقلب ويبقى ذاتيًا.
+> What matters is the line that survives, not the length or the orientation: the vector may stretch or flip and still be an eigenvector.
 
-## جرّب بنفسك
+## Try it yourself
 <!-- scene: eigenplay -->
-<!-- scene-alt: شبكة مشوهة بمصفوفة يمكن تعديل عناصرها بمنزلقات، وثمانية أسهم تمثل اتجاهات مختلفة مع صورها. الأسهم التي تبقى على استقامتها تُميَّز، وتظهر قيم λ والأثر والمحدد. -->
+<!-- scene-alt: A grid distorted by a matrix whose entries can be changed with sliders, with eight arrows for different directions and their images. Arrows that stay on their line are highlighted, and the values of λ, the trace and the determinant appear. -->
 
-حرّك المدخلات $a, b, c, d$ وراقب الأسهم الثمانية. السهم الذهبي هو الذي بقي على خطه. القيمتان المعروضتان هما الجذور المحسوبة من الأثر والمحدد.
+Move the entries $a, b, c, d$ and watch the eight arrows. The gold arrow is the one that stayed on its line. The two displayed values are the roots computed from the trace and the determinant.
 
 > [!TIP]
-> المصفوفة المتماثلة ($b = c$) دائمًا لها قيمتان حقيقيتان واتجاهان متعامدان. جرّب مصفوفة غير متماثلة وشاهد الفرق.
+> A symmetric matrix ($b = c$) always has two real eigenvalues and orthogonal eigen-directions. Try a non-symmetric matrix and watch the difference.
 
-إن كتبت الشكل `complex` فالمصفوفة تدير بلا أي اتجاه ثابت: الدوران البحت مثال.
+If the displayed eigenvalues are complex, the matrix rotates with no fixed direction at all: a pure rotation is the example.
 
 <!-- check: question -->
-للمصفوفة القطرية $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$، ما قيمتاها الذاتيتان؟
+For the diagonal matrix $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$, what are its eigenvalues?
 
-- [x] 2 و3
-- [ ] 0 و0
-- [ ] 5 و6
-- [ ] 1 و1
+- [x] 2 and 3
+- [ ] 0 and 0
+- [ ] 5 and 6
+- [ ] 1 and 1
 
 > [!NOTE]
-> في المصفوفة القطرية كل محور اتجاه ذاتي، والقيمة على القطر: التمدد في x هو 2 وفي y هو 3.
+> In a diagonal matrix every axis is an eigen-direction, and the eigenvalue is the diagonal entry: the stretch is 2 in x and 3 in y.
 
 > [!TIP]
-> هذه مصفوفة قطرية: لا تحتاج إلى حساب المعادلة المميزة. اقرأ ما يفعله كل محور على حدة.
+> This is a diagonal matrix: no characteristic equation needed. Read what each axis does on its own.
 
-## القيمة الذاتية عامل تمدد
+## The eigenvalue is a scaling factor
 <!-- scene: eigenstretch -->
-<!-- scene-alt: خط اتجاه ذاتي متقطع عليه متجه v ثابت باهت. يتمدد المتجه أو يتقلص أو ينقلب بحسب قيمة λ المتغيرة، مع تسمية λ وإحداثيات λv. -->
+<!-- scene-alt: A dashed eigen-direction line with a faint fixed vector v. The vector stretches, shrinks or flips as the changing value of λ changes, with labels for λ and the coordinates of λv. -->
 
-على الاتجاه الذاتي، التحويل لا يفعل شيئًا سوى ضرب الطول في {{eigenvalue}}. فإن كانت $\lambda = 2$ تضاعف الطول، وإن كانت $\lambda = \frac{1}{2}$ أنقصته، وإن كانت سالبة انقلب الاتجاه أولًا.
+Along an eigen-direction, the map does nothing but multiply the length by the {{eigenvalue}}. If $\lambda = 2$ the length doubles, if $\lambda = \frac{1}{2}$ it shrinks, and if it is negative the direction flips first.
 
 > [!TIP]
-> $\lambda$ ليست عددًا سحريًا: هي الطول النهائي لكل وحدة طول على الاتجاه الذاتي.
+> $\lambda$ is not a magic number: it is the final length for every unit of length along the eigen-direction.
 
-ولاحظ أن $\lambda$ السالبة تعني أن المتجه يعبر إلى الجهة الأخرى من الأصل، لا أن التحويل «معكوس».
+Note that a negative $\lambda$ means the vector crosses to the other side of the origin; it does not mean the map is “inverse”.
 
 <!-- check: question -->
-إذا كانت $\lambda = -1$، فماذا يحدث للمتجه الذاتي؟
+If $\lambda = -1$, what happens to the eigenvector?
 
-- [x] يبقى طوله ويتعكس اتجاهه
-- [ ] يصبح صفرًا
-- [ ] يتضاعف طوله
-- [ ] لا يتغير
+- [x] Its length stays the same and its direction reverses
+- [ ] It becomes zero
+- [ ] Its length doubles
+- [ ] Nothing changes
 
 > [!NOTE]
-> الضرب في $-1$ يحفظ الطول ويقلب الاتجاه: المتجه يذهب إلى النقطة المقابلة على نفس المستقيم.
+> Multiplying by $-1$ keeps the length and flips the direction: the vector goes to the opposite point on the same line.
 
 > [!TIP]
-> الضرب في $-1$ لا يمحو المتجه: أين يذهب السهم إذا قلبته على المستقيم نفسه؟
+> Multiplying by $-1$ does not erase the vector: where does the arrow go if you flip it along the same line?
 
-## الحساب
+## Computing them
 <!-- scene: eigencalc -->
-<!-- scene-alt: شبكة إحداثيات ويظهر منحنى كثير الحدود λ² − 5λ + 6 على محور λ. تظهر جذوره 2 و3 كنقاط على المحور تدريجيًا. -->
+<!-- scene-alt: A coordinate grid where the polynomial curve λ² − 5λ + 6 appears on the λ axis. Its roots 2 and 3 appear gradually as points on the axis. -->
 
-كيف نجد $\lambda$؟ المعادلة $A v = \lambda v$ تعني $(A - \lambda I) v = 0$: أي أن $v$ في {{nullSpace}} من $A - \lambda I$. ولأننا نريد $v \neq 0$، يجب أن تنهار المصفوفة:
+How do we find $\lambda$? The equation $A v = \lambda v$ means $(A - \lambda I) v = 0$: that is, $v$ lies in the {{nullSpace}} of $A - \lambda I$. Since we want $v \neq 0$, the matrix must collapse:
 
 $$
 \det(A - \lambda I) = 0
 $$
 
-هذه {{characteristicPoly}}، وجذورها هي القيم الذاتية. في الشكل: للمصفوفة $\begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}$ نحصل على $\lambda^2 - 5\lambda + 6$، وجذراها 2 و3.
+This is the {{characteristicPoly}}, and its roots are the eigenvalues. In the figure, for $\begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}$ we get $\lambda^2 - 5\lambda + 6$, whose roots are 2 and 3.
 
 > [!TIP]
-> **ربط بالمدرسة:** حللت معادلات من الدرجة الثانية؛ هنا نفعل الشيء نفسه بالضبط: $\lambda^2 - 5\lambda + 6 = 0$ جذراها 2 و3.
+> You have solved quadratic equations before; this is exactly the same thing: $\lambda^2 - 5\lambda + 6 = 0$ has roots 2 and 3.
 
-المعادلة المميزة تجعل إيجاد $\lambda$ مسألة جبر عادية: كثيرة حدود من الدرجة الثانية في المستوى، ومن الدرجة $n$ في الفضاء $n$.
+The characteristic equation turns finding $\lambda$ into ordinary algebra: a quadratic in the plane, and a degree-$n$ polynomial in $n$ dimensions.
 
 <!-- check: question -->
-ما القيمتان الذاتيتان للمصفوفة $\begin{pmatrix} 3 & 0 \\ 0 & -1 \end{pmatrix}$؟
+What are the eigenvalues of $\begin{pmatrix} 3 & 0 \\ 0 & -1 \end{pmatrix}$?
 
-- [x] 3 و$-1$
-- [ ] 3 و1
-- [ ] $-3$ و1
-- [ ] 0 و0
+- [x] 3 and $-1$
+- [ ] 3 and 1
+- [ ] $-3$ and 1
+- [ ] 0 and 0
 
 > [!NOTE]
-> المصفوفة قطرية: القيم على القطر مباشرة، والاتجاهات الذاتية هي المحاور.
+> The matrix is diagonal: the values are on the diagonal, and the eigen-directions are the axes.
 
 > [!TIP]
-> الإشارة جزء من العدد: العنصر $-1$ على القطر يعطي قيمة ذاتية سالبة، لا موجبة.
+> The sign is part of the number: the $-1$ on the diagonal gives a negative eigenvalue, not a positive one.
 
-## خدعة الأثر والمحدد
+## The trace–determinant shortcut
 <!-- scene: trace -->
-<!-- scene-alt: شبكة تتحول عبر عدة مصفوفات مختلفة. تظهر على الجانب قيم الأثر والمحدد، وعلى الجانب الآخر القيمتان الذاتيتان المحسوبتان منهما، وتتحدث جميعها مع الحركة. -->
+<!-- scene-alt: A grid transforming through several different matrices. The trace and determinant appear on one side, the two eigenvalues computed from them on the other, and all of them update as the motion changes. -->
 
-للمصفوفة $2\times 2$: مجموع القيمتين الذاتيتين يساوي {{trace}} (مجموع عنصري القطر)، وحاصل ضربهما يساوي المحدد. لذلك يكفي أن تعرف رقمين لتعرف $\lambda_1, \lambda_2$: عددان مجموعهما $\operatorname{tr}$ وحاصل ضربهما $\det$.
+For a $2\times 2$ matrix: the sum of the two eigenvalues is the {{trace}} (the sum of the diagonal entries), and their product is the determinant. So two numbers are enough to know $\lambda_1, \lambda_2$: they must add to $\operatorname{tr}$ and multiply to $\det$.
 
 > [!TIP]
-> إذا لم يوجد عددان حقيقيان بهذا المجموع والضرب، فالباقي دوران: المصفوفة $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ تدير المستوى $90^\circ$ بلا أي اتجاه ثابت.
+> If no real pair has that sum and product, what remains is a rotation: $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ rotates the plane $90^\circ$ with no fixed direction.
 
-هذه ليست حيلة حفظ: القيم الذاتية جذور المعادلة المميزة، ومعاملاتها هي الأثر والمحدد مباشرة.
+> [!WARNING]
+> Common misconception: a real matrix does not always have real eigenvalues. A rotation has complex ones; “no real eigenvector” does not mean the matrix is broken.
+
+This is not a memorization trick: the eigenvalues are the roots of the characteristic polynomial, and its coefficients are the trace and determinant directly.
 
 > [!THINK]
-> فكّر: مصفوفة تدير المستوى $90^\circ$: هل لها متجه ذاتي؟
+> A matrix rotates the plane $90^\circ$: does it have an eigenvector?
 
 <!-- check: question -->
-مصفوفة أثرها 5 ومحددها 6: ما قيمتاها الذاتيتان؟
+A matrix has trace 5 and determinant 6. What are its eigenvalues?
 
-- [x] 2 و3
-- [ ] 5 و6
-- [ ] 1 و6
-- [ ] $-2$ و$-3$
+- [x] 2 and 3
+- [ ] 5 and 6
+- [ ] 1 and 6
+- [ ] $-2$ and $-3$
 
 > [!NOTE]
-> نبحث عن عددين مجموعهما 5 وحاصل ضربهما 6: هما 2 و3.
+> Look for two numbers that add to 5 and multiply to 6: they are 2 and 3.
 
 > [!TIP]
-> ابحث عن عددين يحققان الشرطين معًا، لا عن الأثر والمحدد أنفسهما. جرّب تفكيك 6 إلى عاملين.
+> Look for two numbers satisfying both conditions at once, not for the trace and determinant themselves. Try factoring 6 into a pair.
