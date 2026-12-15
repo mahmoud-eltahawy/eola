@@ -25,6 +25,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch14 · Applications: Markov Chains | 3 | 3 | 6 | 12 | 0 |
 | ch15 · Applications: PCA from SVD | 3 | 3 | 6 | 3 | 0 |
 | ch16 · Solving Systems by Elimination | 3 | 3 | 6 | 18 | 0 |
+| ch17 · Affine Geometry and Homogeneous Coordinates | 4 | 4 | 6 | 33 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -1791,3 +1792,125 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{row}}: A row: one equation of the system, or a line in the plane.
 - [ ] {{rank}}: The number of independent rows after elimination (or the dimension of the image).
 - [ ] {{inverse}}: If the matrix is invertible, the solution is $x = A^{-1} b$, and elimination is how to compute it in practice.
+
+## ch17 · Affine Geometry and Homogeneous Coordinates
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `translate`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `pointdir`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `lift`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `compose`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Translation is not linear · scene ch17/translate
+
+- [ ] line 1: `T(0) = t`
+- [ ] line 3: `t = 0`
+- [ ] line 8: `(x, y) \mapsto (2x, 2y)`
+- [ ] line 10: `(x, y) \mapsto (x + 1, y)`
+- [ ] line 11: `(x, y) \mapsto (x, 0)`
+- [ ] line 12: `(0,0)`
+- [ ] line 12: `(1,0)`
+
+#### Section 2: Points and directions · scene ch17/pointdir
+
+- [ ] line 7: `(x, y, 1)`
+- [ ] line 7: `(x, y, 0)`
+- [ ] line 9: `(2, 3, 1)`
+- [ ] line 10: `(2, 3, 0)`
+- [ ] line 11: `(0, 0, 1)`
+- [ ] line 12: `(2, 3)`
+- [ ] line 13: `w = 0`
+- [ ] line 13: `w = 1`
+
+#### Section 3: Lift the plane to w = 1 · scene ch17/lift
+
+- [ ] line 1: `w = 1`
+- [ ] line 3: `\begin{pmatrix}
+a & b & t_x \\
+c & d & t_y \\
+0 & 0 & 1
+\end{pmatrix}
+\begin{pmatrix} x \\ y \\ 1 \end{pmatrix}
+=
+\begin{pmatrix} ax + by + t_x \\ cx + dy + t_y \\ 1 \end{pmatrix}`
+- [ ] line 14: `w = 1`
+- [ ] line 14: `(0\ 0\ 1)`
+- [ ] line 14: `3\times 3`
+- [ ] line 15: `(0\ 0\ 1)`
+- [ ] line 20: `0x + 0y + 1\cdot 1 = 1`
+- [ ] line 20: `w = 1`
+
+#### Section 4: The order of affine maps matters · scene ch17/compose
+
+- [ ] line 11: `(2, 0)`
+- [ ] line 11: `90^\circ`
+- [ ] line 11: `(0,0)`
+- [ ] line 12: `(0, 2)`
+- [ ] line 13: `(2, 0)`
+- [ ] line 14: `(-2, 0)`
+- [ ] line 15: `(0, -2)`
+- [ ] line 16: `(0,0)`
+- [ ] line 16: `(2,0)`
+- [ ] line 16: `(0,2)`
+
+### Checkpoints
+
+- [ ] Section 1 (Translation is not linear):
+  Question: Which of these maps is not linear?
+    Answers: · $(x, y) \mapsto (2x, 2y)$ | · $(x, y) \mapsto (-y, x)$ | ✓ $(x, y) \mapsto (x + 1, y)$ | · $(x, y) \mapsto (x, 0)$
+    Explanation: The third map sends $(0,0)$ to $(1,0)$, but a linear map must send the zero vector to itself.
+- [ ] Section 2 (Points and directions):
+  Question: Which vector represents a direction in homogeneous coordinates?
+    Answers: · $(2, 3, 1)$ | ✓ $(2, 3, 0)$ | · $(0, 0, 1)$ | · $(2, 3)$
+    Explanation: A direction has $w = 0$: it is a difference, so translating it changes nothing. A point has $w = 1$.
+- [ ] Section 3 (Lift the plane to w = 1):
+  Question: What does the last row $(0\ 0\ 1)$ guarantee?
+    Answers: ✓ The last coordinate stays 1, so affine maps stay affine | · The determinant is always 1 | · The map is a rotation | · The origin never moves
+    Explanation: $0x + 0y + 1\cdot 1 = 1$: the lifted point stays on the plane $w = 1$. The origin can still move in $x$ and $y$.
+- [ ] Section 4 (The order of affine maps matters):
+  Question: Translate by $(2, 0)$, then rotate $90^\circ$ counter-clockwise. Where does $(0,0)$ end up?
+    Answers: ✓ $(0, 2)$ | · $(2, 0)$ | · $(-2, 0)$ | · $(0, -2)$
+    Explanation: First the translation sends $(0,0)$ to $(2,0)$; then the rotation sends $(2,0)$ to $(0,2)$.
+
+### Quiz keys
+
+- [ ] Question 1:
+  Which map is not linear?
+    Answers: · $(x, y) \mapsto (2x, y)$ | ✓ $(x, y) \mapsto (x + 1, y)$ | · $(x, y) \mapsto (y, x)$ | · $(x, y) \mapsto (0, y)$
+    Explanation: It moves the origin: $(0,0) \mapsto (1,0)$. A linear map fixes the origin.
+- [ ] Question 2:
+  In homogeneous coordinates, how do we write a direction?
+    Answers: · $w = 1$ | ✓ $w = 0$ | · $w = -1$ | · It has no third coordinate
+    Explanation: A direction is a difference, so translation must not affect it: $w = 0$. A point has $w = 1$.
+- [ ] Question 3:
+  What is $(2, 1, 1)$ after the affine map $\begin{pmatrix} 1 & 0 & 3 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{pmatrix}$?
+    Answers: ✓ $(5, 0, 1)$ | · $(2, 1, 1)$ | · $(3, -1, 0)$ | · $(5, 0, 0)$
+    Explanation: Add the shift: $(2 + 3,\; 1 - 1,\; 1) = (5, 0, 1)$.
+- [ ] Question 4:
+  What does the last row $(0\ 0\ 1)$ guarantee?
+    Answers: ✓ The last coordinate stays 1 | · The determinant is 1 | · The map is a rotation | · The origin never moves
+    Explanation: It keeps the lifted point on the plane $w = 1$, which is what makes the map affine.
+- [ ] Question 5:
+  Translate by $(1,0)$ and then rotate $90^\circ$ counter-clockwise. Which matrix product represents that?
+    Answers: ✓ $R\,T$ | · $T\,R$ | · $R + T$ | · $T - R$
+    Explanation: The map applied first is written closest to the vector: $R(Tv) = (RT)v$.
+- [ ] Question 6:
+  A rotation about the point $(1, 0)$ is…
+    Answers: · Linear | ✓ Affine but not linear | · Not a transformation | · Always a translation
+    Explanation: It moves the origin, so it is not linear; it is a rotation followed by a shift, hence affine.
+
+### Terms
+
+- [ ] {{affineMap}}: A linear map followed by a translation: $p \mapsto A p + t$. It keeps lines straight but may move the origin.
+- [ ] {{homogeneous}}: Coordinates with one extra entry: $(x, y, 1)$ for a point and $(x, y, 0)$ for a direction, so translations become linear maps.
+- [ ] {{point}}: A position in space. Under a translation it moves.
+- [ ] {{direction}}: A difference between points. Under a translation it does not change.
+- [ ] {{perspectiveDivide}}: Dividing by the last homogeneous coordinate to return to ordinary space; it is what makes perspective projection work.
+- [ ] {{projective}}: The space of homogeneous coordinates, where vectors that differ by a non-zero scale represent the same point.

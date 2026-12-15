@@ -7,6 +7,11 @@
  */
 export const TERMS = {
   vector: 'vector',
+  point: 'point',
+  affineMap: 'affine map',
+  homogeneous: 'homogeneous coordinates',
+  projective: 'projective space',
+  perspectiveDivide: 'perspective divide',
   zeroVector: 'zero vector',
   scalarQty: 'scalar quantity',
   vectorQty: 'vector quantity',
