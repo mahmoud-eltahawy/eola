@@ -45,8 +45,8 @@ export function answerIcon(state: AnswerState): string {
 export function answerStateLabel(state: AnswerState): string {
   switch (state) {
     case 'idle': return '';
-    case 'correct': return 'إجابة صحيحة';
-    case 'wrong': return 'إجابة خاطئة';
+    case 'correct': return 'Correct answer';
+    case 'wrong': return 'Wrong answer';
     default: return assertNever(state);
   }
 }
@@ -54,8 +54,8 @@ export function answerStateLabel(state: AnswerState): string {
 /** Caption under the figure; empty string = nothing to show. */
 export function statusLabel(s: StageStatus): string {
   switch (s.phase) {
-    case 'playing': return 'جارٍ العرض… التمرير متوقف حتى تنتهي الحركة';
-    case 'paused': return 'متوقف مؤقتًا — انقر للمتابعة';
+    case 'playing': return 'Playing… scrolling is paused until the animation ends';
+    case 'paused': return 'Paused — click to continue';
     case 'finished': return '';
     default: return assertNever(s);
   }

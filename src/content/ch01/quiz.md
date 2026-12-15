@@ -1,26 +1,26 @@
 <!-- threshold: 0.7 -->
 
-## في منظور طالب الفيزياء، ما الذي يحدد متجهًا؟
+## From a physics point of view, what determines a vector?
 
-- [ ] موقعه في الفضاء
-- [ ] إحداثياته فقط
-- [x] طوله واتجاهه فقط
-- [ ] طوله فقط
-
-> [!NOTE]
-> {{vectorQty}}: ما يميزها هو **{{magnitude|معيارها (طولها)}}** و**{{direction|اتجاهها}}**.
-
-## في علوم الحاسب، ما هو المتجه؟
-
-- [ ] سهم في الفضاء
-- [x] قائمة مرتبة من الأرقام
-- [ ] طول واتجاه فقط
-- [ ] عدد واحد
+- [ ] Its position in space
+- [ ] Its coordinates only
+- [x] Its length and direction only
+- [ ] Its length only
 
 > [!NOTE]
-> المتجه في CS هو **قائمة مرتبة**. الترتيب مهم.
+> A {{vectorQty}} is characterized by its **{{magnitude}}** and its **{{direction}}**.
 
-## ما إحداثيات المتجه الذي يمشي 3 خطوات يمينًا ثم 2 لأعلى؟
+## In computer science, what is a vector?
+
+- [ ] An arrow in space
+- [x] An ordered list of numbers
+- [ ] A length and a direction
+- [ ] A single number
+
+> [!NOTE]
+> In computer science a vector is an **ordered list**. The order is part of the data.
+
+## What are the coordinates of the vector that walks 3 steps right and then 2 up?
 
 - [ ] $\begin{pmatrix} 2 \\ 3 \end{pmatrix}$
 - [ ] $\begin{pmatrix} -3 \\ 2 \end{pmatrix}$
@@ -28,9 +28,9 @@
 - [x] $\begin{pmatrix} 3 \\ 2 \end{pmatrix}$
 
 > [!NOTE]
-> الرقم الأول للمحور $x$، والثاني للمحور $y$.
+> The first entry is the $x$ step and the second is the $y$ step.
 
-## ما مجموع $\begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 3 \\ -1 \end{pmatrix}$؟
+## What is $\begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 3 \\ -1 \end{pmatrix}$?
 
 - [ ] $\begin{pmatrix} 4 \\ 3 \end{pmatrix}$
 - [ ] $\begin{pmatrix} -2 \\ 3 \end{pmatrix}$
@@ -38,43 +38,43 @@
 - [ ] $\begin{pmatrix} 3 \\ 1 \end{pmatrix}$
 
 > [!NOTE]
-> نجمع كل {{component|مركبة}} مع نظيرتها: $1+3=4$، $2+(-1)=1$.
+> Add each {{component}} to its match: $1+3=4$ and $2+(-1)=1$.
 
-## عند ضرب متجه في العدد $-1$، ماذا يحدث؟
+## When you multiply a vector by the scalar $-1$, what happens?
 
-- [ ] يصبح صفرًا
-- [x] ينقلب اتجاهه مع بقاء طوله
-- [ ] يتضاعف طوله
-- [ ] لا شيء يتغير
+- [ ] It becomes the zero vector
+- [x] Its direction flips while its length stays the same
+- [ ] Its length doubles
+- [ ] Nothing changes
 
 > [!NOTE]
-> العدد السالب يقلب الاتجاه.
+> A negative scalar reverses the direction.
 
-## هل للمتجهين $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ و $\begin{pmatrix} 2 \\ 4 \end{pmatrix}$ نفس الاتجاه؟
+## Do $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ and $\begin{pmatrix} 2 \\ 4 \end{pmatrix}$ have the same direction?
 <!-- type: boolean -->
 
-- [x] صحيح
-- [ ] خطأ
+- [x] True
+- [ ] False
 
 > [!NOTE]
-> نعم. $\begin{pmatrix} 2 \\ 4 \end{pmatrix}$ هو $2 \cdot \begin{pmatrix} 1 \\ 2 \end{pmatrix}$ — نفس الاتجاه لكنه أطول.
+> Yes: $\begin{pmatrix} 2 \\ 4 \end{pmatrix} = 2 \cdot \begin{pmatrix} 1 \\ 2 \end{pmatrix}$ has the same direction but is twice as long.
 
-## ماذا يعني المتجه $\begin{pmatrix} 2 \\ 1 \\ 1.5 \end{pmatrix}$ في الفضاء ثلاثي الأبعاد؟
+## What does the vector $\begin{pmatrix} 2 \\ 1 \\ 1.5 \end{pmatrix}$ mean in three-dimensional space?
 
-- [ ] امشِ 2 على x، ثم 1.5 على y، ثم 1 على z
-- [ ] امشِ 1.5 على x، ثم 1 على y، ثم 2 على z
-- [ ] امشِ 3.5 خطوات في أي اتجاه
-- [x] امشِ 2 على x، ثم 1 على y، ثم 1.5 على z
-
-> [!NOTE]
-> الترتيب دائمًا $(x, y, z)$.
-
-## لجمع متجهين حسابيًا، نجمع...
-
-- [ ] الطولين فقط
-- [x] كل مكوّن مع نظيره
-- [ ] الزوايا فقط
-- [ ] الطول والزاوية
+- [ ] Walk 2 along x, then 1.5 along y, then 1 along z
+- [ ] Walk 1.5 along x, then 1 along y, then 2 along z
+- [ ] Walk 3.5 steps in any direction
+- [x] Walk 2 along x, then 1 along y, then 1.5 along z
 
 > [!NOTE]
-> {{vectorAdd}} يعمل **{{component|مركبة بمركبة}}**.
+> The order is always $(x, y, z)$.
+
+## To add two vectors arithmetically, we add…
+
+- [ ] Their lengths only
+- [x] Each component to its matching component
+- [ ] Their angles only
+- [ ] Their length and their angle
+
+> [!NOTE]
+> {{vectorAdd}} works **component by component**.

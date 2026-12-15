@@ -61,7 +61,7 @@ The core palette is comfortably above AA. The failures are opacity-modified mute
 
 ## Verified good
 
-* `index.html` declares `lang="ar" dir="rtl"`; layout uses logical properties (`ms-`, `border-s-`, `start/end`).
+* `index.html` declares `lang="en" dir="ltr"` (English-only product); layout still uses logical properties (`ms-`, `border-s-`, `start/end`).
 * Landmarks and headings: `header > nav`, `main`, `article`, `section` with `h1`/`h2` hierarchy; the glossary uses native `details`.
 * Interactive checkpoint/replay/skip controls are native `<button>`s; sliders are native range inputs with labels.
 * The quiz can be completed with the keyboard, and Esc always closes it.

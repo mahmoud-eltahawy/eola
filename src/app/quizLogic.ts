@@ -9,7 +9,7 @@ export interface QuizState {
   readonly phase: 'asking' | 'results';
 }
 
-const BOOLEAN_LABELS: readonly [Html, Html] = [mintHtml('صحيح'), mintHtml('خطأ')];
+const BOOLEAN_LABELS: readonly [Html, Html] = [mintHtml('True'), mintHtml('False')];
 
 export function choicesOf(q: Question): readonly Html[] {
   switch (q.kind) {

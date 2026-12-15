@@ -133,7 +133,7 @@ async function passCheckpoint(): Promise<Result<string, string>> {
   });
   observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-active'] });
 
-  const confirm = await waitFor('the checkpoint confirmation', () => buttonWithText('فهمت، أظهر السؤال'));
+  const confirm = await waitFor('the checkpoint confirmation', () => buttonWithText('Got it, show the question'));
   if (!confirm.ok) return err(`${confirm.error} (${diagnostics()})`);
   confirm.value.click();
   trace.push(`confirm:${activeSectionStored() ?? '?'}`);
@@ -155,14 +155,14 @@ async function passCheckpoint(): Promise<Result<string, string>> {
   if (wrong === undefined) return err(`no answer button at index ${wrongIndex}`);
   wrong.click();
   trace.push(`wrong:${activeSectionStored() ?? '?'}`);
-  const feedback = await waitFor('the feedback card', () => slotButtonWithText('أعد العرض'));
+  const feedback = await waitFor('the feedback card', () => slotButtonWithText('Replay'));
   if (!feedback.ok) return err(`${feedback.error} (${diagnostics()})`);
-  const focusedFeedback = await waitFor('focus on the feedback heading', () => focusedText().includes('ليست الإجابة الصحيحة') ? true : undefined);
+  const focusedFeedback = await waitFor('focus on the feedback heading', () => focusedText().includes('That answer is not right') ? true : undefined);
   if (!focusedFeedback.ok) return err(`${focusedFeedback.error} (${diagnostics()})`);
   feedback.value.click();
   trace.push(`replay:${activeSectionStored() ?? '?'}`);
 
-  const confirmAgain = await waitFor('the confirmation after replay', () => buttonWithText('فهمت، أظهر السؤال'));
+  const confirmAgain = await waitFor('the confirmation after replay', () => buttonWithText('Got it, show the question'));
   if (!confirmAgain.ok) return err(`${confirmAgain.error} (${diagnostics()})`);
   confirmAgain.value.click();
   trace.push(`confirm2:${activeSectionStored() ?? '?'}`);

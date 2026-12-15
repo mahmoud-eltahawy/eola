@@ -11,7 +11,7 @@ const COPIES = [
 ] as const;
 
 export default defineScene({
-  id: 'ch01/physics', title: 'منظور طالب الفيزياء', duration: 10, camera: '2d',
+  id: 'ch01/physics', title: 'A physics view', duration: 10, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.4 });
     const a = easeOutCubic(progress(t, 0, 1.2));

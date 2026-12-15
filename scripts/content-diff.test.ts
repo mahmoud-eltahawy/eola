@@ -15,7 +15,7 @@ describe('content diff summary', () => {
   });
 
   test('structural summary names the changed parts', () => {
-    const fresh = { ...ch01, title: `${ch01.title} (جديد)`, sections: ch01.sections.slice(0, 2) };
+    const fresh = { ...ch01, title: `${ch01.title} (new)`, sections: ch01.sections.slice(0, 2) };
     const summary = summarizeDelta(ch01, fresh);
     expect(summary).toContain('title changed');
     expect(summary.some((s) => s.startsWith('sections'))).toBe(true);

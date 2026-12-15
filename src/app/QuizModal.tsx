@@ -100,14 +100,14 @@ export function QuizModal(props: QuizModalProps): JSX.Element {
       >
         <div class="flex shrink-0 items-center justify-between gap-3 border-b border-line px-4 py-3 md:px-5 md:py-3.5">
           <div id="quiz-title" class="text-[13.5px] font-medium text-muted">
-            {s().phase === 'results' ? 'النتيجة' : `سؤال ${s().current + 1} / ${total()}`}
+            {s().phase === 'results' ? 'Results' : `Question ${s().current + 1} / ${total()}`}
           </div>
           <div class="rounded-xl bg-white/5 px-3 py-1 font-mono text-[12.5px] whitespace-nowrap text-muted">
             <span class="font-semibold text-ok">✓ {tally().correct}</span><span class="text-fg"> / {answered()}</span>
           </div>
           <button
             class="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/8 text-xl leading-none text-fg hover:bg-white/20"
-            aria-label="إغلاق"
+            aria-label="Close"
             onClick={() => { props.onClose(); }}
           >
             ×
@@ -126,15 +126,15 @@ export function QuizModal(props: QuizModalProps): JSX.Element {
               </div>
               <div class="mb-7 font-mono text-base tracking-wide text-muted">{tally().percent}%</div>
               <div class="mb-8 max-w-105 text-[16.5px] leading-[1.85] text-[#c9d3df]">
-                {tally().percent === 100 ? 'ممتاز! أجبت على كل الأسئلة بشكل صحيح.'
-                  : tally().passed ? 'أحسنت! لقد استوعبت الفصل جيدًا.' : 'لا بأس. راجع الفصل ثم أعد المحاولة.'}
+                {tally().percent === 100 ? 'Perfect: every question is correct.'
+                  : tally().passed ? 'Nicely done: this chapter is sticking.' : 'No problem. Review the chapter, then try again.'}
               </div>
               <div class="flex w-full flex-col gap-2.5 md:w-auto md:flex-row md:flex-wrap md:justify-center">
                 <Show when={tally().correct < tally().total}>
-                  <button class={`${BTN_BASE} ${BTN_GHOST}`} onClick={() => { setS((st) => review(st, props.quiz)); }}>مراجعة الأخطاء</button>
+                  <button class={`${BTN_BASE} ${BTN_GHOST}`} onClick={() => { setS((st) => review(st, props.quiz)); }}>Review mistakes</button>
                 </Show>
-                <button class={`${BTN_BASE} ${BTN_GHOST}`} onClick={() => { reported = false; setS(initialState(total())); }}>إعادة المحاولة</button>
-                <button class={`${BTN_BASE} ${BTN_SOLID}`} onClick={() => { props.onClose(); }}>رجوع إلى الدرس</button>
+                <button class={`${BTN_BASE} ${BTN_GHOST}`} onClick={() => { reported = false; setS(initialState(total())); }}>Try again</button>
+                <button class={`${BTN_BASE} ${BTN_SOLID}`} onClick={() => { props.onClose(); }}>Back to the lesson</button>
               </div>
             </div>
           }
@@ -169,13 +169,13 @@ export function QuizModal(props: QuizModalProps): JSX.Element {
                   </Show>
                 </div>
                 <div class="flex shrink-0 justify-between gap-3 border-t border-line px-4 py-3 md:px-5 md:py-3.5">
-                  <button class={`${BTN_BASE} ${BTN_GHOST}`} disabled={s().current === 0} onClick={() => { setS((st) => prev(st)); }}>السابق</button>
+                  <button class={`${BTN_BASE} ${BTN_GHOST}`} disabled={s().current === 0} onClick={() => { setS((st) => prev(st)); }}>Previous</button>
                   <button
                     class={`${BTN_BASE} ${picked() === undefined ? BTN_GHOST : BTN_SOLID}`}
                     disabled={picked() === undefined}
                     onClick={() => { setS((st) => next(st)); }}
                   >
-                    {s().current === total() - 1 ? 'عرض النتيجة' : 'التالي'}
+                    {s().current === total() - 1 ? 'Show results' : 'Next'}
                   </button>
                 </div>
               </>

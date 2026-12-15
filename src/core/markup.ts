@@ -6,14 +6,13 @@ export type Html = string & { readonly [htmlBrand]: true };
 // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- the single place that mints `Html`
 export const mintHtml = (s: string): Html => s as Html;
 
-const EN_CLASS = 'ms-[.3em] font-serif text-[.74em] font-normal text-muted [direction:ltr] [unicode-bidi:isolate]';
+/** A glossary term: the dotted underline is the only visual cue, the word itself is the label. */
+const TERM_CLASS = 'border-b border-dotted border-muted/70';
 
 const TERM_RE = /\{\{(\w+)(?:\|([^}]+))?\}\}/g;
 
-const termSpan = (key: TermKey, arabic: string | undefined): string => {
-  const [ar, en] = TERMS[key];
-  return `<span>${arabic ?? ar}<bdi lang="en" class="${EN_CLASS}">(${en})</bdi></span>`;
-};
+const termSpan = (key: TermKey, alias: string | undefined): string =>
+  `<span class="${TERM_CLASS}">${alias ?? TERMS[key]}</span>`;
 
 /** Term keys used in `raw` that are not in TERMS (checked by the test-suite). */
 export function unknownTerms(raw: string): readonly string[] {
@@ -24,11 +23,11 @@ export function unknownTerms(raw: string): readonly string[] {
 }
 
 function renderTerms(raw: string): string {
-  return raw.replace(TERM_RE, (whole: string, key: string, ar: string | undefined) =>
-    isTermKey(key) ? termSpan(key, ar) : whole);
+  return raw.replace(TERM_RE, (whole: string, key: string, alias: string | undefined) =>
+    isTermKey(key) ? termSpan(key, alias) : whole);
 }
 
-/** `{{key}}` / `{{key|inflected}}` expanded in already-rendered HTML. */
+/** `{{key}}` / `{{key|alias}}` expanded in already-rendered HTML. */
 export const expandTerms = (raw: string): string => renderTerms(raw);
 
 export const fmtTerms = (raw: string): Html => mintHtml(renderTerms(raw));

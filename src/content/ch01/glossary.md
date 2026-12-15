@@ -1,27 +1,27 @@
 ## {{vector}}
 
-شيء يمكن جمعه مع مثيله وضربه في عدد: سهم، أو قائمة، أو غيرهما.
+An element of a vector space: something that can be added to its own kind and scaled by a number. Arrows, lists and functions are examples.
 
 ## {{zeroVector}}
 
-الخطوة التي لا تفعل شيئًا: كل مركباته صفر، وهو العنصر المحايد في الجمع.
+The additive identity: the step that changes nothing. Every component is zero.
 
 ## {{magnitude}}
 
-طول السهم، ويُحسب من المركبات. لا يحدد المتجه وحده.
+The length of the arrow, computed from the components. Also called the norm. It does not determine a vector on its own.
 
 ## {{component}}
 
-الأعداد التي تصف المتجه: كم نتحرك على كل محور.
+One entry of a vector: how far the step moves along one axis.
 
 ## {{dimension}}
 
-عدد المركبات (خانات القائمة)، أي عدد المحاور اللازمة.
+The number of entries in a list, or more generally the number of vectors in a basis: the number of independent directions needed to describe the space.
 
 ## {{resultant}}
 
-ناتج جمع متجهين: متجه واحد يعطي نفس الأثر.
+The single vector that has the same effect as adding two vectors.
 
 ## {{scalar}}
 
-عدد عادي نضرب به متجهًا فيمدّه أو يقلّصه أو يقلب اتجاهه.
+A plain number that scales a vector: it stretches, shrinks or reverses it.

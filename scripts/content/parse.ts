@@ -301,8 +301,8 @@ function parseQuestion(heading: string, body: string, n: number): Result<Questio
   const correct = answers.findIndex((a) => a.checked);
   const checked = answers.filter((a) => a.checked).length;
   if (checked !== 1) return err(`${where} must have exactly one checked answer, has ${checked}`);
-  if (kind === 'boolean' && (answers.length !== 2 || answers[0]?.text !== 'صحيح' || answers[1]?.text !== 'خطأ')) {
-    return err(`${where} is boolean: answers must be exactly "صحيح" then "خطأ"`);
+  if (kind === 'boolean' && (answers.length !== 2 || answers[0]?.text !== 'True' || answers[1]?.text !== 'False')) {
+    return err(`${where} is boolean: answers must be exactly "True" then "False"`);
   }
   if (explanation === '') return err(`${where} is missing its "> [!NOTE]" explanation`);
   return ok({ kind, question: heading, answers: answers.map((a) => a.text), correct, explanation });

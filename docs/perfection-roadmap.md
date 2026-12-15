@@ -1,4 +1,4 @@
-# Perfection Roadmap — جوهر الجبر الخطي
+# Perfection Roadmap — Linear Algebra, Built Up
 
 Goal: take the site from "working series" to a polished, serious, long-lived learning product.
 Principle: **correctness and comprehension first, then reliability, then performance, then cosmetics.**
@@ -16,7 +16,7 @@ No item ships without its gate passing. Items are sequenced by dependency, not b
 ## Phase 2 — UX perfection ( DONE )
 
 1. **Orientation**: TopBar gains per-chapter completion (✓ when all checkpoints passed), overall progress %, prev/next chapter buttons, and a chapters overview page (objectives + scene thumbnails per chapter). Resume-where-you-left-off on reload (Phase 1.5).
-2. **Checkpoint UX**: after 2 failed attempts show a targeted hint (authored per checkpoint — extends the grammar with an optional hint paragraph); a «راجع هذا القسم» escape that scrolls to the section top and replays; attempts are never punished beyond the replay loop.
+2. **Checkpoint UX**: after 2 failed attempts show a targeted hint (authored per checkpoint — extends the grammar with an optional hint paragraph); a “Review this section” escape that opens the section text without weakening the gate; attempts are never punished beyond the replay loop.
 3. **Keyboard & focus**: full keyboard completion (already mostly buttons/sliders — audit tab order), visible focus rings, focus moves to the checkpoint card on reveal and back sensibly on pass, QuizModal focus trap + Esc + return-focus.
 4. **Screen readers**: `role="img"` + `aria-label` on the canvas with a per-scene text description (authored in `lesson.md` as alt text, compiled alongside); `aria-live` announcements for checkpoint reveal/pass/fail; slider outputs labelled; MathJax SVG already carries alttext.
 5. **Motion & contrast**: reduced-motion pass over *all* motion (not just the bounce: progress bar, panel transitions, chapter transitions); contrast audit of muted text on panel backgrounds; success never conveyed by color alone (✓ text already — keep).
@@ -29,16 +29,16 @@ Exit gate: axe clean, keyboard-only completion of one full chapter, Lighthouse a
 
 Per chapter, in order 01→16, with a sign-off checklist per chapter:
 
-1. **Fidelity audit vs. Essence**: for each chapter, compare against the official 3b1b lesson page (structure, examples, animation beats, closing question) and Axler for rigor gaps (definitions before computation, counterexamples). Apply deltas as original Arabic — never copied text.
+1. **Curriculum audit**: for each chapter, compare against Axler's *Linear Algebra Done Right* for rigor (definitions before computation, counterexamples) and *Discovering Linear Algebra* for intuition and examples. Treat the sequence as a web course, not as a video series. Apply deltas as original English prose — never copied text.
 2. **Accuracy verification**: recompute every equation, checkpoint answer, and quiz key (scripted where numeric). Fix any wrong constants (the class of bug found in the fast-written chapters).
-3. **Terminology alignment**: audit `TERMS` against the Egyptian high-school material once a copy is available; until then, flag every term without a school counterpart as "univ" (already the convention) and never invent vocabulary silently (the «قطع» incident is the cautionary tale).
+3. **Terminology alignment**: audit `TERMS` against Axler's *Linear Algebra Done Right* (primary) and *Discovering Linear Algebra*; one canonical term per concept, synonyms recorded in the glossary, never invent vocabulary silently. The product is English-only: no second language, no locale layer.
 4. **Pedagogy uniform pass**: objectives → bridge first-line → imagination hook → prediction prompt → worked example → checkpoint (fresh numbers, application level) → closing concept map. Common-misconceptions box per chapter (Axler's counterexample habit: offset line, shear with det 1, 3 vectors in the plane…).
 5. **Checkpoint/quiz quality**: each checkpoint tests the section's *one* idea (not recall of the worked example); explanations justify why wrong options fail; quizzes span recall → apply → justify → counterexample; correct-answer positions stay shuffled.
-6. **Scene craft**: choreography vs. Essence beats, label clutter, bilingual consistency (Arabic labels, math symbols only where they belong), color semantics consistent across chapters, camera framing screenshots at desktop+mobile in the visual suite.
+6. **Interaction craft**: short replayable motion where motion explains the idea, manipulable figures where manipulation explains it, no label clutter, English-only labels, math symbols only where they belong, colour semantics consistent across chapters, camera framing checked at desktop and mobile in the visual suite.
 7. **Quotes decision gate**: either (a) ship verified classical quotes — each with a source locator, professionally checked, never paraphrase-as-quote — or (b) delete the unused epigraph machinery (parser field, types, Lesson rendering, CSS) so dead code doesn't rot. No third option of leaving it dormant.
 8. **Hands-on coverage**: where a concept is *done* by manipulating (systems, eigen hunt, SVD explorer), ensure a slider scene exists; where exploration is passive, add prediction prompts so the learner commits before the morph resolves.
 
-Exit gate per chapter: fidelity checklist signed, numbers verified, visual baselines updated, checkpoint loop exercised end-to-end in the browser.
+Exit gate per chapter: content checklist signed, numbers verified, visual baselines updated, checkpoint loop exercised end-to-end in the browser.
 
 ## Phase 4 — Platform and reach
 
@@ -46,7 +46,7 @@ Exit gate per chapter: fidelity checklist signed, numbers verified, visual basel
 2. **PWA**: manifest, service worker caching app shell + chapter chunks + fonts (offline reading), installability criteria met.
 3. **Performance budgets in CI**: main/chapter gzip budgets, font payload budget, build-time budget for the content compiler.
 4. **Release engineering**: semantic versioning + CHANGELOG, preview deployments per PR, rollback procedure.
-5. **Feedback channel**: in-app "بلّغ عن خطأ" link (mailto/GitHub issue template) on every chapter footer — errors in content are inevitable; make reporting one tap.
+5. **Feedback channel**: in-app “Report an error” link (mailto/GitHub issue template) on every chapter footer — errors in content are inevitable; make reporting one tap.
 
 Exit gate: Lighthouse ≥ 95 across categories on a mid phone over 4G throttling; offline reload of a visited chapter works.
 

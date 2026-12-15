@@ -212,7 +212,7 @@ export function Figure(props: FigureProps): JSX.Element {
     setPassedFlash(true);
     if (flashTimer !== undefined) clearTimeout(flashTimer);
     flashTimer = setTimeout(() => { setPassedFlash(false); }, 1400);
-    announce('polite', 'أحسنت، تابع القراءة.');
+    announce('polite', 'Nice work. Keep reading.');
     props.onCheckpointPassed();
     props.onAdvance();
     focusNextSection();
@@ -229,10 +229,10 @@ export function Figure(props: FigureProps): JSX.Element {
       case 'focusFeedback': focusFeedback(); return;
       case 'focusSection': focusSection(); return;
       case 'focusReview': focusReview(); return;
-      case 'announceReveal': announce('polite', 'شاهدت الحركة. أكّد فهمك للمتابعة.'); return;
-      case 'announceQuestion': announce('polite', 'ظهر سؤال التحقق. أجب للمتابعة.'); return;
-      case 'announceFail': announce('assertive', 'إجابة غير صحيحة. اقرأ التفسير ثم أعد العرض أو راجع القسم.'); return;
-      case 'announceReview': announce('polite', 'مراجعة القسم. عد إلى السؤال حين تنتهي.'); return;
+      case 'announceReveal': announce('polite', 'You have seen the animation. Confirm your understanding to continue.'); return;
+      case 'announceQuestion': announce('polite', 'A checkpoint question is showing. Answer it to continue.'); return;
+      case 'announceFail': announce('assertive', 'That answer is wrong. Read the explanation, then replay or review the section.'); return;
+      case 'announceReview': announce('polite', 'Reviewing the section. Return to the question when you are done.'); return;
       case 'passed': announcePassed(); return;
     }
   };
@@ -271,8 +271,8 @@ export function Figure(props: FigureProps): JSX.Element {
 
   const caption = (): string => {
     const s = machine();
-    if (s.phase === 'confirm') return 'شاهدت الحركة: أكّد فهمك للمتابعة';
-    if (s.phase === 'task') return 'أجب على السؤال للمتابعة';
+    if (s.phase === 'confirm') return 'You have seen the motion: confirm your understanding to continue';
+    if (s.phase === 'task') return 'Answer the question to continue';
     return statusLabel(status());
   };
 
@@ -331,7 +331,7 @@ export function Figure(props: FigureProps): JSX.Element {
           class="absolute inset-0 block size-full cursor-grab touch-none"
           ref={(el) => { canvasEl = el; mountStage(); }}
           role="img"
-          aria-label={props.section?.sceneAlt ?? 'لوحة تفاعلية للفصل'}
+          aria-label={props.section?.sceneAlt ?? 'Interactive figure for this chapter'}
         />
         <Show when={props.section}>{(s) => <div class="pointer-events-none absolute top-4 left-1/2 z-[6] -translate-x-1/2 rounded-[7px] bg-black/50 px-5 py-2 text-[15px] font-semibold tracking-wide whitespace-nowrap text-accent backdrop-blur-md">{s().scene.title}</div>}</Show>
         <Show when={caption() !== ''}>
@@ -344,7 +344,7 @@ export function Figure(props: FigureProps): JSX.Element {
             class="absolute end-3 top-3 z-[7] cursor-pointer rounded-full border border-white/12 bg-black/60 px-3 py-1 text-xs text-fg hover:bg-black/80"
             onClick={() => { replay(); }}
           >
-            ↻ أعد العرض
+            ↻ Replay
           </button>
         </Show>
         {/* Offers a way out after the reader tried to scroll during a playing animation. */}
@@ -357,7 +357,7 @@ export function Figure(props: FigureProps): JSX.Element {
               stage()?.skip();
             }}
           >
-            تخطَّ الحركة
+            Skip animation
           </button>
         </Show>
         {/* The checkpoint card lives in the lesson text (Portal): confirm first, then the question. */}
@@ -370,7 +370,7 @@ export function Figure(props: FigureProps): JSX.Element {
                   ref={(el) => { cardEl = el; }}
                   tabindex={-1}
                   role="group"
-                  aria-label={machine().phase === 'review' ? 'مراجعة القسم' : 'سؤال التحقق'}
+                  aria-label={machine().phase === 'review' ? 'Section review' : 'Checkpoint question'}
                   class={`my-4 rounded-xl border p-4 ${nudge() ? 'border-bad ring-2 ring-bad/60' : 'border-line'} bg-panel/70`}
                 >
                   <Show when={machine().phase === 'confirm'}>
@@ -378,7 +378,7 @@ export function Figure(props: FigureProps): JSX.Element {
                       class="w-full cursor-pointer rounded-lg bg-ok px-4 py-2.5 text-sm font-semibold text-bg hover:bg-ok/80"
                       onClick={() => { dispatch({ type: 'confirm' }); }}
                     >
-                      فهمت، أظهر السؤال
+                      Got it, show the question
                     </button>
                     <Show when={machine().attempts > 0 ? checkpoint() : undefined}>
                       {(cp) => (
@@ -394,7 +394,7 @@ export function Figure(props: FigureProps): JSX.Element {
                   <Show when={machine().phase === 'task' && checkpoint()}>
                     {(cp) => (
                       <>
-                        <div class="mb-2 text-[11px] font-semibold tracking-[.12em] text-accent">تحقّق من فهمك</div>
+                        <div class="mb-2 text-[11px] font-semibold tracking-[.12em] text-accent">Check your understanding</div>
                         <div class="rich mb-2 text-sm leading-[1.7]" innerHTML={cp().question} />
                         <div class="flex flex-col gap-1.5">
                           <For each={cp().answers}>
@@ -409,14 +409,14 @@ export function Figure(props: FigureProps): JSX.Element {
                   <Show when={machine().phase === 'feedback' && checkpoint()}>
                     {(cp) => (
                       <>
-                        <div class="mb-2 text-[11px] font-semibold tracking-[.12em] text-accent">تحقّق من فهمك</div>
+                        <div class="mb-2 text-[11px] font-semibold tracking-[.12em] text-accent">Check your understanding</div>
                         <p
                           ref={(el) => { feedbackEl = el; }}
                           tabindex={-1}
                           aria-describedby="checkpoint-feedback-explanation"
                           class="mb-2 text-sm font-semibold text-bad"
                         >
-                          ✗ ليست الإجابة الصحيحة
+                          ✗ That answer is not right
                         </p>
                         <div class="rich mb-2 text-sm leading-[1.7]" innerHTML={cp().question} />
                         <div class="mb-3 flex flex-col gap-1.5">
@@ -424,7 +424,7 @@ export function Figure(props: FigureProps): JSX.Element {
                             {(a, i) => (
                               <div>
                                 <button disabled class={answerClass(i() === machine().picked ? 'wrong' : 'idle')} innerHTML={a} />
-                                <Show when={i() === machine().picked}><span class="sr-only">إجابتك الخاطئة</span></Show>
+                                <Show when={i() === machine().picked}><span class="sr-only">Your wrong answer</span></Show>
                               </div>
                             )}
                           </For>
@@ -435,10 +435,10 @@ export function Figure(props: FigureProps): JSX.Element {
                         </Show>
                         <div class="flex flex-col gap-1.5">
                           <button class="cursor-pointer rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-bg hover:bg-accent-hover" onClick={replay}>
-                            أعد العرض
+                            Replay
                           </button>
                           <button class="cursor-pointer rounded-lg border border-white/12 bg-white/5 px-4 py-2.5 text-sm font-medium text-fg hover:bg-white/10" onClick={() => { dispatch({ type: 'review' }); }}>
-                            راجع هذا القسم
+                            Review this section
                           </button>
                         </div>
                       </>
@@ -448,11 +448,11 @@ export function Figure(props: FigureProps): JSX.Element {
                     {(s) => (
                       <>
                         <h3 ref={(el) => { reviewEl = el; }} tabindex={-1} class="mb-2 text-sm font-semibold text-accent">
-                          مراجعة: {s().title}
+                          Review: {s().title}
                         </h3>
                         <div class="rich mb-3 max-h-[55vh] overflow-y-auto rounded-lg border border-line bg-bg/40 p-3 text-sm leading-[1.8]" innerHTML={s().body} />
                         <button class="w-full cursor-pointer rounded-lg border border-white/12 bg-white/5 px-4 py-2.5 text-sm font-medium text-fg hover:bg-white/10" onClick={() => { dispatch({ type: 'dismissReview' }); }}>
-                          عودة إلى السؤال
+                          Back to the question
                         </button>
                       </>
                     )}
@@ -464,14 +464,14 @@ export function Figure(props: FigureProps): JSX.Element {
         </Show>
         <Show when={passedFlash()}>
           <div class="absolute inset-x-3 bottom-5 z-10 rounded-xl border border-ok/40 bg-ok/15 p-3 text-center text-sm font-semibold text-ok">
-            ✓ أحسنت، تابع القراءة
+            ✓ Nice work. Keep reading
           </div>
         </Show>
         {/* progress of the current animation (always left-to-right) */}
         <div
           class="pointer-events-none absolute inset-x-0 bottom-0 z-[7] h-1 bg-white/10 [direction:ltr]"
           role="progressbar"
-          aria-label="تقدم الحركة"
+          aria-label="Animation progress"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(status().fraction * 100)}
@@ -481,9 +481,9 @@ export function Figure(props: FigureProps): JSX.Element {
         <Show when={error()}>
           {(m) => (
             <div class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-bg/90 p-5 text-center">
-              <p class="text-sm font-semibold text-fg">تعذّر تشغيل اللوحة التفاعلية</p>
+              <p class="text-sm font-semibold text-fg">The interactive figure could not start</p>
               <p class="max-w-90 text-xs text-muted">{m()}</p>
-              <p class="text-xs text-muted">يمكنك متابعة الدرس من النص أدناه.</p>
+              <p class="text-xs text-muted">You can keep reading the lesson text below.</p>
             </div>
           )}
         </Show>

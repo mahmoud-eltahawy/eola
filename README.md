@@ -1,4 +1,4 @@
-# جوهر الجبر الخطي — Solid 2.0 + three.js + TypeScript (strict) on Bun
+# Linear Algebra, Built Up — Solid 2.0 + three.js + TypeScript (strict) on Bun
 
 ```bash
 bun install
@@ -38,7 +38,7 @@ Solid never touches three.js and three.js never touches Solid: `Figure.tsx` crea
 
 ## Styling (Tailwind v4)
 * Utilities live in the TSX; the palette and fonts are `@theme` tokens (`bg-bg`, `text-accent`, `border-line`, `font-mono`…).
-* RTL-first: logical utilities (`ms-`, `border-s-`, `text-start/end`); forced-LTR islands use `[direction:ltr]`.
+* LTR English UI; logical utilities (`ms-`, `border-s-`, `text-start/end`) stay so the layout is not tied to one direction. Math islands use `[direction:ltr]`.
 * Conditional styles go through exhaustive `switch` helpers (`answerClass`, `answerKeyClass` in `app/ui.ts`), so a new state is a compile error.
 * Conflicting utilities are never combined in one string (`BTN_GHOST` vs `BTN_SOLID`), because Tailwind decides precedence, not class order.
 * Authored lesson HTML (`innerHTML`) cannot carry per-element utilities: it sits inside `.rich`, a small `@layer components`
@@ -48,7 +48,7 @@ Solid never touches three.js and three.js never touches Solid: `Figure.tsx` crea
 ## Animation playback
 Each scene plays **once** (no looping) and ends on its final frame. While it is playing, page scrolling is locked
 (`overflow-hidden` on `<html>`, see `app/scrollLock.ts`) and a bar under the figure shows progress. Trying to scroll anyway
-nudges the lesson like a rubber band (`rubberBandOffset`, damped and capped), it springs back, and a red "تخطَّ الحركة"
+nudges the lesson like a rubber band (`rubberBandOffset`, damped and capped), it springs back, and a red “Skip animation”
 button appears: it jumps to the final frame (after which the section checkpoint appears).
 Click pauses / resumes (a paused animation unlocks scrolling); once finished, click or the "↻" button replays it. Scenes with
 sliders are interactive and never lock; scenes you have already watched show their final frame when you scroll back;
@@ -59,7 +59,7 @@ sliders are interactive and never lock; scenes you have already watched show the
 A section can end with a checkpoint, authored in `lesson.md` as `<!-- check: question -->` followed by a
 question, 3+ task-list answers (exactly one `- [x]`) and a `> [!NOTE]` explanation. The loop is:
 1. the animation plays (page locked, as above);
-2. when it finishes, a green **«فهمت، أظهر السؤال»** button appears under the section text;
+2. when it finishes, a green **“Got it, show the question”** button appears under the section text;
 3. clicking it swaps the button for the question and hides the section text (so it cannot be answered by copying it);
 4. a correct answer marks the section ✓, unlocks scrolling and moves to the next section;
    a wrong answer keeps the card up with the explanation and two ways forward: replay the animation, or
@@ -89,15 +89,15 @@ build time by `scripts/compile-content.ts` (marked + MathJax, devDependencies) i
 `bun run dev` serves), and `bun run check` fails if `compiled.ts` is stale. `bun run content:diff`
 regenerates in memory and prints a per-chapter review summary instead of the raw generated diff.
 A structural mistake fails the
-compile with a message naming the file and section. `{{term}}` / `{{term|inflected Arabic}}` is expanded
-everywhere (keys live in `core/terms.ts`).
+compile with a message naming the file and section. `{{term}}` / `{{term|alias}}` is expanded
+everywhere (keys live in `core/terms.ts`; there is one English term per key).
 
 **`lesson.md`** — `#` chapter title, the preamble is the chapter summary, then one `##` section per block.
 The first line of a section is its scene directive:
 ```md
-## المتجه كسهم
+## A vector as an arrow
 <!-- scene: physics -->
-<!-- scene-alt: سهم يطول ويقصر بينما يتغير عدد مكتوب تحته -->
+<!-- scene-alt: An arrow that grows and shrinks while a number under it changes -->
 
 Prose in markdown, math in LaTeX: $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
 
@@ -113,15 +113,15 @@ for screen readers; without it the section title and the scene title are used. I
 **`quiz.md`** — an optional `<!-- threshold: 0.7 -->` line (default 0.7), then one `##` per question:
 the heading is the question, task-list items are the answers (exactly one `- [x]`), and the explanation is
 a `> [!NOTE]` blockquote after them. Add `<!-- type: boolean -->` under the heading for a true/false
-question (answers must be `صحيح` then `خطأ`):
+question (answers must be `True` then `False`):
 ```md
-## ما مجموع $\begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 3 \\ -1 \end{pmatrix}$؟
+## What is $\begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 3 \\ -1 \end{pmatrix}$?
 
 - [x] $\begin{pmatrix} 4 \\ 1 \end{pmatrix}$
 - [ ] $\begin{pmatrix} 4 \\ 3 \end{pmatrix}$
 
 > [!NOTE]
-> نجمع كل مركبة مع نظيرتها.
+> Add each component to its matching component.
 ```
 
 **`glossary.md`** — one `## {{term}}` heading per entry, the definition is the body (markdown).
@@ -130,7 +130,7 @@ question (answers must be `صحيح` then `خطأ`):
 inline, `$$…$$` or a ```` ```math ```` fence for display. Matrices use
 `\begin{pmatrix} a & b \\ c & d \end{pmatrix}` and rows must all have the same number of cells; inline code
 is for literal text only. Textbook macros (`\R`, `\N`, `\span`, `\rank`, `\proj`…) are predefined, and
-`\newcommand` works. Arabic must stay outside math (prose), and any TeX error fails the compile.
+`\newcommand` works. Natural-language prose stays outside math, and any TeX error fails the compile.
 
 ## Adding a chapter
 1. `src/content/chNN/scenes/*.ts` with `defineScene({ id: 'chNN/name', … })`.

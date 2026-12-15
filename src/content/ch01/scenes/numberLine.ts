@@ -12,7 +12,7 @@ const WALK_Y = 0.7;
 const SUM_Y = 1.7;
 
 export default defineScene({
-  id: 'ch01/numberLine', title: 'المتجه كإزاحة · Displacement', duration: 9, camera: '2d',
+  id: 'ch01/numberLine', title: 'Displacement', duration: 9, camera: '2d',
   draw(g, { t }) {
     drawInfiniteLine(g, [0, 0, 0], [1, 0, 0], COL.text, { thickness: 1.5, alpha: 0.7 });
     drawSegments(g, TICK_SEGMENTS, COL.muted, { alpha: 0.6 });

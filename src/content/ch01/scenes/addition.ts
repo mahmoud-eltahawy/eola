@@ -8,7 +8,7 @@ const V = [3, -1] as const;
 const SUM = [U[0] + V[0], U[1] + V[1]] as const;
 
 export default defineScene({
-  id: 'ch01/addition', title: 'جمع المتجهات · Vector addition', duration: 11, camera: '2d',
+  id: 'ch01/addition', title: 'Vector addition', duration: 11, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.55 });
     const up = easeOutCubic(progress(t, 0, 1.1));

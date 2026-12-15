@@ -83,7 +83,7 @@ export function Lesson(props: LessonProps): JSX.Element {
 
       <Show when={props.chapter.glossary.length > 0}>
         <details class="mt-[4vh] rounded-xl border border-line bg-white/3 px-5 py-3.5" open>
-          <summary class="cursor-pointer font-semibold text-accent">مصطلحات الفصل</summary>
+          <summary class="cursor-pointer font-semibold text-accent">Chapter glossary</summary>
           <dl>
             <For each={props.chapter.glossary}>
               {(g) => (<><dt class="mt-2.5 font-semibold text-white" innerHTML={termHtml(g[0])} /><dd class="rich m-0 text-[15px]" innerHTML={g[1]} /></>)}
@@ -93,9 +93,9 @@ export function Lesson(props: LessonProps): JSX.Element {
       </Show>
 
       <footer class="flex flex-wrap gap-3 py-[6vh]">
-        <button data-quiz-trigger class={`${BTN_BASE} ${BTN_SOLID}`} onClick={() => { props.onQuiz(); }}>اختبر فهمك</button>
-        <Show when={nextEntry()}>{(n) => <a class={`${BTN_BASE} ${BTN_GHOST}`} href={`?chapter=${n().id}`}>الفصل التالي ←</a>}</Show>
-        <a class={`${BTN_BASE} ${BTN_GHOST}`} href="?overview=1">كل الفصول</a>
+        <button data-quiz-trigger class={`${BTN_BASE} ${BTN_SOLID}`} onClick={() => { props.onQuiz(); }}>Test your understanding</button>
+        <Show when={nextEntry()}>{(n) => <a class={`${BTN_BASE} ${BTN_GHOST}`} href={`?chapter=${n().id}`}>Next chapter →</a>}</Show>
+        <a class={`${BTN_BASE} ${BTN_GHOST}`} href="?overview=1">All chapters</a>
       </footer>
     </article>
   );

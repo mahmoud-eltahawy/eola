@@ -19,7 +19,7 @@ function scalarAt(t: number): number {
 }
 
 export default defineScene({
-  id: 'ch01/scaling', title: 'ضرب متجه في عدد حقيقي · Scalar multiplication', duration: 12, camera: '2d',
+  id: 'ch01/scaling', title: 'Scalar multiplication', duration: 12, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.55 });
     drawVector3(g, [0, 0], BASE, COL.v);

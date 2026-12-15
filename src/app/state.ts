@@ -84,7 +84,7 @@ export const rememberQuiz = (chapter: string, best: QuizBest): void => {
   update((p) => withQuiz(p, chapter, best));
 };
 
-/** Wipe every stored trace of progress (the «إعادة الضبط» action). */
+/** Wipe every stored trace of progress (the “Reset” action). */
 export const resetAll = (): void => {
   current = resetProgress(storage);
   setProgress(current);

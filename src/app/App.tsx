@@ -30,7 +30,7 @@ const FIGURE_SHELL = 'sticky top-[var(--topbar-h,52px)] z-[5] -mx-1 h-[40dvh] se
 function FigureSkeleton(): JSX.Element {
   return (
     <section class={FIGURE_SHELL}>
-      <div class="flex h-full items-center justify-center rounded-[14px] border border-line text-sm text-muted">جارٍ تجهيز اللوحة…</div>
+      <div class="flex h-full items-center justify-center rounded-[14px] border border-line text-sm text-muted">Preparing the figure…</div>
     </section>
   );
 }
@@ -40,10 +40,10 @@ function FigureFallback(props: { readonly error: string; readonly onRetry: () =>
   return (
     <section class={FIGURE_SHELL}>
       <div class="flex h-full flex-col items-center justify-center gap-3 rounded-[14px] border border-line p-4 text-center">
-        <p class="text-sm font-semibold text-fg">تعذّر تحميل اللوحة التفاعلية</p>
+        <p class="text-sm font-semibold text-fg">The interactive figure could not load</p>
         <p class="max-w-100 text-xs text-muted">{props.error}</p>
-        <button class={`${BTN_BASE} ${BTN_GHOST}`} onClick={() => { props.onRetry(); }}>إعادة المحاولة</button>
-        <p class="text-xs text-muted">يمكنك متابعة الدرس من النص أدناه.</p>
+        <button class={`${BTN_BASE} ${BTN_GHOST}`} onClick={() => { props.onRetry(); }}>Retry</button>
+        <p class="text-xs text-muted">You can keep reading the lesson text below.</p>
       </div>
     </section>
   );
@@ -124,7 +124,7 @@ const messageOf = (e: unknown): string => (e instanceof Error ? e.message : Stri
 const Failure = (props: { readonly message: string; readonly onRetry: () => void }): JSX.Element => (
   <div class="flex flex-col items-center gap-4 py-[8vh] text-center">
     <p class="max-w-120 text-muted">{props.message}</p>
-    <button class={`${BTN_BASE} ${BTN_GHOST}`} onClick={() => { props.onRetry(); }}>إعادة المحاولة</button>
+    <button class={`${BTN_BASE} ${BTN_GHOST}`} onClick={() => { props.onRetry(); }}>Retry</button>
   </div>
 );
 
@@ -144,7 +144,7 @@ export function App(): JSX.Element {
   return (
     <>
       <TopBar current={id.ok ? id.value : undefined} />
-      <Loading fallback={<Message text="جارٍ التحميل…" />}>
+      <Loading fallback={<Message text="Loading…" />}>
         {(() => {
           const r = loaded();
           if (!r.ok) return <Failure message={r.error} onRetry={() => { setAttempt((n) => n + 1); }} />;

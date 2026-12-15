@@ -14,22 +14,22 @@ export interface CurriculumEntry {
 
 /** The whole course. `ready: false` entries have no content yet. */
 export const CURRICULUM: readonly CurriculumEntry[] = [
-  { id: 'ch01', title: 'المتجهات', ready: true, sections: 8, summary: 'المتجه سهم وقائمة وقاعدة: جمع وضرب تصلح في كل سياق.' },
-  { id: 'ch02', title: 'التركيبات الخطية والأساس', ready: true, sections: 5, summary: 'بناء المتجهات من غيرها: التركيبات الخطية والمدى والاستقلال والأساس.' },
-  { id: 'ch03', title: 'المصفوفات والتحويلات', ready: true, sections: 6, summary: 'المصفوفة تحويل: أعمدتها صور الأساس، والتركيب ضرب، والمحدد تغيّر المساحة.' },
-  { id: 'ch04', title: 'المعادلات والمصفوفة العكسية', ready: true, sections: 7, summary: 'حل الأنظمة هندسيًا: تقاطع ومعكوس وفضاء أعمدة وفضاء عدم ورتبة.' },
-  { id: 'ch05', title: 'الضرب القياسي والاتجاهي', ready: true, sections: 6, summary: 'الضرب القياسي يقيس الإسقاط والزاوية، والاتجاهي يعطي عموديًا ومساحة.' },
-  { id: 'ch06', title: 'القيم والمتجهات الذاتية', ready: true, sections: 5, summary: 'اتجاهات تبقى على استقامتها تحت التحويل، ومعامل التمدد الذي يلازمها.' },
-  { id: 'ch07', title: 'الفضاءات المجردة وSVD', ready: true, sections: 6, summary: 'من الفضاء المجرد إلى تحليل القيم المفردة: ما تفعله المصفوفة حقًا.' },
-  { id: 'ch08', title: 'المصفوفات غير المربعة', ready: true, sections: 4, summary: 'من المستوى إلى الفضاء الثلاثي والعكس: البعد لا يتساوى دائمًا.' },
-  { id: 'ch09', title: 'قاعدة كرامر', ready: true, sections: 3, summary: 'حل النظام من المحددات: كل مجهول نسبة مساحتين.' },
-  { id: 'ch10', title: 'تغيير الأساس', ready: true, sections: 4, summary: 'نفس التحويل بعيون مختلفة: ماذا يعني تغيير الأساس؟' },
-  { id: 'ch11', title: 'التركيب وضرب المصفوفات', ready: true, sections: 4, summary: 'تطبيق تحويل بعد آخر: ترتيب الضرب ولماذا هو مهم.' },
-  { id: 'ch12', title: 'التحويلات في الفضاء الثلاثي', ready: true, sections: 3, summary: 'الدوران والحجم والمحدد في ثلاثة أبعاد.' },
-  { id: 'ch13', title: 'الازدواجية', ready: true, sections: 3, summary: 'الدوال الخطية كمتجهات: الضرب القياسي كتطبيق على المستوى.' },
-  { id: 'ch14', title: 'تطبيقات: سلاسل ماركوف', ready: true, sections: 3, summary: 'انتقالات متكررة وتوزيع مستقر: أين تستقر السلسلة؟' },
-  { id: 'ch15', title: 'تطبيقات: PCA من SVD', ready: true, sections: 3, summary: 'من SVD إلى تحليل المركبات: المحاور التي تحمل أكبر تباين.' },
-  { id: 'ch16', title: 'حل الأنظمة بالحذف', ready: true, sections: 3, summary: 'الحذف الغاوسي: تبسيط الصفوف حتى يظهر الحل.' },
+  { id: 'ch01', title: 'Vectors', ready: true, sections: 8, summary: 'Arrows, lists and rules: one idea of addition and scaling that works everywhere.' },
+  { id: 'ch02', title: 'Linear Combinations and Basis', ready: false, sections: 5, summary: 'Building vectors from other vectors: span, independence and basis.' },
+  { id: 'ch03', title: 'Matrices and Transformations', ready: false, sections: 6, summary: 'A matrix is a map: its columns are where the basis vectors go; composition is multiplication; the determinant measures area.' },
+  { id: 'ch04', title: 'Equations and the Inverse Matrix', ready: false, sections: 7, summary: 'Solving systems geometrically: intersections, inverses, column space, null space and rank.' },
+  { id: 'ch05', title: 'Dot and Cross Products', ready: false, sections: 6, summary: 'The dot product measures projection and angle; the cross product gives a perpendicular vector and an area.' },
+  { id: 'ch06', title: 'Eigenvalues and Eigenvectors', ready: false, sections: 5, summary: 'Directions that stay on their own line under a map, and the stretch factor that comes with them.' },
+  { id: 'ch07', title: 'Abstract Spaces and SVD', ready: false, sections: 6, summary: 'From abstract vector spaces to the singular value decomposition: what a matrix really does.' },
+  { id: 'ch08', title: 'Non-square Matrices', ready: false, sections: 4, summary: 'From the plane to 3D and back: dimensions do not always match.' },
+  { id: 'ch09', title: "Cramer's Rule", ready: false, sections: 3, summary: 'Solving a system with determinants: each unknown is a ratio of areas.' },
+  { id: 'ch10', title: 'Change of Basis', ready: false, sections: 4, summary: 'The same map seen through different eyes: what changing the basis means.' },
+  { id: 'ch11', title: 'Composition and Matrix Multiplication', ready: false, sections: 4, summary: 'One map after another: why the order of multiplication matters.' },
+  { id: 'ch12', title: 'Transformations in 3D', ready: false, sections: 3, summary: 'Rotation, volume and the determinant in three dimensions.' },
+  { id: 'ch13', title: 'Duality', ready: false, sections: 3, summary: 'Linear functionals as vectors: the dot product as a map on the plane.' },
+  { id: 'ch14', title: 'Applications: Markov Chains', ready: false, sections: 3, summary: 'Repeated transitions and a steady distribution: where does the chain settle?' },
+  { id: 'ch15', title: 'Applications: PCA from SVD', ready: false, sections: 3, summary: 'From SVD to principal components: the axes that carry the most variance.' },
+  { id: 'ch16', title: 'Solving Systems by Elimination', ready: false, sections: 3, summary: 'Gaussian elimination: simplify rows until the solution appears.' },
 ];
 
 /** A chapter chunk exports `build()`: it parses its markdown and returns the assembled chapter. */
@@ -56,6 +56,8 @@ const LOADERS: Readonly<Partial<Record<ChapterId, Loader>>> = {
 };
 
 export async function loadChapter(id: ChapterId): Promise<Result<Chapter, string>> {
+  const entry = CURRICULUM.find((c) => c.id === id);
+  if (entry === undefined || !entry.ready) return err(`Chapter ${id} is not available yet`);
   const loader = LOADERS[id];
   if (loader === undefined) return err(`Chapter ${id} is not available yet`);
   const loaded = await tryAsync(loader);
