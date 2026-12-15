@@ -22,7 +22,7 @@ const cubeSegments = (m: Mat3): Pt[] => {
 
 /** The unit cube's image has volume |det|: the 3D meaning of the determinant. */
 export default defineScene({
-  id: 'ch12/volume', title: 'المحدد حجم · Determinant is volume', duration: 10, camera: '3d',
+  id: 'ch12/volume', title: 'Determinant is volume', duration: 10, camera: '3d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xz', alpha: 0.3, fade: true });
     drawAxes(g, { threeD: true, thickness: 1.5, alpha: 0.4 });

@@ -7,8 +7,8 @@ import { CORNERS, EDGES } from './cube';
 
 /** A 3×3 matrix is a transformation of space: three columns, one per basis vector. */
 export default defineScene({
-  id: 'ch12/mat3d', title: 'المصفوفة 3×3 · A 3D matrix', duration: 10, camera: '3d',
-  controls: [control('s', 'قص', 0, -1, 1, 0.5), control('h', 'تمدد z', 1, 0, 2, 0.5)],
+  id: 'ch12/mat3d', title: 'A 3D matrix', duration: 10, camera: '3d',
+  controls: [control('s', 'Shear', 0, -1, 1, 0.5), control('h', 'z stretch', 1, 0, 2, 0.5)],
   draw(g, { params: { s, h } }) {
     drawGrid(g, { plane: 'xz', alpha: 0.3, fade: true });
     drawAxes(g, { threeD: true, thickness: 1.5, alpha: 0.5 });

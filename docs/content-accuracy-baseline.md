@@ -20,6 +20,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch09 · Cramer's Rule | 3 | 3 | 6 | 12 | 0 |
 | ch10 · Change of Basis | 4 | 4 | 5 | 12 | 0 |
 | ch11 · Composition and Matrix Multiplication | 4 | 4 | 6 | 10 | 0 |
+| ch12 · Transformations in 3D | 3 | 3 | 6 | 4 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -1348,3 +1349,86 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{inverse}}: The undoing map: $M^{-1}M = I$.
 - [ ] {{row}}: A horizontal line of a matrix: row $i$ describes the fate of output slot $i$.
 - [ ] {{column}}: A vertical line: column $j$ is the image of basis vector $j$.
+
+## ch12 · Transformations in 3D
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `mat3d`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `volume`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `rotation`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: The 3×3 matrix · scene ch12/mat3d
+
+- [ ] line 5: `3\times 3`
+
+#### Section 2: The determinant is volume · scene ch12/volume
+
+- No numeric claims.
+
+#### Section 3: Rotation in space · scene ch12/rotation
+
+- [ ] line 3: `\begin{pmatrix}
+\cos\theta & -\sin\theta & 0 \\
+\sin\theta & \cos\theta & 0 \\
+0 & 0 & 1
+\end{pmatrix}`
+- [ ] line 14: `3\times 3`
+- [ ] line 22: `-1`
+
+### Checkpoints
+
+- [ ] Section 1 (The 3×3 matrix):
+  Question: A $3\times 3$ matrix takes a vector from where and gives it where?
+    Answers: ✓ From space to the same space | · From the plane to space | · From space to the plane | · From the plane to the plane
+    Explanation: Three inputs and three outputs.
+- [ ] Section 2 (The determinant is volume):
+  Question: The determinant of a map is zero: what does that mean?
+    Answers: ✓ Space collapsed onto a plane, a line or a point | · The map does nothing | · Volume doubled | · The map is a rotation
+    Explanation: Volume zero: the image has no dimension left.
+- [ ] Section 3 (Rotation in space):
+  Question: What is the determinant of a rotation matrix?
+    Answers: ✓ 1 | · 0 | · It depends on the angle | · $-1$
+    Explanation: A rotation preserves volume and does not flip orientation.
+
+### Quiz keys
+
+- [ ] Question 1:
+  How many columns does a $3\times 3$ matrix have?
+    Answers: · 1 | · 2 | ✓ 3 | · 9
+    Explanation: One column per input slot, and there are three slots.
+- [ ] Question 2:
+  What is the determinant of $\begin{pmatrix} 2 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 4 \end{pmatrix}$?
+    Answers: · 6 | · 9 | ✓ 24 | · 1
+    Explanation: For a diagonal matrix it is the product of the diagonal: $2\cdot 3\cdot 4 = 24$, so volume is multiplied by 24.
+- [ ] Question 3:
+  Where does $\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$ go under the matrix $M$?
+    Answers: ✓ To the first column | · To the second column | · To the third column | · To the zero vector
+    Explanation: Column $j$ is the image of slot $j$, and the first slot is $\hat{\imath}$.
+- [ ] Question 4:
+  What is the determinant of a rotation matrix?
+    Answers: · 0 | ✓ 1 | · $-1$ | · It depends on the angle
+    Explanation: A rotation preserves volume and does not flip orientation.
+- [ ] Question 5:
+  What is the $3\times 3$ identity matrix?
+    Answers: · The zero matrix | ✓ $\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$ | · A rotation matrix | · There is none
+    Explanation: Every column is the corresponding basis vector: nothing moves.
+- [ ] Question 6:
+  What does a negative determinant mean?
+    Answers: · Zero volume | · There is no map | ✓ Orientation flipped (like a mirror), with a volume change | · Always a rotation
+    Explanation: The absolute value is the volume; the sign is the orientation.
+
+### Terms
+
+- [ ] {{matrix}}: An array whose columns are the images of the basis vectors.
+- [ ] {{determinant}}: In 3D: the signed volume-change factor. Zero means collapse onto a plane or a line.
+- [ ] {{basisVectors}}: $\hat{\imath}, \hat{\jmath}$ (and $\hat{k}$ in 3D): the standard basis vectors.
+- [ ] {{column}}: Column $j$: the image of basis vector number $j$.
+- [ ] {{linTransform}}: A function preserving addition and scalar multiplication; geometrically, a motion of space.
+- [ ] {{rotationMatrix}}: A matrix that rotates space about an axis; its determinant is 1 and it preserves lengths and angles.

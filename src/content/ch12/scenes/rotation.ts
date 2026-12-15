@@ -7,8 +7,8 @@ import { CORNERS, EDGES } from './cube';
 
 /** A rotation is a 3×3 matrix with determinant 1: it turns space without changing volume. */
 export default defineScene({
-  id: 'ch12/rotation', title: 'الدوران في الفضاء · Rotating space', duration: 10, camera: '3d',
-  controls: [control('deg', 'زاوية', 30, -180, 180, 15)],
+  id: 'ch12/rotation', title: 'Rotating space', duration: 10, camera: '3d',
+  controls: [control('deg', 'Angle', 30, -180, 180, 15)],
   draw(g, { params: { deg } }) {
     drawGrid(g, { plane: 'xz', alpha: 0.3, fade: true });
     drawAxes(g, { threeD: true, thickness: 1.5, alpha: 0.5 });

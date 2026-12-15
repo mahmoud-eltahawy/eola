@@ -1,59 +1,59 @@
-# التحويلات في الفضاء الثلاثي
+# Transformations in 3D
 
-عشنا في المستوى طويلًا. الآن نضيف المحور الثالث: كل ما تعلّمناه يعمل كما هو، لكن المصفوفة تصير $3\times 3$، والمحدد يقيس الحجم لا المساحة.
+We have lived in the plane for a long time. Now add the third axis: everything we learned still works, but the matrix becomes $3\times 3$ and the determinant measures volume instead of area.
 
-- ترى الأعمدة الثلاثة كصور متجهات الأساس.
-- تفهم المحدد كعامل تغيّر الحجم.
-- تتعرف على مصفوفات الدوران.
+- See the three columns as the images of the basis vectors.
+- Understand the determinant as a volume-change factor.
+- Recognize rotation matrices.
 
-## المصفوفة 3×3
+## The 3×3 matrix
 <!-- scene: mat3d -->
-<!-- scene-alt: فضاء ثلاثي الأبعاد بمحاور وشبكة، ومكعب وحدة مشوّه بمنزلقين: أحدهما يحدث قصًا والآخر يمدد المحور z. تظهر الحواف الثلاثة من الأصل كأعمدة المصفوفة مع تسمياتها. -->
+<!-- scene-alt: A 3D space with axes and a grid, and a unit cube deformed by two sliders: one shears and the other stretches the z axis. The three edges from the origin appear as the columns of the matrix, with labels. -->
 
-ثلاثة أعمدة، كل منها متجه في الفضاء: صورة $\hat{\imath}$ و$\hat{\jmath}$ و$\hat{k}$. حرّك المنزلقين: المكعب يتشوه، والأعمدة هي الحواف الخارجة من الأصل.
+Three columns, each a vector in space: the images of $\hat{\imath}$, $\hat{\jmath}$ and $\hat{k}$. Move the sliders: the cube deforms, and the columns are the edges leaving the origin.
 
 > [!TIP]
-> لا شيء جديد: العمود $j$ هو دائمًا أين تذهب الخانة $j$. الفضاء ثلاثي، فثلاثة أعمدة.
+> Nothing is new: column $j$ is always where slot $j$ goes. The space is three-dimensional, so there are three columns.
 
 <!-- check: question -->
-مصفوفة 3×3 تأخذ متجهًا من أين وتعطيه أين؟
+A $3\times 3$ matrix takes a vector from where and gives it where?
 
-- [x] من الفضاء إلى الفضاء نفسه
-- [ ] من المستوى إلى الفضاء
-- [ ] من الفضاء إلى المستوى
-- [ ] من المستوى إلى المستوى
+- [x] From space to the same space
+- [ ] From the plane to space
+- [ ] From space to the plane
+- [ ] From the plane to the plane
 
 > [!NOTE]
-> ثلاثة مدخلات وثلاثة مخرجات.
+> Three inputs and three outputs.
 
 > [!TIP]
-> الخانات الثلاث في المدخل والمخرج معًا؛ لا تعتمد على مصفوفات الفصل السابق غير المربعة.
+> Both the input and the output have three entries; do not rely on the non-square matrices from the previous chapter.
 
-## المحدد حجم
+## The determinant is volume
 <!-- scene: volume -->
-<!-- scene-alt: فضاء ثلاثي الأبعاد فيه مكعب وحدة باهت ونسخة منه تتحول تدريجيًا بمصفوفة. تظهر أعمدة المصفوفة وقيمة المحدد المطلقة التي تمثل حجم الصورة. -->
+<!-- scene-alt: A 3D space with a faint unit cube and a copy of it gradually transformed by a matrix. The matrix columns appear together with the absolute determinant, which is the volume of the image. -->
 
-مكعب الوحدة حجمه 1، وحجم صورته يساوي $|\det|$. الصفر يعني انهيارًا على مستوى أو خط أو نقطة، والسالب يعني انقلاب الاتجاه (كالمرآة).
+The unit cube has volume 1, and the volume of its image is $|\det|$. Zero means collapse onto a plane, a line or a point; a negative value means orientation flipped (like a mirror).
 
 <!-- check: question -->
-محدد التحويل يساوي صفرًا: ماذا يعني ذلك؟
+The determinant of a map is zero: what does that mean?
 
-- [x] انهار الفضاء على مستوى أو خط أو نقطة
-- [ ] التحويل لا يفعل شيئًا
-- [ ] الحجم تضاعف
-- [ ] التحويل دوران
+- [x] Space collapsed onto a plane, a line or a point
+- [ ] The map does nothing
+- [ ] Volume doubled
+- [ ] The map is a rotation
 
 > [!NOTE]
-> الحجم صفر: لا بُعد في الصورة.
+> Volume zero: the image has no dimension left.
 
 > [!TIP]
-> المحدد يقيس الحجم؛ إذا كان الحجم صفرًا فقد ضاع بُعد واحد على الأقل، لكن الشكل قد يبقى مسطحًا لا نقطة.
+> The determinant measures volume; zero volume means at least one dimension was lost, though the shape may be a flat plane rather than a point.
 
-## الدوران في الفضاء
+## Rotation in space
 <!-- scene: rotation -->
-<!-- scene-alt: فضاء ثلاثي الأبعاد بمحاور وشبكة، ومكعب يدور حول المحور z بزاوية يحددها منزلق. تظهر أعمدة المصفوفة الدورانية وقيمة الزاوية. -->
+<!-- scene-alt: A 3D space with axes and a grid, and a cube rotating about the z axis by an angle set by a slider. The columns of the rotation matrix and the angle value appear. -->
 
-مصفوفة الدوران حول المحور z:
+The rotation matrix about the z axis:
 
 $$
 \begin{pmatrix}
@@ -63,21 +63,24 @@ $$
 \end{pmatrix}
 $$
 
-المحدد 1 لأن الحجم لا يتغير. جرّب الزاوية، واسحب الشكل لتدويره بنفسك.
+Its determinant is 1 because volume does not change. Try the angle, and drag the figure to rotate it yourself.
+
+> [!WARNING]
+> Common misconception: a $3\times 3$ determinant is not an area. In 2D the determinant measured area; in 3D it measures signed volume.
 
 > [!THINK]
-> فكّر: ما محدد مصفوفة تنقل الفضاء كله إلى مستوى؟
+> What is the determinant of a map that sends all of space onto one plane?
 
 <!-- check: question -->
-ما محدد مصفوفة الدوران؟
+What is the determinant of a rotation matrix?
 
 - [x] 1
 - [ ] 0
-- [ ] يعتمد على الزاوية
+- [ ] It depends on the angle
 - [ ] $-1$
 
 > [!NOTE]
-> الدوران يحفظ الحجم ولا يقلب الاتجاه.
+> A rotation preserves volume and does not flip orientation.
 
 > [!TIP]
-> الدوران يحافظ على المسافات والحجم، ولا يعكس شيئًا؛ الزاوية تغيّر الاتجاه فقط.
+> Rotation keeps distances and volume and reflects nothing; the angle only changes the orientation.

@@ -1,23 +1,23 @@
 ## {{matrix}}
 
-جدول أعمته صور متجهات الأساس.
+An array whose columns are the images of the basis vectors.
 
 ## {{determinant}}
 
-في 3D: عامل تغيّر الحجم بإشارة. صفره انهيار على مستوى أو خط.
+In 3D: the signed volume-change factor. Zero means collapse onto a plane or a line.
 
 ## {{basisVectors}}
 
-$\hat{\imath}, \hat{\jmath}$ (و$\hat{k}$ في الفضاء): متجهات الأساس القياسية.
+$\hat{\imath}, \hat{\jmath}$ (and $\hat{k}$ in 3D): the standard basis vectors.
 
 ## {{column}}
 
-العمود $j$: صورة متجه الأساس رقم $j$.
+Column $j$: the image of basis vector number $j$.
 
 ## {{linTransform}}
 
-دالة تحفظ الجمع والضرب في عدد؛ هندسيًا حركة للفضاء.
+A function preserving addition and scalar multiplication; geometrically, a motion of space.
 
 ## {{rotationMatrix}}
 
-مصفوفة تدور الفضاء حول محور؛ محددها 1 وتحفظ الأطوال والزوايا.
+A matrix that rotates space about an axis; its determinant is 1 and it preserves lengths and angles.

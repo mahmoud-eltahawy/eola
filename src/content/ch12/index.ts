@@ -12,5 +12,5 @@ const SCENES: Readonly<Record<string, Scene>> = { mat3d, volume, rotation };
 
 /** The chapter chunk's entry point: bind the compiled markdown to its scenes. */
 export default function chapter(): Result<Chapter, string> {
-  return bindChapter(compiled, 'الفصل الثاني عشر', SCENES);
+  return bindChapter(compiled, 'Chapter 12', SCENES);
 }

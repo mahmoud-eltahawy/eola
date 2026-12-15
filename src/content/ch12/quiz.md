@@ -1,6 +1,6 @@
 <!-- threshold: 0.7 -->
 
-## كم عمودًا لمصفوفة $3\times 3$؟
+## How many columns does a $3\times 3$ matrix have?
 
 - [ ] 1
 - [ ] 2
@@ -8,9 +8,9 @@
 - [ ] 9
 
 > [!NOTE]
-> عمود لكل خانة من الخانات الثلاث.
+> One column per input slot, and there are three slots.
 
-## ما محدد $\begin{pmatrix} 2 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 4 \end{pmatrix}$؟
+## What is the determinant of $\begin{pmatrix} 2 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 4 \end{pmatrix}$?
 
 - [ ] 6
 - [ ] 9
@@ -18,44 +18,44 @@
 - [ ] 1
 
 > [!NOTE]
-> لمصفوفة قطرية: حاصل ضرب القطر $2\cdot 3\cdot 4 = 24$، أي الحجم تضاعف 24 مرة.
+> For a diagonal matrix it is the product of the diagonal: $2\cdot 3\cdot 4 = 24$, so volume is multiplied by 24.
 
-## أين يذهب المتجه $\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$ تحت المصفوفة $M$؟
+## Where does $\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}$ go under the matrix $M$?
 
-- [x] إلى العمود الأول
-- [ ] إلى العمود الثاني
-- [ ] إلى العمود الثالث
-- [ ] إلى المتجه الصفري
+- [x] To the first column
+- [ ] To the second column
+- [ ] To the third column
+- [ ] To the zero vector
 
 > [!NOTE]
-> العمود $j$ هو صورة الخانة $j$، والخانة الأولى هي $\hat{\imath}$.
+> Column $j$ is the image of slot $j$, and the first slot is $\hat{\imath}$.
 
-## محدد مصفوفة الدوران؟
+## What is the determinant of a rotation matrix?
 
 - [ ] 0
 - [x] 1
 - [ ] $-1$
-- [ ] يعتمد على الزاوية
+- [ ] It depends on the angle
 
 > [!NOTE]
-> الدوران يحفظ الحجم، ولا يقلب الاتجاه.
+> A rotation preserves volume and does not flip orientation.
 
-## المصفوفة المحايدة $3\times 3$ هي؟
+## What is the $3\times 3$ identity matrix?
 
-- [ ] مصفوفة الأصفار
+- [ ] The zero matrix
 - [x] $\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$
-- [ ] مصفوفة الدوران
-- [ ] لا توجد
+- [ ] A rotation matrix
+- [ ] There is none
 
 > [!NOTE]
-> كل عمود هو متجه الأساس نفسه: لا حركة.
+> Every column is the corresponding basis vector: nothing moves.
 
-## محدد سالب يعني؟
+## What does a negative determinant mean?
 
-- [ ] الحجم صفر
-- [ ] لا يوجد تحويل
-- [x] انقلاب الاتجاه (كالمرآة) مع تغيّر الحجم
-- [ ] الدوران دائمًا
+- [ ] Zero volume
+- [ ] There is no map
+- [x] Orientation flipped (like a mirror), with a volume change
+- [ ] Always a rotation
 
 > [!NOTE]
-> القيمة المطلقة حجم، والإشارة اتجاه.
+> The absolute value is the volume; the sign is the orientation.
