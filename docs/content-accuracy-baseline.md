@@ -29,6 +29,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch18 · Projection and the Camera | 4 | 4 | 6 | 31 | 0 |
 | ch19 · Barycentric Coordinates and Interpolation | 4 | 4 | 6 | 23 | 0 |
 | ch20 · Normals, Orthogonality and the Normal Matrix | 4 | 4 | 6 | 26 | 0 |
+| ch21 · Rotations, Complex Numbers and Quaternions | 4 | 4 | 6 | 15 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -2255,3 +2256,105 @@ e_2 = \frac{v_2 - (v_2 \cdot e_1)e_1}{\lVert v_2 - (v_2 \cdot e_1)e_1 \rVert}.`
 - [ ] {{normal}}: A vector perpendicular to a surface or line; in 3D, perpendicular to a plane.
 - [ ] {{normalMatrix}}: The matrix $(M^{-1})^T$ that transforms normals correctly when geometry is transformed by $M$.
 - [ ] {{orthonormal}}: A basis whose vectors are perpendicular and of length 1.
+
+## ch21 · Rotations, Complex Numbers and Quaternions
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `complex`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `rotmat`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `quat`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `slerp`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Complex numbers are rotations · scene ch21/complex
+
+- [ ] line 14: `a^2 + b^2 = 1`
+- [ ] line 16: `90^\circ`
+- [ ] line 17: `180^\circ`
+- [ ] line 18: `45^\circ`
+- [ ] line 19: `0^\circ`
+- [ ] line 20: `i = \cos 90^\circ + i\sin 90^\circ`
+
+#### Section 2: Rotation matrices · scene ch21/rotmat
+
+- [ ] line 11: `R(\theta)^{-1} = R(-\theta) = R(\theta)^T`
+- [ ] line 13: `1`
+- [ ] line 14: `0`
+- [ ] line 15: `-1`
+
+#### Section 3: Quaternions · scene ch21/quat
+
+- [ ] line 3: `q = w + xi + yj + zk,
+\qquad
+i^2 = j^2 = k^2 = ijk = -1.`
+- [ ] line 11: `q = \cos\frac{\theta}{2} + \sin\frac{\theta}{2}\,\hat{k}.`
+- [ ] line 15: `v' = q\,v\,q^{-1}`
+- [ ] line 21: `q\,v\,q^{-1}`
+
+#### Section 4: SLERP · scene ch21/slerp
+
+- [ ] line 5: `q(t) = \frac{\sin((1-t)\Omega)}{\sin\Omega}\,q_0
+       + \frac{\sin(t\Omega)}{\sin\Omega}\,q_1,`
+
+### Checkpoints
+
+- [ ] Section 1 (Complex numbers are rotations):
+  Question: Multiplying by $i$ rotates the plane by how much?
+    Answers: ✓ $90^\circ$ | · $180^\circ$ | · $45^\circ$ | · $0^\circ$
+    Explanation: $i = \cos 90^\circ + i\sin 90^\circ$, so it is a quarter turn.
+- [ ] Section 2 (Rotation matrices):
+  Question: What is the determinant of a rotation matrix?
+    Answers: ✓ $1$ | · $0$ | · $-1$ | · It depends on the angle
+    Explanation: Rotation preserves area and volume and does not flip orientation.
+- [ ] Section 3 (Quaternions):
+  Question: What rotation do $q$ and $-q$ represent?
+    Answers: ✓ The same rotation | · Opposite rotations | · No rotation | · It depends on the axis
+    Explanation: Both give the same $q\,v\,q^{-1}$, because the two minus signs cancel.
+- [ ] Section 4 (SLERP):
+  Question: What do you get if you average two rotation matrices entry by entry?
+    Answers: ✓ Generally a matrix that is not a rotation | · Always a rotation | · Always the identity | · Always a reflection
+    Explanation: Averaging entries does not preserve orthonormality or determinant 1, so the result leaves the rotation group.
+
+### Quiz keys
+
+- [ ] Question 1:
+  Multiplying by $i$ rotates the plane by…
+    Answers: · $180^\circ$ | · $45^\circ$ | ✓ $90^\circ$ | · $0^\circ$
+    Explanation: $i = \cos 90^\circ + i\sin 90^\circ$: a quarter turn.
+- [ ] Question 2:
+  What is the determinant of a rotation matrix?
+    Answers: · 0 | ✓ 1 | · $-1$ | · It depends on the angle
+    Explanation: Rotation preserves area and orientation.
+- [ ] Question 3:
+  What does a unit quaternion represent?
+    Answers: · A translation | · A scale | ✓ A rotation | · A projection
+    Explanation: Unit quaternions encode axis–angle rotations; the double cover maps both $q$ and $-q$ to the same rotation.
+- [ ] Question 4:
+  What do $q$ and $-q$ represent?
+    Answers: · Opposite rotations | ✓ The same rotation | · No rotation | · Different axes always
+    Explanation: The signs cancel in $q\,v\,q^{-1}$.
+- [ ] Question 5:
+  Why use SLERP instead of a plain lerp for quaternions?
+    Answers: · It is faster | ✓ It stays on the unit sphere and moves at constant angular speed | · It avoids complex numbers | · It produces a matrix
+    Explanation: Lerp cuts through the sphere; SLERP follows the arc.
+- [ ] Question 6:
+  Averaging two rotation matrices entry by entry generally gives…
+    Answers: · Always a rotation | · The identity | · A reflection | ✓ A matrix that is not a rotation
+    Explanation: The average does not preserve orthonormality or determinant 1.
+
+### Terms
+
+- [ ] {{rotationMatrix}}: A matrix that rotates space about an axis: orthonormal columns and determinant 1.
+- [ ] {{complexNumber}}: A number $x + iy$ with $i^2 = -1$; unit complex numbers represent 2D rotations.
+- [ ] {{quaternion}}: An element $w + xi + yj + zk$ with $i^2 = j^2 = k^2 = ijk = -1$; unit quaternions represent 3D rotations.
+- [ ] {{slerp}}: Spherical linear interpolation: interpolating along the shortest arc of the unit sphere, used to blend orientations.
+- [ ] {{eulerAngles}}: Three successive rotations about coordinate axes; simple to read but prone to gimbal lock.
+- [ ] {{gimbalLock}}: The loss of one degree of freedom when two Euler axes align.
+- [ ] {{orthonormal}}: A set of mutually perpendicular unit vectors; the columns of a rotation matrix are orthonormal.
+- [ ] {{determinant}}: The signed volume scaling factor; it is 1 for rotations.
