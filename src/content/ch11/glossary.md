@@ -1,23 +1,23 @@
 ## {{composition}}
 
-تطبيق تحويل بعد آخر: $B \circ A$ يعني $A$ أولًا ثم $B$، ومصفوفته $BA$.
+Applying one map after another: $B \circ A$ means $A$ first, then $B$, and its matrix is $BA$.
 
 ## {{matrix}}
 
-جدول أعمته هي صور متجهات الأساس: تحويل خطي مكتوبًا كأرقام.
+An array whose columns are the images of the basis vectors: a linear map written as numbers.
 
 ## {{identityMatrix}}
 
-$\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$: محايدة في الضرب، لا تحرّك شيئًا.
+$\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$: neutral under multiplication, it moves nothing.
 
 ## {{inverse}}
 
-فك التحويل: $M^{-1}M = I$.
+The undoing map: $M^{-1}M = I$.
 
 ## {{row}}
 
-الصف الأفقي في المصفوفة: العنصر $i$ من المصفوفة يحدد مصير الخانة $i$.
+A horizontal line of a matrix: row $i$ describes the fate of output slot $i$.
 
 ## {{column}}
 
-العمود الرأسي: العمود $j$ هو صورة متجه الأساس $j$.
+A vertical line: column $j$ is the image of basis vector $j$.

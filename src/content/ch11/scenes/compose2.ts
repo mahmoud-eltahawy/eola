@@ -13,7 +13,7 @@ const apply = (m: Mat2, p: Pt): Pt => [m[0] * p[0] + m[1] * p[1], m[2] * p[0] + 
 
 /** Apply A, then B: the result is the single transformation B·A. */
 export default defineScene({
-  id: 'ch11/compose2', title: 'تحويلان وراء بعض · Composition', duration: 10, camera: '2d',
+  id: 'ch11/compose2', title: 'Composition', duration: 10, camera: '2d',
   draw(g, { t }) {
     const k1 = easeInOutCubic(progress(t, 0.5, 2.5));
     const k2 = easeInOutCubic(progress(t, 4.5, 2.5));

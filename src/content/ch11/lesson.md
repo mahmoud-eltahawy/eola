@@ -1,43 +1,43 @@
-# التركيب وضرب المصفوفات
+# Composition and matrix multiplication
 
-كل تحويل جرّبناه حتى الآن كان واحدًا. ماذا لو طبّقنا تحويلين وراء بعض؟ الناتج تحويل واحد، ومصفوفته هي **حاصل الضرب**. هنا نفهم لماذا يبدو ضرب المصفوفات غريبًا: إنه ليس ضربًا عاديًا، بل تركيب حركات.
+Every map so far was one map. What if we apply two in a row? The result is one map, and its matrix is the **product**. This is why matrix multiplication looks strange: it is not ordinary multiplication, it is composing motions.
 
-- ترى أن $BA$ تعني: طبّق $A$ أولًا ثم $B$.
-- تعرف من أين جاء «صف في عمود».
-- ترى أن الترتيب يهم، بينما التجميع لا يهم.
+- See that $BA$ means: apply $A$ first, then $B$.
+- Know where “row times column” comes from.
+- See that order matters while grouping does not.
 
-## تحويلان وراء بعض
+## Two maps in a row
 <!-- scene: compose2 -->
-<!-- scene-alt: مربع وشبكة يتحولان أولًا بدوران A، ثم يُطبق عليهما قص B. تتغير التسمية من A إلى B·A، ويظهر الشكل النهائي بعد التحويلين. -->
+<!-- scene-alt: A square and grid first transformed by rotation A, then sheared by B. The label changes from A to B·A, and the final shape after both maps appears. -->
 
-التحويل الأول $A$ (دوران) ثم الثاني $B$ (قص). الناتج كله تحويل واحد اسمه $BA$: نكتب $B$ أولًا لأننا نقرأ من اليسار، لكن $A$ هو ما يُطبّق أولًا لأنه أقرب إلى المتجه.
+The first map is $A$ (a rotation), then the second is $B$ (a shear). The whole result is one map named $BA$: we write $B$ first because we read left to right, but $A$ is applied first because it is closest to the vector.
 
-تخيّل أنك تلبس جوربًا ثم حذاءً: الترتيب جزء من العملية، والنتيجة ليست «جورب + حذاء» بل عملية مركّبة.
+Imagine putting on a sock and then a shoe: the order is part of the operation, and the result is not “sock + shoe” but one composed action.
 
 <!-- check: question -->
-ماذا تعني $BA$؟
+What does $BA$ mean?
 
-- [x] طبّق $A$ أولًا ثم $B$
-- [ ] طبّق $B$ أولًا ثم $A$
-- [ ] اجمع المصفوفتين
-- [ ] معكوس $A$
+- [x] Apply $A$ first, then $B$
+- [ ] Apply $B$ first, then $A$
+- [ ] Add the two matrices
+- [ ] The inverse of $A$
 
 > [!NOTE]
-> القرب من المتجه: $(BA)v = B(Av)$، فـ$A$ تعمل أولًا.
+> Closeness to the vector: $(BA)v = B(Av)$, so $A$ acts first.
 
 > [!TIP]
-> اقرأ من المتجه إلى الخارج: المتجه يلتقي $A$ أولًا. جرّبها على متجه محدد إن التبس الترتيب.
+> Read outward from the vector: the vector meets $A$ first. Try it on a specific vector if the order is confusing.
 
-## صف في عمود
+## Row meets column
 <!-- scene: matmul -->
-<!-- scene-alt: شاشة تعرض مصفوفتي B وA ثم حاصل ضربهما BA، ويتوالى أسفلها حساب كل عنصر بضرب صف من اليسرى في عمود من اليمنى. -->
+<!-- scene-alt: A screen showing matrices B and A, then their product BA, while each entry is computed below by multiplying a row of the left matrix by a column of the right one. -->
 
-لماذا يُحسب العنصر $(i, j)$ من $BA$ بضرب **الصف $i$ من $B$** في **العمود $j$ من $A$**؟ لأن الصف $i$ من $B$ هو «ما تفعله $B$ بالخانة $i$»، والعمود $j$ من $A$ هو «أين تذهب الخانة $j$». والتقاؤهما هو ضرب قياسي.
+Why is entry $(i, j)$ of $BA$ computed by multiplying **row $i$ of $B$** by **column $j$ of $A$**? Because row $i$ of $B$ is “what $B$ does to slot $i$”, and column $j$ of $A$ is “where slot $j$ goes”. Their meeting is a dot product.
 
-هذه هي الطريقة التي حفظتها في المدرسة، والآن تعرف مصدرها.
+This is the rule you memorized at school; now you know where it comes from.
 
 <!-- check: question -->
-إذا كان $B = \begin{pmatrix} 0 & 1 \\ -1 & 1 \end{pmatrix}$ و$A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$، فما $P_{21}$ (الصف الثاني، العمود الأول) من $P = BA$؟
+If $B = \begin{pmatrix} 0 & 1 \\ -1 & 1 \end{pmatrix}$ and $A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, what is entry $P_{21}$ (second row, first column) of $P = BA$?
 
 - [ ] $0$
 - [ ] $1$
@@ -45,50 +45,53 @@
 - [ ] $2$
 
 > [!NOTE]
-> الصف الثاني من $B$: $(-1, 1)$، والعمود الأول من $A$: $(1, 0)$؛ فناتجهما $(-1)(1) + (1)(0) = -1$.
+> The second row of $B$ is $(-1, 1)$ and the first column of $A$ is $(1, 0)$; their dot product is $(-1)(1) + (1)(0) = -1$.
 
 > [!TIP]
-> العنصر $(2,1)$ يأخذ الصف الثاني من اليسرى والعمود الأول من اليمنى؛ لا تبدّل بينهما.
+> Entry $(2,1)$ uses the second row of the left matrix and the first column of the right one; do not swap them.
 
-## الترتيب يهم
+## Order matters
 <!-- scene: order -->
-<!-- scene-alt: مربعان يتشكلان في الوقت نفسه: أحدهما بعد قص ثم دوران، والآخر بعد الدوران ثم القص. يظهر الشكلان مختلفين مع تسميتيهما «R بعد H» و«H بعد R». -->
+<!-- scene-alt: Two squares forming at the same time: one after shear then rotation, the other after rotation then shear. The two shapes differ, labelled “R after H” and “H after R”. -->
 
-في الشكل مربعان: أحدهما بعد «دوران ثم قص» والآخر بعد «قص ثم دوران». الشكلان مختلفان! ضرب المصفوفات ليس تبادليًا إلا في حالات خاصة (مثل المصفوفات القطرية مع بعضها).
+In the figure there are two squares: one after “rotation then shear” and one after “shear then rotation”. They are different! Matrix multiplication is not commutative except in special cases (such as diagonal matrices with each other).
 
 <!-- check: question -->
-هل $AB = BA$ دائمًا؟
+Is $AB = BA$ always true?
 
-- [x] لا، إلا في حالات خاصة
-- [ ] نعم دائمًا
-- [ ] نعم فقط إذا كانت قطرية
-- [ ] لا يوجد ضرب للمصفوفات أصلًا
+- [x] No, only in special cases
+- [ ] Yes, always
+- [ ] Yes, only if both are diagonal
+- [ ] Matrix multiplication does not exist
 
 > [!NOTE]
-> الترتيب يغيّر الحركة المركّبة، كما رأيت في الشكل.
+> The order changes the composed motion, as you saw in the figure.
 
 > [!TIP]
-> مثل ترتيب ارتداء الجورب والحذاء: النتيجة تختلف إذا بدّلت الترتيب. الأعداد فقط تعوّدك على التبادلية.
+> Like the order of sock and shoe: the result changes if you swap them. Numbers spoil you with commutativity.
 
-## التجميع لا يهم
+## Grouping does not matter
 <!-- scene: order -->
-<!-- scene-alt: مربعان يتشكلان في الوقت نفسه: أحدهما بعد قص ثم دوران، والآخر بعد الدوران ثم القص. يظهر الشكلان مختلفين مع تسميتيهما «R بعد H» و«H بعد R». -->
+<!-- scene-alt: The two squares after the two different orders, labelled “R after H” and “H after R”, showing that swapping composition changes the figure. -->
 
-لكن إذا كان لدينا ثلاثة تحويلات، لا يهم أي اثنين نجمعهما أولًا: $(AB)C = A(BC)$. الحركة النهائية واحدة، والتجميع اختيار كتابي فقط.
+With three maps, it does not matter which two you combine first: $(AB)C = A(BC)$. The final motion is the same; grouping is only bookkeeping.
+
+> [!WARNING]
+> Common misconception: matrix multiplication is not entry-by-entry multiplication. $BA$ composes the maps; it does not multiply matching entries.
 
 > [!THINK]
-> فكّر: هل يمكن أن يكون $AB$ هي المصفوفة المحايدة دون أن تكون $B = A^{-1}$؟
+> If order matters, why is regrouping still allowed?
 
 <!-- check: question -->
-هل $(AB)C = A(BC)$؟
+Is $(AB)C = A(BC)$?
 
-- [x] نعم دائمًا
-- [ ] لا، الترتيب مختلف
-- [ ] فقط إذا كانت المصفوفات قطرية
-- [ ] لا معنى للتعبير
+- [x] Yes, always
+- [ ] No, the order is different
+- [ ] Only if the matrices are diagonal
+- [ ] The expression is meaningless
 
 > [!NOTE]
-> كلاهما يعني: طبّق $C$ ثم $B$ ثم $A$.
+> Both sides mean: apply $C$, then $B$, then $A$.
 
 > [!TIP]
-> الأقواس تخص ترتيب الحساب، لا ترتيب الحركات: طبّق التسلسل نفسه على متجه وستجد النتيجة ذاتها.
+> The parentheses are about the order of computation, not the order of the motions: apply the same sequence to a vector and you get the same result.

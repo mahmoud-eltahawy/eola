@@ -1,6 +1,6 @@
 <!-- threshold: 0.7 -->
 
-## $(BA)v$ يساوي أي مما يلي؟
+## $(BA)v$ equals which of the following?
 
 - [ ] $A(Bv)$
 - [x] $B(Av)$
@@ -8,54 +8,54 @@
 - [ ] $A + Bv$
 
 > [!NOTE]
-> المصفوفة الأقرب إلى المتجه تُطبَّق أولًا: $A$ ثم $B$.
+> The matrix closest to the vector acts first: $A$, then $B$.
 
-## ما المصفوفة المحايدة في الضرب؟
+## What is the multiplicative identity matrix?
 
-- [ ] المصفوفة الصفرية
+- [ ] The zero matrix
 - [x] $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$
-- [ ] أي مصفوفة قطرية
-- [ ] لا توجد
+- [ ] Any diagonal matrix
+- [ ] There is none
 
 > [!NOTE]
-> $IA = AI = A$: لا تحرّك شيئًا.
+> $IA = AI = A$: it moves nothing.
 
-## هل $AB = BA$ للمصفوفات عمومًا؟
+## Is $AB = BA$ for matrices in general?
 
-- [ ] نعم
-- [x] لا، الترتيب يغيّر الناتج
-- [ ] نعم إذا كانت $2\times 2$
-- [ ] لا يمكن ضربهما معًا
+- [ ] Yes
+- [x] No, order changes the result
+- [ ] Yes, if they are $2\times 2$
+- [ ] They cannot be multiplied
 
 > [!NOTE]
-> إلا في حالات خاصة (قطرية، أو إحداهما المحايدة).
+> Except in special cases (diagonal matrices, or one of them being the identity).
 
-## $(AB)C$ يساوي؟
+## What is $(AB)C$?
 
 - [x] $A(BC)$
-- [ ] $ABC$ بترتيب مختلف
+- [ ] $ABC$ in a different order
 - [ ] $ACB$
-- [ ] $CB A$ دائمًا
+- [ ] Always $CBA$
 
 > [!NOTE]
-> التجميع لا يغيّر الحركة المركّبة، فهو خاصية الضرب.
+> Grouping does not change the composed motion; that is associativity of multiplication.
 
-## لحساب $P = BA$، العنصر $P_{ij}$ هو؟
+## To compute $P = BA$, the entry $P_{ij}$ is?
 
-- [x] الصف $i$ من $B$ في العمود $j$ من $A$
-- [ ] العمود $i$ من $B$ في الصف $j$ من $A$
-- [ ] مجموع $B_{ij} + A_{ij}$
+- [x] Row $i$ of $B$ dotted with column $j$ of $A$
+- [ ] Column $i$ of $B$ dotted with row $j$ of $A$
+- [ ] $B_{ij} + A_{ij}$
 - [ ] $B_{ij} \cdot A_{ij}$
 
 > [!NOTE]
-> الصف من اليسار، والعمود من اليمين، واللقاء ضرب قياسي.
+> Row from the left matrix, column from the right, and the meeting is a dot product.
 
-## إذا كانت $A$ دورانًا و$B$ قصًا، فما $(BA)v$؟
+## If $A$ is a rotation and $B$ a shear, what is $(BA)v$?
 
-- [x] ناتج تطبيق الدوران ثم القص على $v$
-- [ ] تطبيق القص ثم الدوران
+- [x] The result of rotating, then shearing $v$
+- [ ] The result of shearing, then rotating
 - [ ] $Av + Bv$
-- [ ] $AB v$ دائمًا
+- [ ] Always $AB v$
 
 > [!NOTE]
-> الأقرب إلى $v$ هو $A$: الدوران أولًا.
+> The matrix closest to $v$ is $A$: the rotation acts first.

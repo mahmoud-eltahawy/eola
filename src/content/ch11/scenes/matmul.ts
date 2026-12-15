@@ -10,7 +10,7 @@ const f = (n: number): string => String(n);
 
 /** Each entry of B·A is a row of B against a column of A. */
 export default defineScene({
-  id: 'ch11/matmul', title: 'صف في عمود · Row meets column', duration: 10, camera: '2d',
+  id: 'ch11/matmul', title: 'Row meets column', duration: 10, camera: '2d',
   draw(g, { t }) {
     const o = { rowHeight: 0.8, cellW: 110, fontSize: 52 } as const;
     addMatrixLabel(g, [[f(B[0]), f(B[1])], [f(B[2]), f(B[3])]], [-5.6, 3.2], css(COL.x), o);

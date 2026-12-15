@@ -19,6 +19,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch08 · Non-square Matrices | 4 | 4 | 6 | 6 | 0 |
 | ch09 · Cramer's Rule | 3 | 3 | 6 | 12 | 0 |
 | ch10 · Change of Basis | 4 | 4 | 5 | 12 | 0 |
+| ch11 · Composition and Matrix Multiplication | 4 | 4 | 6 | 10 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -1252,3 +1253,98 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{coordinates}}: The numbers describing a vector relative to a chosen basis; they change when the basis changes.
 - [ ] {{eigenvector}}: A direction that stays on its line; choosing eigenvectors as a basis makes the matrix diagonal.
 - [ ] {{diagonalMatrix}}: A matrix with zeros off the diagonal: a simple stretch along each axis.
+
+## ch11 · Composition and Matrix Multiplication
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `compose2`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `matmul`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `order`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `order`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Two maps in a row · scene ch11/compose2
+
+- No numeric claims.
+
+#### Section 2: Row meets column · scene ch11/matmul
+
+- [ ] line 4: `B = \begin{pmatrix} 0 & 1 \\ -1 & 1 \end{pmatrix}`
+- [ ] line 4: `A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}`
+- [ ] line 4: `P_{21}`
+- [ ] line 5: `0`
+- [ ] line 6: `1`
+- [ ] line 7: `-1`
+- [ ] line 8: `2`
+- [ ] line 9: `(-1, 1)`
+- [ ] line 9: `(1, 0)`
+- [ ] line 9: `(-1)(1) + (1)(0) = -1`
+
+#### Section 3: Order matters · scene ch11/order
+
+- No numeric claims.
+
+#### Section 4: Grouping does not matter · scene ch11/order
+
+- No numeric claims.
+
+### Checkpoints
+
+- [ ] Section 1 (Two maps in a row):
+  Question: What does $BA$ mean?
+    Answers: ✓ Apply $A$ first, then $B$ | · Apply $B$ first, then $A$ | · Add the two matrices | · The inverse of $A$
+    Explanation: Closeness to the vector: $(BA)v = B(Av)$, so $A$ acts first.
+- [ ] Section 2 (Row meets column):
+  Question: If $B = \begin{pmatrix} 0 & 1 \\ -1 & 1 \end{pmatrix}$ and $A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$, what is entry $P_{21}$ (second row, first column) of $P = BA$?
+    Answers: · $0$ | · $1$ | ✓ $-1$ | · $2$
+    Explanation: The second row of $B$ is $(-1, 1)$ and the first column of $A$ is $(1, 0)$; their dot product is $(-1)(1) + (1)(0) = -1$.
+- [ ] Section 3 (Order matters):
+  Question: Is $AB = BA$ always true?
+    Answers: ✓ No, only in special cases | · Yes, always | · Yes, only if both are diagonal | · Matrix multiplication does not exist
+    Explanation: The order changes the composed motion, as you saw in the figure.
+- [ ] Section 4 (Grouping does not matter):
+  Question: Is $(AB)C = A(BC)$?
+    Answers: ✓ Yes, always | · No, the order is different | · Only if the matrices are diagonal | · The expression is meaningless
+    Explanation: Both sides mean: apply $C$, then $B$, then $A$.
+
+### Quiz keys
+
+- [ ] Question 1:
+  $(BA)v$ equals which of the following?
+    Answers: · $A(Bv)$ | ✓ $B(Av)$ | · $ABv$ | · $A + Bv$
+    Explanation: The matrix closest to the vector acts first: $A$, then $B$.
+- [ ] Question 2:
+  What is the multiplicative identity matrix?
+    Answers: · The zero matrix | ✓ $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ | · Any diagonal matrix | · There is none
+    Explanation: $IA = AI = A$: it moves nothing.
+- [ ] Question 3:
+  Is $AB = BA$ for matrices in general?
+    Answers: · Yes | ✓ No, order changes the result | · Yes, if they are $2\times 2$ | · They cannot be multiplied
+    Explanation: Except in special cases (diagonal matrices, or one of them being the identity).
+- [ ] Question 4:
+  What is $(AB)C$?
+    Answers: ✓ $A(BC)$ | · $ABC$ in a different order | · $ACB$ | · Always $CBA$
+    Explanation: Grouping does not change the composed motion; that is associativity of multiplication.
+- [ ] Question 5:
+  To compute $P = BA$, the entry $P_{ij}$ is?
+    Answers: ✓ Row $i$ of $B$ dotted with column $j$ of $A$ | · Column $i$ of $B$ dotted with row $j$ of $A$ | · $B_{ij} + A_{ij}$ | · $B_{ij} \cdot A_{ij}$
+    Explanation: Row from the left matrix, column from the right, and the meeting is a dot product.
+- [ ] Question 6:
+  If $A$ is a rotation and $B$ a shear, what is $(BA)v$?
+    Answers: ✓ The result of rotating, then shearing $v$ | · The result of shearing, then rotating | · $Av + Bv$ | · Always $AB v$
+    Explanation: The matrix closest to $v$ is $A$: the rotation acts first.
+
+### Terms
+
+- [ ] {{composition}}: Applying one map after another: $B \circ A$ means $A$ first, then $B$, and its matrix is $BA$.
+- [ ] {{matrix}}: An array whose columns are the images of the basis vectors: a linear map written as numbers.
+- [ ] {{identityMatrix}}: $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$: neutral under multiplication, it moves nothing.
+- [ ] {{inverse}}: The undoing map: $M^{-1}M = I$.
+- [ ] {{row}}: A horizontal line of a matrix: row $i$ describes the fate of output slot $i$.
+- [ ] {{column}}: A vertical line: column $j$ is the image of basis vector $j$.
