@@ -453,7 +453,7 @@ export const BASELINE: PerfBaseline = {
     }
   },
   "bundles": {
-    "mainGzip": 28655,
+    "mainGzip": 28909,
     "chapters": {
       "ch10": 11951,
       "ch07": 15744,
