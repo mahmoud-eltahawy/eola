@@ -1,6 +1,6 @@
 ## {{basisVectors}}
 
-$\hat{\imath} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ و$\hat{\jmath} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ (س و ص في الكتاب المدرسي): قطعتا البناء القياسيتان للمستوى.
+$\hat{\imath} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ و$\hat{\jmath} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$ (س و ص في الكتاب المدرسي): متجها الوحدة الأساسيان للمستوى.
 
 ## {{linComb}}
 

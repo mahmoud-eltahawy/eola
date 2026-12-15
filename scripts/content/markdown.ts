@@ -153,7 +153,7 @@ function renderMathToken(this: RendererThis, token: Tokens.Generic): string | fa
 
 // ---- GitHub alerts: > [!TIP] / > [!NOTE] / > [!WARNING] ... -------------------------------------
 
-type AlertKind = 'tip' | 'note' | 'warn';
+type AlertKind = 'tip' | 'note' | 'warn' | 'think';
 
 interface AlertToken extends Tokens.Generic {
   readonly type: 'alert';
@@ -163,14 +163,18 @@ interface AlertToken extends Tokens.Generic {
 
 const isAlertToken = (t: Tokens.Generic): t is AlertToken =>
   t.type === 'alert' &&
-  (t['kind'] === 'tip' || t['kind'] === 'note' || t['kind'] === 'warn') &&
+  (t['kind'] === 'tip' || t['kind'] === 'note' || t['kind'] === 'warn' || t['kind'] === 'think') &&
   Array.isArray(t.tokens);
 
-const ALERT_HEAD = /^ {0,3}> ?\[!(TIP|NOTE|IMPORTANT|WARNING|CAUTION)\][ \t]*(.*)$/;
+const ALERT_HEAD = /^ {0,3}> ?\[!(TIP|NOTE|IMPORTANT|WARNING|CAUTION|THINK)\][ \t]*(.*)$/;
 
 const alertKind = (label: string): AlertKind => {
-  if (label === 'TIP') return 'tip';
-  return label === 'NOTE' ? 'note' : 'warn';
+  switch (label) {
+    case 'TIP': return 'tip';
+    case 'NOTE': return 'note';
+    case 'THINK': return 'think';
+    default: return 'warn';
+  }
 };
 
 function alertToken(this: TokenizerThis, src: string): Tokens.Generic | undefined {
@@ -192,8 +196,7 @@ function alertToken(this: TokenizerThis, src: string): Tokens.Generic | undefine
 
 function renderAlert(this: RendererThis, token: Tokens.Generic): string | false {
   if (!isAlertToken(token)) return false;
-  const cls = token.kind === 'tip' ? 'tip' : token.kind === 'note' ? 'note' : 'warn';
-  return `<div class="${cls}">${this.parser.parse(token.tokens)}</div>`;
+  return `<div class="${token.kind}">${this.parser.parse(token.tokens)}</div>`;
 }
 
 // ---- the shared instance -----------------------------------------------------------------------

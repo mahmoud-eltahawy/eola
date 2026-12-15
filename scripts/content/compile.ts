@@ -53,6 +53,13 @@ export function compileChapter(src: ChapterMarkdown): Result<CompiledChapter, st
 
   const math = createMathRenderer();
 
+  let quote: { readonly text: string; readonly attribution: string } | undefined;
+  if (lesson.value.quote !== undefined) {
+    const text = fmtInline(lesson.value.quote.text, math);
+    if (!text.ok) return err(`lesson.md quote: ${text.error}`);
+    quote = { text: text.value, attribution: lesson.value.quote.attribution };
+  }
+
   const summary = fmtMarkdown(lesson.value.summary, math);
   if (!summary.ok) return err(`lesson.md summary: ${summary.error}`);
 
@@ -111,5 +118,6 @@ export function compileChapter(src: ChapterMarkdown): Result<CompiledChapter, st
     glossary: glossaryEntries,
     quiz: { passThreshold: quiz.value.passThreshold, questions },
     mathFontCache: math.fontCache(),
+    ...(quote === undefined ? {} : { quote }),
   });
 }

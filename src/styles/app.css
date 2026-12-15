@@ -49,6 +49,7 @@
   .rich .tip { @apply mt-3.5 rounded-lg border-s-[3px] border-accent bg-accent/8 px-4 py-2.5 text-[15px]; }
   .rich .note { @apply mt-3.5 rounded-lg border-s-[3px] border-line bg-white/4 px-4 py-2.5 text-[15px] text-muted; }
   .rich .warn { @apply mt-3.5 rounded-lg border-s-[3px] border-bad bg-bad/8 px-4 py-2.5 text-[15px]; }
+  .rich .think { @apply mt-3.5 rounded-lg border border-dashed border-accent/60 bg-accent/5 px-4 py-2.5 text-[15px]; }
   .rich .tip > :last-child, .rich .note > :last-child, .rich .warn > :last-child { @apply mb-0; }
   .math-inline { @apply inline-block align-middle [direction:ltr] [unicode-bidi:isolate]; }
   .math-display { @apply my-3 overflow-x-auto text-center [direction:ltr]; }

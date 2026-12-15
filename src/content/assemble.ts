@@ -51,6 +51,9 @@ export function bindChapter(
     id: compiled.id,
     chapter: label,
     title: compiled.title,
+    ...(compiled.quote === undefined
+      ? {}
+      : { quote: { text: mintHtml(compiled.quote.text), attribution: compiled.quote.attribution } }),
     summary: mintHtml(compiled.summary),
     sections,
     glossary: compiled.glossary.map(([term, definition]) => [term, mintHtml(definition)] as const),

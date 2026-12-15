@@ -10,6 +10,13 @@ describe('parseLesson', () => {  test('title, preamble summary and scene-bound s
     expect(r.value.sections.map((s) => s.scene)).toEqual(['first', 'second']);
     expect(r.value.sections[0]?.body).toBe('نص أ');
   });
+  test('an epigraph is split from the summary', () => {
+    const r = parseLesson('# ع\n\n> «حكمة»\n> — مصدر\n\nملخص\n\n## أ\n<!-- scene: x -->\nنص\n');
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.value.quote).toEqual({ text: '«حكمة»', attribution: 'مصدر' });
+    expect(r.value.summary).toBe('ملخص');
+  });
   test('missing title / missing scene directive / unknown directive are errors', () => {
     expect(parseLesson('بدون عنوان\n\n## أ\n<!-- scene: x -->\nنص').ok).toBe(false);
     expect(parseLesson('# ع\n\n## أ\nنص بلا مشهد').ok).toBe(false);

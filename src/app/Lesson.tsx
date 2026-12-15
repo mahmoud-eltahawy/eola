@@ -43,6 +43,14 @@ export function Lesson(props: LessonProps): JSX.Element {
   return (
     <article class="pb-[30vh] text-base leading-loose text-[#c9d3df] md:text-[17px]">
       <header class="pt-[8vh] pb-[4vh]">
+        <Show when={props.chapter.quote}>
+          {(q) => (
+            <figure class="mb-7 text-center">
+              <blockquote class="text-[15px] leading-[1.9] text-muted italic" innerHTML={q().text} />
+              <figcaption class="mt-1.5 text-xs tracking-wide text-muted">— {q().attribution}</figcaption>
+            </figure>
+          )}
+        </Show>
         <div class="mb-2.5 text-[13px] tracking-[.14em] text-accent">{props.chapter.chapter}</div>
         <h1 class="mb-3.5 text-[clamp(28px,3.4vw,40px)] leading-snug font-semibold text-white">{props.chapter.title}</h1>
         <div class="rich" innerHTML={props.chapter.summary} />

@@ -43,6 +43,8 @@ export interface Chapter {
   readonly id: ChapterId;
   readonly chapter: string;
   readonly title: string;
+  /** Episode epigraph (opening quote), shown above the title. */
+  readonly quote?: { readonly text: Html; readonly attribution: string };
   readonly summary: Html;
   readonly sections: readonly Section[];
   readonly glossary: readonly (readonly [term: TermKey, definition: Html])[];
@@ -87,6 +89,7 @@ export interface CompiledCheckpoint {
 export interface CompiledChapter {
   readonly id: ChapterId;
   readonly title: string;
+  readonly quote?: { readonly text: string; readonly attribution: string };
   readonly summary: string;
   readonly sections: readonly CompiledSection[];
   readonly glossary: readonly (readonly [term: TermKey, definition: string])[];

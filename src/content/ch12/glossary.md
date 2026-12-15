@@ -8,7 +8,7 @@
 
 ## {{basisVectors}}
 
-$\hat{\imath}, \hat{\jmath}$ (و$\hat{k}$ في الفضاء): القطع القياسية.
+$\hat{\imath}, \hat{\jmath}$ (و$\hat{k}$ في الفضاء): متجهات الأساس القياسية.
 
 ## {{column}}
 
