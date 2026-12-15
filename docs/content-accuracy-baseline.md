@@ -31,6 +31,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch20 · Normals, Orthogonality and the Normal Matrix | 4 | 4 | 6 | 26 | 0 |
 | ch21 · Rotations, Complex Numbers and Quaternions | 4 | 4 | 6 | 15 | 0 |
 | ch22 · Polynomial Curves and Surfaces | 4 | 4 | 6 | 21 | 0 |
+| ch23 · Rays, Linearity and Monte Carlo | 4 | 4 | 6 | 33 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -2463,3 +2464,123 @@ i^2 = j^2 = k^2 = ijk = -1.`
 - [ ] {{polynomial}}: A vector in the space spanned by $1, x, x^2, \dots$; curves can be added and scaled as vectors.
 - [ ] {{affineCombination}}: A linear combination whose coefficients sum to 1; Bézier weights are an example.
 - [ ] {{crossProduct}}: The operation returning a vector perpendicular to two vectors; used to get a surface normal from two tangents.
+
+## ch23 · Rays, Linearity and Monte Carlo
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `ray`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `raycircle`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `reflect`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `mc`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Rays are parametric lines · scene ch23/ray
+
+- [ ] line 3: `r(t) = o + t d, \qquad t \geq 0,`
+- [ ] line 7: `n \cdot (x - p_0) = 0`
+- [ ] line 9: `n \cdot (o + t d - p_0) = 0
+\quad\Longrightarrow\quad
+t = \frac{n \cdot (p_0 - o)}{n \cdot d}.`
+- [ ] line 15: `n \cdot d = 0`
+- [ ] line 16: `(0,0)`
+- [ ] line 16: `(2,1)`
+- [ ] line 16: `x = 1`
+- [ ] line 17: `(1, 0.5)`
+- [ ] line 18: `(1, 1)`
+- [ ] line 19: `(2, 1)`
+- [ ] line 21: `2t = 1`
+- [ ] line 21: `t = 0.5`
+- [ ] line 21: `(2\cdot0.5,\; 1\cdot0.5) = (1, 0.5)`
+
+#### Section 2: Ray–circle: a quadratic · scene ch23/raycircle
+
+- [ ] line 1: `|x - c|^2 = r^2`
+- [ ] line 3: `|o + td - c|^2 = r^2
+\;\Longrightarrow\;
+(d\cdot d)t^2 + 2(o-c)\cdot d\,t + |o-c|^2 - r^2 = 0.`
+- [ ] line 9: `at^2 + bt + c = 0`
+- [ ] line 9: `b^2 - 4ac`
+
+#### Section 3: Reflection · scene ch23/reflect
+
+- [ ] line 3: `d' = d - 2(d\cdot n)n.`
+- [ ] line 8: `d = (1, -1)`
+- [ ] line 8: `n = (0, 1)`
+- [ ] line 9: `(1, 1)`
+- [ ] line 10: `(-1, -1)`
+- [ ] line 11: `(0, -1)`
+- [ ] line 12: `(-1, 1)`
+- [ ] line 13: `d\cdot n = -1`
+- [ ] line 13: `d' = (1,-1) - 2(-1)(0,1) = (1,1)`
+
+#### Section 4: Monte Carlo and linearity · scene ch23/mc
+
+- [ ] line 7: `2r`
+- [ ] line 7: `\pi r^2 / 4r^2 = \pi/4`
+- [ ] line 15: `1/\sqrt{N}`
+- [ ] line 18: `1/\sqrt{N}`
+- [ ] line 23: `1/\sqrt{N}`
+- [ ] line 24: `1/N`
+- [ ] line 27: `1/\sqrt{N}`
+
+### Checkpoints
+
+- [ ] Section 1 (Rays are parametric lines):
+  Question: The ray starts at $(0,0)$ with direction $(2,1)$. Where does it hit the line $x = 1$?
+    Answers: ✓ $(1, 0.5)$ | · $(1, 1)$ | · $(2, 1)$ | · It never hits
+    Explanation: Solve $2t = 1$, so $t = 0.5$ and the point is $(2\cdot0.5,\; 1\cdot0.5) = (1, 0.5)$.
+- [ ] Section 2 (Ray–circle: a quadratic):
+  Question: The discriminant is negative. What does that mean?
+    Answers: ✓ The ray misses the circle | · The ray hits twice | · The ray is tangent | · The circle is a line
+    Explanation: A quadratic with no real roots has no real intersection time.
+- [ ] Section 3 (Reflection):
+  Question: Reflect $d = (1, -1)$ across the normal $n = (0, 1)$. What is the result?
+    Answers: ✓ $(1, 1)$ | · $(-1, -1)$ | · $(0, -1)$ | · $(-1, 1)$
+    Explanation: $d\cdot n = -1$, so $d' = (1,-1) - 2(-1)(0,1) = (1,1)$.
+- [ ] Section 4 (Monte Carlo and linearity):
+  Question: How does the typical Monte Carlo error shrink with the number of samples $N$?
+    Answers: ✓ Like $1/\sqrt{N}$ | · Like $1/N$ | · Like $N$ | · It does not shrink
+    Explanation: The variance of the average is $\operatorname{Var}(X)/N$, so its square root is the standard error, proportional to $1/\sqrt{N}$.
+
+### Quiz keys
+
+- [ ] Question 1:
+  The ray starts at $(0,0)$ with direction $(2,1)$. Where does it hit $x = 1$?
+    Answers: ✓ $(1, 0.5)$ | · $(1, 1)$ | · $(2, 1)$ | · It never hits
+    Explanation: $2t = 1$, so $t = 0.5$ and $y = 0.5$.
+- [ ] Question 2:
+  The discriminant of the ray–circle quadratic is negative. What does that mean?
+    Answers: ✓ No intersection | · Two intersections | · Tangent | · The circle is a line
+    Explanation: No real roots means no real intersection time.
+- [ ] Question 3:
+  What is the formula for reflecting $d$ across the unit normal $n$?
+    Answers: ✓ $d - 2(d\cdot n)n$ | · $d + 2(d\cdot n)n$ | · $d \times n$ | · $d \cdot n$
+    Explanation: Flip the component along the normal and keep the tangential part.
+- [ ] Question 4:
+  Reflect $(1, -1)$ across $(0, 1)$.
+    Answers: ✓ $(1, 1)$ | · $(-1, -1)$ | · $(0, -1)$ | · $(-1, 1)$
+    Explanation: $d\cdot n = -1$, so $d' = (1,-1) + 2(0,1) = (1,1)$.
+- [ ] Question 5:
+  How does the standard error of a Monte Carlo average shrink with $N$ samples?
+    Answers: ✓ Like $1/\sqrt{N}$ | · Like $1/N$ | · Like $N$ | · It does not shrink
+    Explanation: The variance of the average is $\operatorname{Var}(X)/N$.
+- [ ] Question 6:
+  Does linearity of expectation require independence?
+    Answers: · Yes, always | ✓ No, $\mathbb{E}[X+Y] = \mathbb{E}[X] + \mathbb{E}[Y]$ always | · Only for variances | · Only for two variables
+    Explanation: Linearity of expectation holds for any random variables; independence is needed for variances to add.
+
+### Terms
+
+- [ ] {{ray}}: A half-line $o + td$ with $t \geq 0$: an origin and a direction.
+- [ ] {{reflection}}: Mirroring a direction across a normal: $d - 2(d\cdot n)n$.
+- [ ] {{monteCarlo}}: Estimating a quantity by averaging random samples; the error typically shrinks like $1/\sqrt{N}$.
+- [ ] {{expectation}}: The weighted average value of a random variable. It is linear: the expectation of a sum is the sum of expectations.
+- [ ] {{variance}}: The average squared deviation from the mean; for an average of $N$ independent samples it shrinks by $1/N$.
+- [ ] {{dotProduct}}: The sum of matching products, used to write intersections and reflections compactly.
+- [ ] {{projection}}: The shadow of one vector on another direction; the tangential part left by a reflection.

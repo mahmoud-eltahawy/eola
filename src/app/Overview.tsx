@@ -24,13 +24,14 @@ import thumb19 from '~/assets/thumbs/ch19.webp';
 import thumb20 from '~/assets/thumbs/ch20.webp';
 import thumb21 from '~/assets/thumbs/ch21.webp';
 import thumb22 from '~/assets/thumbs/ch22.webp';
+import thumb23 from '~/assets/thumbs/ch23.webp';
 import { attemptsIn, chapterComplete, overallProgress, passedIn } from './state';
 
 const THUMBS: Readonly<Partial<Record<ChapterId, string>>> = {
   ch01: thumb01, ch02: thumb02, ch03: thumb03, ch04: thumb04,
   ch05: thumb05, ch06: thumb06, ch07: thumb07, ch08: thumb08,
   ch09: thumb09, ch10: thumb10, ch11: thumb11, ch12: thumb12,
-  ch13: thumb13, ch14: thumb14, ch15: thumb15, ch16: thumb16, ch17: thumb17, ch18: thumb18, ch19: thumb19, ch20: thumb20, ch21: thumb21, ch22: thumb22,
+  ch13: thumb13, ch14: thumb14, ch15: thumb15, ch16: thumb16, ch17: thumb17, ch18: thumb18, ch19: thumb19, ch20: thumb20, ch21: thumb21, ch22: thumb22, ch23: thumb23,
 };
 
 const CARD = 'group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel/60 no-underline transition hover:border-accent/60 hover:bg-panel';
