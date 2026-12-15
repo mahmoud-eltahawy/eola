@@ -6,7 +6,7 @@ import type { Pt } from '~/engine/types';
 
 /** The row [a b] IS the vector (a, b): applying the row equals dotting with it. */
 export default defineScene({
-  id: 'ch13/rowvec', title: 'الصف هو المتجه · The row is a vector', duration: 10, camera: '2d',
+  id: 'ch13/rowvec', title: 'The row is a vector', duration: 10, camera: '2d',
   controls: [control('a', 'a', 2), control('b', 'b', 1), control('px', 'px', 3, -4, 4, 1), control('py', 'py', 1, -4, 4, 1)],
   draw(g, { params: { a, b, px, py } }) {
     drawGrid(g, { plane: 'xy', alpha: 0.3 });

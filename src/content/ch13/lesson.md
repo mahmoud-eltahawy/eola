@@ -1,21 +1,21 @@
-# الازدواجية
+# Duality
 
-كل تحويل خطي من المستوى إلى الأعداد يبدو كائنًا غريبًا، لكنه في الحقيقة متجه متنكّر: صف من أرقام. هذه هي الازدواجية: تطابق تام بين «الآلات التي تخرج أعدادًا» و«المتجهات».
+Every linear map from the plane to the numbers looks like a strange object, but it is really a vector in disguise: a row of numbers. That is duality: an exact match between “machines that output numbers” and “vectors”.
 
-- ترى التحويل إلى الأعداد مرسومًا كخط أعداد داخل المستوى.
-- تكتشف أن الصف $[a\ b]$ هو المتجه $(a, b)$.
-- ترى أن جمع التحويلين هو جمع المتجهين.
+- See the map to numbers drawn as a number line inside the plane.
+- Discover that the row $[a\ b]$ is the vector $(a, b)$.
+- See that adding two maps is adding their vectors.
 
-## من متجه إلى عدد
+## From vector to number
 <!-- scene: functional -->
-<!-- scene-alt: مستقيم في اتجاه w = (2، 1) مرسوم عليه تدريجات بأرقام تشبه خط أعداد مائلًا. يدور المتجه v ويظهر ظله على المستقيم، مع قيمة T(v) = 2x + y. -->
+<!-- scene-alt: A line in the direction w = (2, 1) with number-line tick marks along it. The vector v rotates and its shadow on the line appears, with the value T(v) = 2x + y. -->
 
-التحويل $T(x, y) = 2x + y$ يأخذ متجهًا ويعطي عددًا. نرسمه: خط أعداد مائل داخل المستوى، تجزئته مختارة بحيث تقع النقطة $p$ عند العدد $T(p)$ تمامًا.
+The map $T(x, y) = 2x + y$ takes a vector and returns a number. Draw it: a slanted number line inside the plane, with tick marks chosen so that a point $p$ sits exactly at the number $T(p)$.
 
-لأن $T$ خطي، فهو يحفظ الجمع: $T(v + u) = T(v) + T(u)$.
+Because $T$ is linear, it preserves addition: $T(v + u) = T(v) + T(u)$.
 
 <!-- check: question -->
-إذا كان $T(x, y) = 3x - 2y$، فما $T(1, 2)$؟
+If $T(x, y) = 3x - 2y$, what is $T(1, 2)$?
 
 - [x] $-1$
 - [ ] $1$
@@ -26,16 +26,19 @@
 > $3(1) - 2(2) = 3 - 4 = -1$.
 
 > [!TIP]
-> عوّض بالترتيب في الصيغة واحتفظ بإشارة السالب: الحد $-2y$ يقلل الناتج.
+> Substitute in order and keep the minus sign: the term $-2y$ lowers the result.
 
-## الصف هو المتجه
+## The row is the vector
 <!-- scene: rowvec -->
-<!-- scene-alt: شبكة إحداثيات مع منزلقات لـa وb وللمتجه p. يُرسم المتجه w = (a، b) والمستقيم الذي يحدده بتدريجاته، ويظهر إسقاط p عليه مع القيمتين [a b]·p وw·p. -->
+<!-- scene-alt: A coordinate grid with sliders for a, b and the vector p. The vector w = (a, b) and the line it determines with tick marks are drawn, and the projection of p onto it appears with the values [a b]·p and w·p. -->
 
-الآن المفتاح: الصف $[a\ b]$ يمكن رسمه سهمًا $(a, b)$! وتطبيقه على $p$ يساوي $w \cdot p$: الإسقاط على $w$ ثم ضرب الطول. كل تحويل خطي إلى الأعداد هو ضرب قياسي في متجه، وكل متجه يعرّف تحويلًا.
+Now the key: the row $[a\ b]$ can be drawn as the arrow $(a, b)$! Applying it to $p$ equals $w \cdot p$: project onto $w$, then multiply the lengths. Every linear map to the numbers is a dot product with a vector, and every vector defines such a map.
+
+> [!WARNING]
+> Common misconception: the row $[a\ b]$ and the column $\begin{pmatrix} a \\ b \end{pmatrix}$ are not different mathematical objects here. The row is just the dot product written as a matrix; both encode the same vector $(a,b)$.
 
 <!-- check: question -->
-التحويل $T(x, y) = -x + 3y$ يكافئ الضرب القياسي في أي متجه؟
+The map $T(x, y) = -x + 3y$ is a dot product with which vector?
 
 - [ ] $\begin{pmatrix} 1 \\ 3 \end{pmatrix}$
 - [x] $\begin{pmatrix} -1 \\ 3 \end{pmatrix}$
@@ -43,22 +46,22 @@
 - [ ] $\begin{pmatrix} -3 \\ 1 \end{pmatrix}$
 
 > [!NOTE]
-> المعاملان هما مركبتا المتجه: $-1$ لـ$x$ و3 لـ$y$.
+> The two coefficients are the components of the vector: $-1$ for $x$ and $3$ for $y$.
 
 > [!TIP]
-> معامل $x$ هو المركبة الأولى بعلامته، ومعامل $y$ المركبة الثانية؛ لا ترتب الأرقام حسب حجمها.
+> The coefficient of $x$ is the first component with its sign, and the coefficient of $y$ is the second; do not sort the numbers by size.
 
-## جمع الصفوف هو جمع المتجهات
+## Adding rows is adding vectors
 <!-- scene: rowvec -->
-<!-- scene-alt: شبكة إحداثيات مع منزلقات لـa وb وللمتجه p. يُرسم المتجه w = (a، b) والمستقيم الذي يحدده بتدريجاته، ويظهر إسقاط p عليه مع القيمتين [a b]·p وw·p. -->
+<!-- scene-alt: The same grid with sliders for a, b and p, showing w = (a, b), its number line and the projection of p, with the values [a b]·p and w·p. -->
 
-جمع تحويلين خطيين يعني جمع صفيهما، وهو نفس جمع المتجهين. لذلك «الفضاء المزدوج» (فضاء هذه الآلات) هو نفسه فضاء متجهات عادي.
+Adding two linear maps means adding their rows, which is exactly adding the corresponding vectors. So the “dual space” (the space of these machines) is itself an ordinary vector space.
 
 > [!THINK]
-> فكّر: إذا كان كل تحويل إلى الأعداد متجهًا، فما التحويل الذي يمثله المتجه الصفري؟
+> If every map to the numbers is a vector, which map does the zero vector represent?
 
 <!-- check: question -->
-إذا كان $T_1 = [1\ 2]$ و$T_2 = [3\ -1]$، فما صف $T_1 + T_2$؟
+If $T_1 = [1\ 2]$ and $T_2 = [3\ -1]$, what is the row of $T_1 + T_2$?
 
 - [ ] $(2, 3)$
 - [x] $(4, 1)$
@@ -66,7 +69,7 @@
 - [ ] $(1, -2)$
 
 > [!NOTE]
-> نجمع مركبة بمركبة: $(1+3,\ 2-1) = (4, 1)$.
+> Add component by component: $(1+3,\ 2-1) = (4, 1)$.
 
 > [!TIP]
-> اجمع كل موضع مع نظيره، وانتبه إلى أن طرح 1 من 2 يبقى جمعًا لعدد سالب.
+> Add each position to its match, and remember that subtracting 1 from 2 is still adding a negative number.

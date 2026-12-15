@@ -11,7 +11,7 @@ const UNIT: Pt = [W[0] / W2, W[1] / W2];
 
 /** T(x, y) = 2x + y: a linear map to the number line, drawn as a line of ticks in the plane. */
 export default defineScene({
-  id: 'ch13/functional', title: 'من متجه إلى عدد · A functional', duration: 11, camera: '2d',
+  id: 'ch13/functional', title: 'A functional', duration: 11, camera: '2d',
   draw(g, { t }) {
     drawInfiniteLine(g, [0, 0], W, COL.accent, { alpha: 0.6 });
     const ticks: Pt[] = [];

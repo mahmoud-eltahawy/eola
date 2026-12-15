@@ -1,23 +1,23 @@
 ## {{dotProduct}}
 
-عملية على متجهين تعطي عددًا: $u \cdot v = |u||v|\cos\theta$.
+An operation on two vectors returning a number: $u \cdot v = |u||v|\cos\theta$.
 
 ## {{linTransform}}
 
-دالة تحفظ الجمع والضرب في عدد؛ إلى الأعداد تعني صفًا واحدًا.
+A function preserving addition and scalar multiplication; into the numbers, it is a single row.
 
 ## {{row}}
 
-الصف الأفقي في المصفوفة: هو نفسه متجه عند رؤيته كتحويل إلى الأعداد.
+A horizontal line of a matrix: viewed as a map to the numbers, it is itself a vector.
 
 ## {{matrix}}
 
-جدول أعمته صور متجهات الأساس.
+An array whose columns are the images of the basis vectors.
 
 ## {{projection}}
 
-ظل متجه على اتجاه: طوله هو ما يقيسه الضرب القياسي.
+The shadow of a vector on a direction: its length is what the dot product measures.
 
 ## {{orthogonal}}
 
-متعامدان: ضربهما القياسي صفر.
+At right angles: their dot product is zero.

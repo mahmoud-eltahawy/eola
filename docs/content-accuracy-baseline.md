@@ -21,6 +21,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch10 · Change of Basis | 4 | 4 | 5 | 12 | 0 |
 | ch11 · Composition and Matrix Multiplication | 4 | 4 | 6 | 10 | 0 |
 | ch12 · Transformations in 3D | 3 | 3 | 6 | 4 | 0 |
+| ch13 · Duality | 3 | 3 | 6 | 23 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -1432,3 +1433,100 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{column}}: Column $j$: the image of basis vector number $j$.
 - [ ] {{linTransform}}: A function preserving addition and scalar multiplication; geometrically, a motion of space.
 - [ ] {{rotationMatrix}}: A matrix that rotates space about an axis; its determinant is 1 and it preserves lengths and angles.
+
+## ch13 · Duality
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `functional`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `rowvec`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `rowvec`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: From vector to number · scene ch13/functional
+
+- [ ] line 1: `T(x, y) = 2x + y`
+- [ ] line 4: `T(x, y) = 3x - 2y`
+- [ ] line 4: `T(1, 2)`
+- [ ] line 5: `-1`
+- [ ] line 6: `1`
+- [ ] line 7: `5`
+- [ ] line 8: `-5`
+- [ ] line 9: `3(1) - 2(2) = 3 - 4 = -1`
+
+#### Section 2: The row is the vector · scene ch13/rowvec
+
+- [ ] line 5: `T(x, y) = -x + 3y`
+- [ ] line 6: `\begin{pmatrix} 1 \\ 3 \end{pmatrix}`
+- [ ] line 7: `\begin{pmatrix} -1 \\ 3 \end{pmatrix}`
+- [ ] line 8: `\begin{pmatrix} 3 \\ -1 \end{pmatrix}`
+- [ ] line 9: `\begin{pmatrix} -3 \\ 1 \end{pmatrix}`
+- [ ] line 10: `-1`
+- [ ] line 10: `3`
+
+#### Section 3: Adding rows is adding vectors · scene ch13/rowvec
+
+- [ ] line 5: `T_1 = [1\ 2]`
+- [ ] line 5: `T_2 = [3\ -1]`
+- [ ] line 5: `T_1 + T_2`
+- [ ] line 6: `(2, 3)`
+- [ ] line 7: `(4, 1)`
+- [ ] line 8: `(3, -2)`
+- [ ] line 9: `(1, -2)`
+- [ ] line 10: `(1+3,\ 2-1) = (4, 1)`
+
+### Checkpoints
+
+- [ ] Section 1 (From vector to number):
+  Question: If $T(x, y) = 3x - 2y$, what is $T(1, 2)$?
+    Answers: ✓ $-1$ | · $1$ | · $5$ | · $-5$
+    Explanation: $3(1) - 2(2) = 3 - 4 = -1$.
+- [ ] Section 2 (The row is the vector):
+  Question: The map $T(x, y) = -x + 3y$ is a dot product with which vector?
+    Answers: · $\begin{pmatrix} 1 \\ 3 \end{pmatrix}$ | ✓ $\begin{pmatrix} -1 \\ 3 \end{pmatrix}$ | · $\begin{pmatrix} 3 \\ -1 \end{pmatrix}$ | · $\begin{pmatrix} -3 \\ 1 \end{pmatrix}$
+    Explanation: The two coefficients are the components of the vector: $-1$ for $x$ and $3$ for $y$.
+- [ ] Section 3 (Adding rows is adding vectors):
+  Question: If $T_1 = [1\ 2]$ and $T_2 = [3\ -1]$, what is the row of $T_1 + T_2$?
+    Answers: · $(2, 3)$ | ✓ $(4, 1)$ | · $(3, -2)$ | · $(1, -2)$
+    Explanation: Add component by component: $(1+3,\ 2-1) = (4, 1)$.
+
+### Quiz keys
+
+- [ ] Question 1:
+  $T(x, y) = 2x + 3y$ is a dot product with which vector?
+    Answers: ✓ $(2, 3)$ | · $(3, 2)$ | · $(2x, 3y)$ | · $(1, 1)$
+    Explanation: The coefficients of the map are the components of the vector.
+- [ ] Question 2:
+  Is $T(v + u) = T(v) + T(u)$ for every linear map to the numbers?
+    Answers: ✓ Yes, that is what linearity means | · No, only for projections | · Only if $T(0) = 1$ | · It is meaningless
+    Explanation: A linear map preserves addition and scalar multiplication.
+- [ ] Question 3:
+  $T(x, y) = 4x - y$: what is $T(2, 1)$?
+    Answers: · $5$ | · $6$ | ✓ $7$ | · $9$
+    Explanation: $4(2) - 1 = 7$.
+- [ ] Question 4:
+  $(T_1 + T_2)(v)$ equals?
+    Answers: ✓ $T_1(v) + T_2(v)$ | · $T_1(v) \cdot T_2(v)$ | · $T_1(T_2(v))$ | · $T_1(v) - T_2(v)$
+    Explanation: Adding rows means adding outputs.
+- [ ] Question 5:
+  Is every linear map from the plane to the numbers a dot product with a vector?
+    Answers: ✓ Yes, that is what duality says | · No, some cannot be represented | · Only if the row is positive | · Only in 3D space
+    Explanation: Every row has a vector, and every vector has a row.
+- [ ] Question 6:
+  What is $\begin{pmatrix} 0 & 2 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 4 \end{pmatrix}$?
+    Answers: · $6$ | ✓ $8$ | · $12$ | · $0$
+    Explanation: $0\cdot 3 + 2\cdot 4 = 8$.
+
+### Terms
+
+- [ ] {{dotProduct}}: An operation on two vectors returning a number: $u \cdot v = |u||v|\cos\theta$.
+- [ ] {{linTransform}}: A function preserving addition and scalar multiplication; into the numbers, it is a single row.
+- [ ] {{row}}: A horizontal line of a matrix: viewed as a map to the numbers, it is itself a vector.
+- [ ] {{matrix}}: An array whose columns are the images of the basis vectors.
+- [ ] {{projection}}: The shadow of a vector on a direction: its length is what the dot product measures.
+- [ ] {{orthogonal}}: At right angles: their dot product is zero.

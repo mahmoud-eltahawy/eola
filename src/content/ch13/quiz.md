@@ -1,6 +1,6 @@
 <!-- threshold: 0.7 -->
 
-## $T(x, y) = 2x + 3y$ يكافئ الضرب القياسي في أي متجه؟
+## $T(x, y) = 2x + 3y$ is a dot product with which vector?
 
 - [x] $(2, 3)$
 - [ ] $(3, 2)$
@@ -8,19 +8,19 @@
 - [ ] $(1, 1)$
 
 > [!NOTE]
-> معاملات التحويل هي مركبات المتجه.
+> The coefficients of the map are the components of the vector.
 
-## هل $T(v + u) = T(v) + T(u)$ لأي تحويل خطي إلى الأعداد؟
+## Is $T(v + u) = T(v) + T(u)$ for every linear map to the numbers?
 
-- [x] نعم، هذه هي الخطية
-- [ ] لا، فقط للأسقاط
-- [ ] فقط إذا كان $T(0) = 1$
-- [ ] لا معنى لها
+- [x] Yes, that is what linearity means
+- [ ] No, only for projections
+- [ ] Only if $T(0) = 1$
+- [ ] It is meaningless
 
 > [!NOTE]
-> التحويل الخطي يحفظ الجمع والضرب في عدد.
+> A linear map preserves addition and scalar multiplication.
 
-## $T(x, y) = 4x - y$: ما $T(2, 1)$؟
+## $T(x, y) = 4x - y$: what is $T(2, 1)$?
 
 - [ ] $5$
 - [ ] $6$
@@ -30,7 +30,7 @@
 > [!NOTE]
 > $4(2) - 1 = 7$.
 
-## $(T_1 + T_2)(v)$ يساوي؟
+## $(T_1 + T_2)(v)$ equals?
 
 - [x] $T_1(v) + T_2(v)$
 - [ ] $T_1(v) \cdot T_2(v)$
@@ -38,19 +38,19 @@
 - [ ] $T_1(v) - T_2(v)$
 
 > [!NOTE]
-> جمع الصفوف يعني جمع النواتج.
+> Adding rows means adding outputs.
 
-## هل كل تحويل خطي من المستوى إلى الأعداد هو ضرب قياسي في متجه؟
+## Is every linear map from the plane to the numbers a dot product with a vector?
 
-- [x] نعم، هذا ما تقوله الازدواجية
-- [ ] لا، بعضها لا يمكن تمثيله
-- [ ] فقط إذا كان الصف موجبًا
-- [ ] فقط في الفضاء الثلاثي
+- [x] Yes, that is what duality says
+- [ ] No, some cannot be represented
+- [ ] Only if the row is positive
+- [ ] Only in 3D space
 
 > [!NOTE]
-> لكل صف متجه، ولكل متجه صف.
+> Every row has a vector, and every vector has a row.
 
-## ما $\begin{pmatrix} 0 & 2 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 4 \end{pmatrix}$؟
+## What is $\begin{pmatrix} 0 & 2 \end{pmatrix} \cdot \begin{pmatrix} 3 \\ 4 \end{pmatrix}$?
 
 - [ ] $6$
 - [x] $8$
