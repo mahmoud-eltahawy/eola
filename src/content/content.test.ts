@@ -20,10 +20,11 @@ import ch14 from './ch14/compiled';
 import ch15 from './ch15/compiled';
 import ch16 from './ch16/compiled';
 import ch17 from './ch17/compiled';
+import ch18 from './ch18/compiled';
 import { CURRICULUM, loadChapter } from './curriculum';
 import type { CompiledChapter } from './types';
 
-const COMPILED: Readonly<Partial<Record<ChapterId, CompiledChapter>>> = { ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17 };
+const COMPILED: Readonly<Partial<Record<ChapterId, CompiledChapter>>> = { ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12, ch13, ch14, ch15, ch16, ch17, ch18 };
 
 describe('content', () => {
   for (const entry of CURRICULUM.filter((c) => c.ready)) {

@@ -31,6 +31,7 @@ export const CURRICULUM: readonly CurriculumEntry[] = [
   { id: 'ch15', title: 'Applications: PCA from SVD', ready: true, sections: 3, summary: 'From SVD to principal components: the axes that carry the most variance.' },
   { id: 'ch16', title: 'Solving Systems by Elimination', ready: true, sections: 3, summary: 'Gaussian elimination: simplify rows until the solution appears.' },
   { id: 'ch17', title: 'Affine Geometry and Homogeneous Coordinates', ready: true, sections: 4, summary: 'Translation is not linear: lift the plane one dimension to make affine maps linear, and keep points and directions apart.' },
+  { id: 'ch18', title: 'Projection and the Camera', ready: true, sections: 4, summary: 'Projection drops a dimension, perspective divides by depth, and the view matrix is a change of basis.' },
 ];
 
 /** A chapter chunk exports `build()`: it parses its markdown and returns the assembled chapter. */
@@ -55,6 +56,7 @@ const LOADERS: Readonly<Partial<Record<ChapterId, Loader>>> = {
   ch15: () => import('./ch15'),
   ch16: () => import('./ch16'),
   ch17: () => import('./ch17'),
+  ch18: () => import('./ch18'),
 };
 
 export async function loadChapter(id: ChapterId): Promise<Result<Chapter, string>> {

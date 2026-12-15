@@ -26,6 +26,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch15 · Applications: PCA from SVD | 3 | 3 | 6 | 3 | 0 |
 | ch16 · Solving Systems by Elimination | 3 | 3 | 6 | 18 | 0 |
 | ch17 · Affine Geometry and Homogeneous Coordinates | 4 | 4 | 6 | 33 | 0 |
+| ch18 · Projection and the Camera | 4 | 4 | 6 | 31 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -1914,3 +1915,124 @@ c & d & t_y \\
 - [ ] {{direction}}: A difference between points. Under a translation it does not change.
 - [ ] {{perspectiveDivide}}: Dividing by the last homogeneous coordinate to return to ordinary space; it is what makes perspective projection work.
 - [ ] {{projective}}: The space of homogeneous coordinates, where vectors that differ by a non-zero scale represent the same point.
+
+## ch18 · Projection and the Camera
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `ortho`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `pinhole`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `view`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `ndc`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Projection drops a dimension · scene ch18/ortho
+
+- [ ] line 3: `P\begin{pmatrix} x \\ y \\ z \end{pmatrix} = \begin{pmatrix} x \\ y \\ 0 \end{pmatrix}`
+- [ ] line 7: `P^2 = P`
+- [ ] line 8: `P(x, y, z) = (x, y, 0)`
+- [ ] line 13: `x = y = 0`
+
+#### Section 2: Perspective: divide by depth · scene ch18/pinhole
+
+- [ ] line 3: `\frac{\text{screen height}}{1} = \frac{h}{d}`
+- [ ] line 11: `\begin{pmatrix} d \\ h \end{pmatrix}
+\;\longmapsto\;
+\begin{pmatrix} d \\ h \\ d \end{pmatrix}
+\;\xrightarrow{\;\div w\;}\;
+\begin{pmatrix} 1 \\ h/d \end{pmatrix}`
+- [ ] line 22: `3\times 3`
+- [ ] line 23: `x = 1`
+- [ ] line 24: `1.5`
+- [ ] line 25: `6`
+- [ ] line 26: `2/3`
+- [ ] line 27: `3`
+- [ ] line 28: `h/d = 3/2 = 1.5`
+
+#### Section 3: The view matrix is a change of basis · scene ch18/view
+
+- [ ] line 12: `(2,1)`
+- [ ] line 12: `=(1,0)`
+- [ ] line 12: `=(0,1)`
+- [ ] line 12: `(5,1)`
+- [ ] line 13: `(3, 0)`
+- [ ] line 14: `(7, 2)`
+- [ ] line 15: `(5, 1)`
+- [ ] line 16: `(-3, 0)`
+- [ ] line 17: `(5,1) - (2,1) = (3,0)`
+- [ ] line 17: `(3,0)`
+
+#### Section 4: Clip space to the screen · scene ch18/ndc
+
+- [ ] line 1: `[-1, 1]`
+- [ ] line 3: `u = \frac{x + 1}{2}\,W,
+\qquad
+v = \frac{1 - y}{2}\,H`
+- [ ] line 9: `(0,0)`
+- [ ] line 9: `(-1,1)`
+- [ ] line 9: `(1,-1)`
+- [ ] line 15: `(0,0)`
+- [ ] line 20: `u = (0+1)/2\,W = W/2`
+- [ ] line 20: `v = (1-0)/2\,H = H/2`
+
+### Checkpoints
+
+- [ ] Section 1 (Projection drops a dimension):
+  Question: For $P(x, y, z) = (x, y, 0)$, what is the null space?
+    Answers: ✓ The $z$-axis | · The $xy$-plane | · Only the origin | · All of space
+    Explanation: A vector goes to zero exactly when $x = y = 0$: only $z$ is free, so the null space is the $z$-axis.
+- [ ] Section 2 (Perspective: divide by depth):
+  Question: A point is at depth 2 and height 3. What is its screen height on $x = 1$?
+    Answers: ✓ $1.5$ | · $6$ | · $2/3$ | · $3$
+    Explanation: $h/d = 3/2 = 1.5$.
+- [ ] Section 3 (The view matrix is a change of basis):
+  Question: The camera is at $(2,1)$ looking along $x$, so right $=(1,0)$ and up $=(0,1)$. Where is the world point $(5,1)$ in camera coordinates?
+    Answers: ✓ $(3, 0)$ | · $(7, 2)$ | · $(5, 1)$ | · $(-3, 0)$
+    Explanation: Subtract the camera position: $(5,1) - (2,1) = (3,0)$, then dot with the two axes: $(3,0)$.
+- [ ] Section 4 (Clip space to the screen):
+  Question: Where does NDC $(0,0)$ land on the screen?
+    Answers: ✓ At the centre | · At the top-left corner | · At the bottom-right corner | · At the origin of the world
+    Explanation: $u = (0+1)/2\,W = W/2$ and $v = (1-0)/2\,H = H/2$: the centre.
+
+### Quiz keys
+
+- [ ] Question 1:
+  A projection satisfies $P^2 = P$. What does applying it twice do?
+    Answers: ✓ The same as applying it once | · Squares the coordinates | · Nothing at all | · Reverses the projection
+    Explanation: Once a dimension is dropped, projecting again has nothing left to drop.
+- [ ] Question 2:
+  What is the null space of the orthographic projection onto the $xy$-plane?
+    Answers: · The $xy$-plane | ✓ The $z$-axis | · Only the origin | · All of 3D space
+    Explanation: Everything of the form $(0,0,z)$ is sent to zero.
+- [ ] Question 3:
+  A point is at depth 4 and height 2. What is its screen height on $x=1$?
+    Answers: · $8$ | ✓ $0.5$ | · $2$ | · $4$
+    Explanation: Screen height is height over depth: $2/4 = 0.5$.
+- [ ] Question 4:
+  What does the view matrix do?
+    Answers: ✓ Maps world coordinates to camera coordinates | · Maps camera coordinates to pixels | · Computes the determinant | · Rotates the object
+    Explanation: The view matrix is the inverse of the camera frame: it moves the world so the camera sits at the origin.
+- [ ] Question 5:
+  Is perspective projection linear on ordinary 3D vectors?
+    Answers: · Yes | ✓ No: it is linear on homogeneous coordinates, then divides by $w$ | · Only when the camera is at the origin | · Only in 2D
+    Explanation: The divide by depth is the non-linear-looking step; the matrix part is linear.
+- [ ] Question 6:
+  Where does NDC $(0,0)$ land on the screen?
+    Answers: ✓ The centre | · The top-left corner | · The bottom-right corner | · The world origin
+    Explanation: The viewport map sends $0$ to the middle of each axis.
+
+### Terms
+
+- [ ] {{projection}}: A linear map with $P^2 = P$: it keeps some directions and drops the rest.
+- [ ] {{orthographicProjection}}: Projection along parallel lines, as when the $z$ coordinate is simply discarded.
+- [ ] {{perspectiveProjection}}: Projection through a viewpoint, where size shrinks with depth; linear in homogeneous coordinates, then divided by $w$.
+- [ ] {{perspectiveDivide}}: Dividing a homogeneous vector by its last coordinate to return to ordinary space.
+- [ ] {{viewMatrix}}: The matrix mapping world coordinates into the camera's frame: the inverse of the camera frame.
+- [ ] {{clipSpace}}: The space after the projection matrix, before the divide by $w$.
+- [ ] {{ndc}}: Normalized device coordinates: after the divide, each coordinate lies in $[-1, 1]$.
+- [ ] {{viewport}}: The pixel rectangle of the screen, entered by an affine rescale from NDC.
