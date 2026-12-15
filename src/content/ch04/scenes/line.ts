@@ -5,7 +5,7 @@ import type { Pt } from '~/engine/types';
 
 /** Every solution of 2x + y = 4 is a point on the line; (2, 1) is its normal direction. */
 export default defineScene({
-  id: 'ch04/line', title: 'معادلة كخط · An equation is a line', duration: 10, camera: '2d',
+  id: 'ch04/line', title: 'An equation is a line', duration: 10, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.45 });
     drawInfiniteLine(g, [2, 0], [1, -2], COL.accent, { thickness: 3 });

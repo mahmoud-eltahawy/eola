@@ -7,7 +7,7 @@ const C1: Pt = [2, 1];
 
 /** Rank = dimension of the image; the second column swings onto the first and the rank drops 2 → 1. */
 export default defineScene({
-  id: 'ch04/rank', title: 'الرتبة · Rank', duration: 9, camera: '2d',
+  id: 'ch04/rank', title: 'Rank', duration: 9, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.35 });
     const swing = 0.5 + 0.5 * Math.sin(t * 0.7 - 1);

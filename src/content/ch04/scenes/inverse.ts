@@ -14,7 +14,7 @@ const mix = (from: Mat2, to: Mat2, k: number): Mat2 => [
 
 /** The inverse is the undo of the motion: applying it after M returns the grid to rest. */
 export default defineScene({
-  id: 'ch04/inverse', title: 'المعكوس كفكّ الحركة · Undo a transform', duration: 10, camera: '2d',
+  id: 'ch04/inverse', title: 'Undo a transform', duration: 10, camera: '2d',
   draw(g, { t }) {
     const forward = easeInOutCubic(progress(t, 0.5, 3));
     const backward = easeInOutCubic(progress(t, 5.5, 3));

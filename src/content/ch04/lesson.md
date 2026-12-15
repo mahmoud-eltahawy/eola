@@ -1,24 +1,24 @@
-# المعادلات والمصفوفة العكسية
+# Equations and the inverse matrix
 
-في الفصل السابق رأينا المصفوفة **حركة** تحرّك المستوى. الآن السؤال المعاكس: إذا عرفنا أين هبط المتجه، كيف نعرف من أين جاء؟ هذا هو حل {{linearSystem}}، وهو عكس الحركة.
+In the last chapter a {{matrix}} was a **motion** of the plane. Now the opposite question: if we know where a vector landed, how do we know where it came from? That is what solving a {{linearSystem}} means, and it is the inverse of the motion.
 
-- ترى المعادلة الواحدة **خطًا**، والنظام نقطة تقاطع.
-- تفكّ الحركة بـ{{inverse}}، وتعرف متى يستحيل ذلك.
-- تسمّي ما يمكن الوصول إليه {{columnSpace}}، وما ينهار إلى الصفر {{nullSpace}}، وتربط الكل بـ{{rank}}.
+- See one equation as a **line**, and a system as the intersection of lines.
+- Undo a map with the {{inverse}}, and know when that is impossible.
+- Name what can be reached (the {{columnSpace}}), what collapses to zero (the {{nullSpace}}), and connect it all with {{rank}}.
 
-## معادلة كخط
+## An equation is a line
 <!-- scene: line -->
-<!-- scene-alt: شبكة إحداثيات عليها المستقيم 2x + y = 4 وسهم عمودي عليه هو المتجه (2، 1). تتحرك نقطة على المستقيم مع تغير إحداثياتها، فتظل تحقق المعادلة طول الوقت. -->
+<!-- scene-alt: A coordinate grid with the line 2x + y = 4 and a perpendicular arrow for the vector (2, 1). A point slides along the line as its coordinates change, and the equation stays satisfied the whole time. -->
 
-المعادلة $2x + y = 4$ ليست رقمًا، بل **شرطًا**: كل نقطة تحققها تقع على خط.
+The equation $2x + y = 4$ is not a number: it is a **condition**. Every point satisfying it lies on one line.
 
-المتجه $(2, 1)$ (الرمادي) عمودي على الخط، ومعاملاته هي أرقام المعادلة. وإيجاد حل يعني إيجاد نقطة على الخط.
+The vector $(2, 1)$ (in grey) is perpendicular to the line, and its entries are the numbers of the equation. Solving the equation means finding a point on the line.
 
 > [!TIP]
-> **ربط بالكتاب المدرسي:** في المدرسة تحل $2x + y = 4$ بالتعويض: ضع $x = 0$ فتحصل على $y = 4$، وضع $y = 0$ فتحصل على $x = 2$. هذان زوجان على الخط نفسه، وأي زوج آخر تحصل عليه هو نقطة أخرى عليه.
+> The familiar school method works fine: set $x = 0$ to get $y = 4$, and set $y = 0$ to get $x = 2$. Those are two points on the same line; any other pair you find is another point on it.
 
 <!-- check: question -->
-أي نقطة تحقق $2x + y = 4$؟
+Which point satisfies $2x + y = 4$?
 
 - [ ] $(2, 1)$
 - [x] $(1, 2)$
@@ -26,23 +26,23 @@
 - [ ] $(0, 1)$
 
 > [!NOTE]
-> $2(1) + 2 = 4$. جرّب الباقي: $2(2)+1=5$، $2(3)+1=7$، $2(0)+1=1$.
+> $2(1) + 2 = 4$. Try the rest: $2(2)+1=5$, $2(3)+1=7$, $2(0)+1=1$.
 
 > [!TIP]
-> عوّض الزوج بالترتيب: الأول لـ$x$ والثاني لـ$y$، لا العكس.
+> Substitute the pair in order: the first number is $x$ and the second is $y$, not the other way round.
 
-## نظام كنقطة تقاطع
+## A system is an intersection
 <!-- scene: intersection -->
-<!-- scene-alt: شبكة إحداثيات يُرسم عليها مستقيمان واحدًا بعد الآخر: x + y = 3 وx − y = 1. يظهر عند تقاطعهما معيّن وتسمية الحل (2، 1). -->
+<!-- scene-alt: A coordinate grid where two lines are drawn one after the other: x + y = 3 and x − y = 1. A marker appears at their intersection with the label Solution (2, 1). -->
 
-معادلتان تعنيان خطين. حل النظام هو النقطة التي تنتمي للخطين معًا: **تقاطعهما**.
+Two equations mean two lines. A solution of the system is the point that belongs to both lines at once: their **intersection**.
 
-$x + y = 3$ و$x - y = 1$ يتقاطعان في $(2, 1)$: $2 + 1 = 3$ و$2 - 1 = 1$. وهذه النقطة هي «المجهولان» في الوقت نفسه.
+$x + y = 3$ and $x - y = 1$ meet at $(2, 1)$: $2 + 1 = 3$ and $2 - 1 = 1$. That one point is the pair of unknowns at the same time.
 
-الحل وحيد لأن الخطين يلتقيان في نقطة واحدة؛ لو تطابقا لكان هناك عدد لا نهائي من الحلول، ولو توازيا لما كان هناك حل.
+The solution is unique because the lines meet at a single point. If they were the same line there would be infinitely many solutions; if they were parallel there would be none.
 
 <!-- check: question -->
-ما حل النظام $x + y = 3$ و$x - y = 1$؟
+What is the solution of $x + y = 3$ and $x - y = 1$?
 
 - [ ] $(1, 2)$
 - [x] $(2, 1)$
@@ -50,136 +50,139 @@ $x + y = 3$ و$x - y = 1$ يتقاطعان في $(2, 1)$: $2 + 1 = 3$ و$2 - 1 =
 - [ ] $(3, 0)$
 
 > [!NOTE]
-> نجمع المعادلتين: $2x = 4$ أي $x = 2$، ثم من الأولى $y = 1$.
+> Add the equations: $2x = 4$, so $x = 2$, and then $y = 1$ from the first.
 
 > [!TIP]
-> الحل زوج مرتب $(x, y)$، فتحقق من كل معادلة بالتعويض بدلًا من الاعتماد على الشكل.
+> A solution is an ordered pair $(x, y)$: check it in both equations by substitution instead of trusting the picture.
 
-## المعكوس كفكّ الحركة
+## The inverse undoes the motion
 <!-- scene: inverse -->
-<!-- scene-alt: شبكة تتحرك من الشكل الأصلي إلى شكل مشوّه بالمصفوفة M، ثم تعود بالتدريج إلى الأصل كأنها فُكّت. تتغير التسمية من M إلى M⁻¹M مع عرض قيمة المحدد. -->
+<!-- scene-alt: A grid moving from its original shape to a shape distorted by the matrix M, then gradually returning as if it were undone. The label changes from M to M⁻¹M while the determinant value is shown. -->
 
-المصفوفة تحرّك المستوى. هل يمكن إرجاعه إلى مكانه؟ {{inverse}} يفعل ذلك بالضبط: تطبيق $M$ ثم $M^{-1}$ يعيد كل شيء كما كان.
+A matrix moves the plane. Can we put it back? The {{inverse}} does exactly that: apply $M$, then $M^{-1}$, and everything returns to where it started.
 
-لكن هذا ممكن فقط إذا لم «يسحق» التحويل بُعدًا: أي إذا كان {{determinant}} غير صفر. في الشكل نذهب ونعود.
+That is possible only when the map does not crush a dimension, that is, when the {{determinant}} is not zero. In the figure we go out and come back.
 
 > [!TIP]
-> تخيّل أنك تعيد شريط فيديو إلى الوراء: $M^{-1}$ هو الحركة نفسها بالاتجاه المعاكس. لو كانت الحركة تطوي الفضاء على خط، لما أمكن عكسها — وهذا هو دور المحدد.
+> Think of rewinding a video: $M^{-1}$ is the same motion in reverse. If the motion folded the plane onto a line, it cannot be rewound: that is exactly the role of the determinant.
 
 <!-- check: question -->
-ما معكوس المصفوفة $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$؟
+What is the inverse of $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$?
 
 - [x] $\begin{pmatrix} \frac{1}{2} & 0 \\ 0 & \frac{1}{3} \end{pmatrix}$
 - [ ] $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$
 - [ ] $\begin{pmatrix} \frac{1}{3} & 0 \\ 0 & \frac{1}{2} \end{pmatrix}$
-- [ ] لا يوجد معكوس
+- [ ] It has no inverse
 
 > [!NOTE]
-> المعكوس يفكّ كل اتجاه بقسمته على عامله: النصف أفقيًا والثلث رأسيًا. المحدد $6$ ليس صفرًا، فالمعكوس موجود.
+> The inverse undoes each direction by dividing by its factor: half horizontally and a third vertically. The determinant $6$ is not zero, so the inverse exists.
 
 > [!TIP]
-> كل محور يفكّ وحده: العنصر الكبير يحتاج معكوسًا صغيرًا، والصغير معكوسًا كبيرًا.
+> Each axis is undone on its own: a large entry needs a small inverse, and a small entry needs a large one.
 
-## عندما لا يوجد حل
+## When there is no solution
 <!-- scene: nosolution -->
-<!-- scene-alt: شبكة تتحول حتى يصطف عموداها تقريبًا على اتجاه واحد، فتنسحق الصورة على خط. يبقى سهم الهدف ثابتًا، ويظهر خط متقطع يمثل المدى المنهار، مع تسمية أن الهدف خارج المدى عندما يقترب المحدد من الصفر. -->
+<!-- scene-alt: A grid transforming until its two columns almost line up and the image squashes onto a line. The target arrow stays fixed, a dashed line marks the collapsed range, and a label says the target is outside the range as the determinant approaches zero. -->
 
-ماذا لو كان المحدد صفرًا؟ الأعمدة تصطف على خط واحد، والمستوى كله يُضغط على ذلك الخط. عندها إما أن يقع الهدف على الخط (فله عدد لا نهائي من الحلول) أو لا يقع عليه (فلا حل إطلاقًا).
+What if the determinant is zero? The columns line up on one line and the whole plane is squeezed onto it. Then either the target lies on that line (infinitely many solutions) or it does not (no solution at all).
 
-لا يمكن أن يكون هناك حل وحيد أبدًا.
+There can never be exactly one solution.
 
-وهذه هي الفكرة نفسها التي رأيتها مع المحدد: عندما تنضغط المساحة إلى صفر، تضيع المعلومة، ولا يمكن الرجوع منها.
+This is the same idea you saw with the determinant: when area collapses to zero, information is lost and cannot be recovered.
+
+> [!WARNING]
+> Common misconception: a zero determinant does not always mean “no solution”. It means “no unique solution”: either none, or infinitely many.
 
 <!-- check: question -->
-إذا كان محدد مصفوفة النظام صفرًا، فما حل النظام؟
+If the determinant of a system's matrix is zero, what are its solutions?
 
-- [ ] حل وحيد دائمًا
-- [x] قد لا يكون هناك حل، أو يكون عدد لا نهائي
-- [ ] عدد لا نهائي دائمًا
-- [ ] لا معنى للنظام
+- [ ] Always exactly one
+- [x] Either none, or infinitely many
+- [ ] Always infinitely many
+- [ ] The system makes no sense
 
 > [!NOTE]
-> الأعمدة تنهار على خط: إن كان الهدف على الخط فكل نقطة عليه حل، وإلا فلا حل.
+> The columns collapse onto a line: if the target is on that line every point of it is a solution, and if not there is no solution.
 
 > [!TIP]
-> انهيار المستوى على خط لا يحدد وحده إن كان الهدف على ذلك الخط أم لا. لذلك لا تستعجل بالجواب الواحد.
+> Collapsing the plane onto a line does not by itself decide whether the target lies on that line. Do not rush to a single answer.
 
-## فضاء الأعمدة
+## Column space
 <!-- scene: colspace -->
-<!-- scene-alt: شبكة ثابتة مع منزلقات لأربعة عناصر مصفوفة. يُرسم عمودا المصفوفة وهدف ثابت، ويتغير لون الهدف وتسميته بين «قابل للوصول» و«خارج المدى» حسب ما إذا كان في الفضاء المولّد من العمودين، مع قيمة المحدد. -->
+<!-- scene-alt: A fixed grid with sliders for four matrix entries. The two columns and a fixed target are drawn, and the target changes colour and label between “Reachable” and “Outside the range” depending on whether it lies in the span of the columns, with the determinant shown. -->
 
-كل ما يمكن أن ينتج عن التحويل يسمى {{columnSpace}}: هو {{span|الفضاء المولَّد}} من أعمدة المصفوفة. الهدف قابل للوصول إذا وفقط إذا كان فيه.
+Everything the map can produce is called the {{columnSpace}}: it is the {{span}} of the matrix's columns. A target is reachable exactly when it lies there.
 
-حرّك الأعمدة في الشكل وشاهد متى يصبح الهدف $\begin{pmatrix} 3 \\ 1 \end{pmatrix}$ داخل المدى ومتى يخرج منه.
+Move the columns in the figure and watch when the target $\begin{pmatrix} 3 \\ 1 \end{pmatrix}$ enters and leaves the range.
 
 > [!TIP]
-> فضاء الأعمدة هو «كل ما يمكن أن يحدث»: تخيّل مصباحًا يرمي ظل كل شكل ممكن؛ مجموعة الظلال هي المدى. الهدف القابل للوصول هو ظل له أصل.
+> The column space is “everything that can happen”: imagine a lamp casting the shadow of every possible shape. The set of shadows is the range, and a reachable target is a shadow with a source.
 
 <!-- check: question -->
-هل $\begin{pmatrix} 3 \\ 1 \end{pmatrix}$ في فضاء أعمدة $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$؟
+Is $\begin{pmatrix} 3 \\ 1 \end{pmatrix}$ in the column space of $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$?
 
-- [x] نعم
-- [ ] لا
-- [ ] فقط إذا كان المحدد صفرًا
-- [ ] لا يمكن تحديده
+- [x] Yes
+- [ ] No
+- [ ] Only if the determinant is zero
+- [ ] It cannot be determined
 
 > [!NOTE]
-> نحل $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$: $y = 1$ ثم $x + 2 = 3$ أي $x = 1$.
+> Solve $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$: $y = 1$, then $x + 2 = 3$, so $x = 1$.
 
 > [!TIP]
-> فضاء الأعمدة ليس قائمة الأعمدة نفسها، بل كل ما يستطيع مدها إليه.
+> The column space is not the list of columns itself, but everything their span can reach.
 
-## فضاء العدم
+## Null space
 <!-- scene: nullspace -->
-<!-- scene-alt: شبكة تتحول عبر مصفوفات تصل إلى رتبة منخفضة. يظهر خط اتجاه متقطع، ونقطتان مع صورتيهما تنزلقان نحو نقطة الأصل عندما ينعدم المحدد، مع تسمية «فضاء العدم: خط كامل». -->
+<!-- scene-alt: A grid transforming through matrices that reach a lower rank. A dashed direction line appears, and two points with their images slide toward the origin as the determinant vanishes, with the label “Null space: a whole line”. -->
 
-في الجهة المقابلة: بعض المتجهات تذهب إلى **الصفر**. مجموعتها تسمى {{nullSpace}}. عندما ينعدم المحدد، ينهار خط كامل كله إلى نقطة الأصل: فضاء العدم يصير خطًا، لا مجرد $\begin{pmatrix} 0 \\ 0 \end{pmatrix}$.
+On the other side: some vectors go to **zero**. Their set is the {{nullSpace}}. When the determinant vanishes, a whole line collapses to the origin: the null space becomes a line, not just $\begin{pmatrix} 0 \\ 0 \end{pmatrix}$.
 
 > [!TIP]
-> فضاء العدم هو «ما يضيع»: كل متجه فيه يذهب إلى المتجه الصفري، لا إلى مكان آخر.
+> The null space is “what gets lost”: every vector in it goes to the zero vector, not somewhere else.
 
 <!-- check: question -->
-ما فضاء عدم المصفوفة المحايدة $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$؟
+What is the null space of the identity matrix $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$?
 
-- [x] المتجه الصفري فقط
-- [ ] المستوى كله
-- [ ] خط مستقيم
-- [ ] لا وجود له
+- [x] Only the zero vector
+- [ ] The whole plane
+- [ ] A straight line
+- [ ] It does not exist
 
 > [!NOTE]
-> المصفوفة المحايدة لا تحرّك شيئًا: لا شيء غير الصفر يذهب إلى الصفر.
+> The identity does not move anything: nothing except zero goes to zero.
 
 > [!TIP]
-> فضاء العدم يجمع ما يذهب إلى الصفر، لا ما يبقى كما هو. اسأل: أي متجه يخرج صفرًا؟
+> The null space collects what goes to zero, not what stays the same. Ask: which vector comes out as zero?
 
-## الرتبة والبُعد
+## Rank and dimension
 <!-- scene: rank -->
-<!-- scene-alt: شبكة إحداثيات عليها عمود أول ثابت وعمود ثان يتأرجح حتى يصبح موازيًا له. تتحدث تسميتا الرتبة والعيب، ويظهر خط متقطع يمثل الصورة عندما تصبح الرتبة 1. -->
+<!-- scene-alt: A coordinate grid with a fixed first column and a second column swinging until it is parallel to it. The rank and nullity labels update, and a dashed line shows the image when the rank becomes 1. -->
 
-{{rank}} هو بُعد فضاء الأعمدة: عدد الأعمدة المستقلة. وبُعد فضاء العدم يُسمى العيب (nullity). ولمصفوفة $2\times 2$ دائمًا:
+The {{rank}} is the dimension of the column space: the number of independent columns. The dimension of the null space is called the nullity. For a $2\times 2$ matrix we always have
 
 $$
 \operatorname{rank}(A) + \operatorname{nullity}(A) = 2
 $$
 
-في الشكل: عندما يبتعد العمودان تكون الرتبة 2 والعيب 0، وعندما يصطفان تنخفض الرتبة إلى 1 ويرتفع العيب إلى 1.
+In the figure: when the columns are apart, the rank is 2 and the nullity is 0; when they line up, the rank drops to 1 and the nullity rises to 1.
 
 > [!TIP]
-> الرتبة تقيس كم بُعدًا **بقي** بعد التحويل، والعيب يقيس كم بُعدًا **ضاع**. مجموعهما دائمًا حجم المدخل.
+> Rank measures how many dimensions **remain** after the map; nullity measures how many are **lost**. Their sum is always the size of the input.
 
 > [!THINK]
-> فكّر: متى يكون للنظام أكثر من حل صحيح؟
+> When does a system have more than one correct solution?
 
 <!-- check: question -->
-ما رتبة $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$؟
+What is the rank of $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$?
 
 - [ ] 2
 - [x] 1
 - [ ] 0
-- [ ] لا يمكن تحديدها
+- [ ] It cannot be determined
 
 > [!NOTE]
-> العمود الثاني ضعف الأول، فلدينا عمود مستقل واحد فقط: الرتبة 1 (والعيب 1).
+> The second column is twice the first, so there is only one independent column: rank 1 (and nullity 1).
 
 > [!TIP]
-> الرتبة تعدّ الاتجاهات المستقلة، لا عدد الأعمدة غير الصفرية. هل يضيف العمود الثاني اتجاهًا جديدًا؟
+> Rank counts independent directions, not non-zero columns. Does the second column add a new direction?

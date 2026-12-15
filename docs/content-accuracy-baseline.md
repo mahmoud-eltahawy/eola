@@ -12,6 +12,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch01 · Vectors | 8 | 8 | 8 | 67 | 0 |
 | ch02 · Linear Combinations and Basis | 5 | 5 | 6 | 36 | 0 |
 | ch03 · Matrices and Transformations | 6 | 6 | 6 | 37 | 0 |
+| ch04 · Equations and the Inverse Matrix | 7 | 7 | 6 | 48 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -468,3 +469,158 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{composition}}: Applying one map after another: $B \circ A$ means apply $A$ first, then $B$, and its matrix is $BA$.
 - [ ] {{determinant}}: The factor by which areas change; zero means a dimension collapsed, and a negative value means orientation flipped.
 - [ ] {{unitSquare}}: The square with corners $(0,0)$, $(1,0)$, $(1,1)$ and $(0,1)$, with area 1.
+
+## ch04 · Equations and the Inverse Matrix
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `line`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `intersection`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `inverse`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `nosolution`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 5 `colspace`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 6 `nullspace`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 7 `rank`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: An equation is a line · scene ch04/line
+
+- [ ] line 1: `2x + y = 4`
+- [ ] line 3: `(2, 1)`
+- [ ] line 6: `x = 0`
+- [ ] line 6: `y = 4`
+- [ ] line 6: `y = 0`
+- [ ] line 6: `x = 2`
+- [ ] line 7: `2x + y = 4`
+- [ ] line 8: `(2, 1)`
+- [ ] line 9: `(1, 2)`
+- [ ] line 10: `(3, 1)`
+- [ ] line 11: `(0, 1)`
+- [ ] line 12: `2(1) + 2 = 4`
+- [ ] line 12: `2(2)+1=5`
+- [ ] line 12: `2(3)+1=7`
+- [ ] line 12: `2(0)+1=1`
+
+#### Section 2: A system is an intersection · scene ch04/intersection
+
+- [ ] line 3: `x + y = 3`
+- [ ] line 3: `x - y = 1`
+- [ ] line 3: `(2, 1)`
+- [ ] line 3: `2 + 1 = 3`
+- [ ] line 3: `2 - 1 = 1`
+- [ ] line 6: `x + y = 3`
+- [ ] line 6: `x - y = 1`
+- [ ] line 7: `(1, 2)`
+- [ ] line 8: `(2, 1)`
+- [ ] line 9: `(2, 2)`
+- [ ] line 10: `(3, 0)`
+- [ ] line 11: `2x = 4`
+- [ ] line 11: `x = 2`
+- [ ] line 11: `y = 1`
+
+#### Section 3: The inverse undoes the motion · scene ch04/inverse
+
+- [ ] line 1: `M^{-1}`
+- [ ] line 6: `M^{-1}`
+- [ ] line 7: `\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}`
+- [ ] line 8: `\begin{pmatrix} \frac{1}{2} & 0 \\ 0 & \frac{1}{3} \end{pmatrix}`
+- [ ] line 9: `\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}`
+- [ ] line 10: `\begin{pmatrix} \frac{1}{3} & 0 \\ 0 & \frac{1}{2} \end{pmatrix}`
+- [ ] line 12: `6`
+
+#### Section 4: When there is no solution · scene ch04/nosolution
+
+- No numeric claims.
+
+#### Section 5: Column space · scene ch04/colspace
+
+- [ ] line 3: `\begin{pmatrix} 3 \\ 1 \end{pmatrix}`
+- [ ] line 7: `\begin{pmatrix} 3 \\ 1 \end{pmatrix}`
+- [ ] line 7: `\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}`
+- [ ] line 12: `\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}`
+- [ ] line 12: `y = 1`
+- [ ] line 12: `x + 2 = 3`
+- [ ] line 12: `x = 1`
+
+#### Section 6: Null space · scene ch04/nullspace
+
+- [ ] line 1: `\begin{pmatrix} 0 \\ 0 \end{pmatrix}`
+- [ ] line 5: `\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}`
+
+#### Section 7: Rank and dimension · scene ch04/rank
+
+- [ ] line 1: `2\times 2`
+- [ ] line 3: `\operatorname{rank}(A) + \operatorname{nullity}(A) = 2`
+- [ ] line 14: `\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}`
+
+### Checkpoints
+
+- [ ] Section 1 (An equation is a line):
+  Question: Which point satisfies $2x + y = 4$?
+    Answers: · $(2, 1)$ | ✓ $(1, 2)$ | · $(3, 1)$ | · $(0, 1)$
+    Explanation: $2(1) + 2 = 4$. Try the rest: $2(2)+1=5$, $2(3)+1=7$, $2(0)+1=1$.
+- [ ] Section 2 (A system is an intersection):
+  Question: What is the solution of $x + y = 3$ and $x - y = 1$?
+    Answers: · $(1, 2)$ | ✓ $(2, 1)$ | · $(2, 2)$ | · $(3, 0)$
+    Explanation: Add the equations: $2x = 4$, so $x = 2$, and then $y = 1$ from the first.
+- [ ] Section 3 (The inverse undoes the motion):
+  Question: What is the inverse of $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$?
+    Answers: ✓ $\begin{pmatrix} \frac{1}{2} & 0 \\ 0 & \frac{1}{3} \end{pmatrix}$ | · $\begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$ | · $\begin{pmatrix} \frac{1}{3} & 0 \\ 0 & \frac{1}{2} \end{pmatrix}$ | · It has no inverse
+    Explanation: The inverse undoes each direction by dividing by its factor: half horizontally and a third vertically. The determinant $6$ is not zero, so the inverse exists.
+- [ ] Section 4 (When there is no solution):
+  Question: If the determinant of a system's matrix is zero, what are its solutions?
+    Answers: · Always exactly one | ✓ Either none, or infinitely many | · Always infinitely many | · The system makes no sense
+    Explanation: The columns collapse onto a line: if the target is on that line every point of it is a solution, and if not there is no solution.
+- [ ] Section 5 (Column space):
+  Question: Is $\begin{pmatrix} 3 \\ 1 \end{pmatrix}$ in the column space of $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$?
+    Answers: ✓ Yes | · No | · Only if the determinant is zero | · It cannot be determined
+    Explanation: Solve $\begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$: $y = 1$, then $x + 2 = 3$, so $x = 1$.
+- [ ] Section 6 (Null space):
+  Question: What is the null space of the identity matrix $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$?
+    Answers: ✓ Only the zero vector | · The whole plane | · A straight line | · It does not exist
+    Explanation: The identity does not move anything: nothing except zero goes to zero.
+- [ ] Section 7 (Rank and dimension):
+  Question: What is the rank of $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$?
+    Answers: · 2 | ✓ 1 | · 0 | · It cannot be determined
+    Explanation: The second column is twice the first, so there is only one independent column: rank 1 (and nullity 1).
+
+### Quiz keys
+
+- [ ] Question 1:
+  When does a matrix have an inverse?
+    Answers: · Always | ✓ When its determinant is not zero | · When it is square | · When its two columns are equal
+    Explanation: If the plane collapses onto a line, the motion cannot be undone: an inverse needs a map that loses no dimension.
+- [ ] Question 2:
+  What is the solution of $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$?
+    Answers: · $(1, 2)$ | · $(2, 2)$ | ✓ $(2, 1)$ | · $(3, 0)$
+    Explanation: Two equations: $x + y = 3$ and $x - y = 1$; adding them gives $2x = 4$, then $y = 1$.
+- [ ] Question 3:
+  What is the rank of the $2\times 2$ identity matrix?
+    Answers: · 0 | · 1 | ✓ 2 | · It depends on the vector
+    Explanation: Its columns are independent and span the whole plane.
+- [ ] Question 4:
+  What is the column space of a matrix whose determinant is zero?
+    Answers: · The whole plane | ✓ A line or a point only | · Always a single point | · It cannot be defined
+    Explanation: A collapsed dimension means the image is smaller than the plane.
+- [ ] Question 5:
+  What is the null space of $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$?
+    Answers: · Only the zero vector | ✓ A line in the direction $\begin{pmatrix} -2 \\ 1 \end{pmatrix}$ | · The whole plane | · A line in the direction $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$
+    Explanation: The first row gives $x + 2y = 0$, so $x = -2y$: every solution is a multiple of $\begin{pmatrix} -2 \\ 1 \end{pmatrix}$.
+- [ ] Question 6:
+  A $2\times 2$ matrix has rank 1. What is its nullity?
+    Answers: · 0 | ✓ 1 | · 2 | · 3
+    Explanation: $\operatorname{rank} + \operatorname{nullity} = 2$, so the nullity is $2 - 1 = 1$.
+
+### Terms
+
+- [ ] {{linearSystem}}: A set of linear equations in shared unknowns; its solution is the intersection point (or line, or nothing).
+- [ ] {{inverse}}: The map that undoes $M$: applying $M$ and then $M^{-1}$ returns everything. It exists only when the determinant is not zero.
+- [ ] {{columnSpace}}: Every possible output of the map: the span of the matrix's columns. A target is in the range exactly when it lies here.
+- [ ] {{nullSpace}}: Every vector the map sends to the zero vector. Its dimension is the nullity.
+- [ ] {{rank}}: The dimension of the column space: the number of independent columns. For a $2\times 2$ matrix, $\operatorname{rank} + \operatorname{nullity} = 2$.
+- [ ] {{identityMatrix}}: The matrix $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$: it moves nothing and is neutral under multiplication.

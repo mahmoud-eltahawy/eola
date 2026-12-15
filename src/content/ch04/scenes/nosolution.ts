@@ -8,7 +8,7 @@ const KEYS: readonly Mat2[] = [[1, 0, 0, 1], [1, 1.2, 0.5, 0.6], [1, 2, 0.5, 1]]
 const TARGET = [2, 2] as const;
 
 export default defineScene({
-  id: 'ch04/nosolution', title: 'عندما لا يوجد حل · No solution', duration: 10, camera: '2d',
+  id: 'ch04/nosolution', title: 'No solution', duration: 10, camera: '2d',
   draw(g, { t }) {
     const m = morphKeys(KEYS, t);
     const [a, b, c, d] = m;
@@ -21,7 +21,7 @@ export default defineScene({
     const collapse = Math.max(0, 1 - Math.abs(det(m)));
     if (collapse > 0) drawInfiniteLine(g, [0, 0], [a, c], COL.muted, { dashed: true, alpha: collapse * 0.9 });
     addLabel(g, `det = ${det(m).toFixed(2)}`, [3.8, 6.4], css(COL.muted), { fontSize: 38, scale: [2.4, 0.6] });
-    addLabel(g, 'الهدف', [TARGET[0] + 0.5, TARGET[1] + 0.4], css(COL.v), { fontSize: 38 });
-    if (collapse > 0.9) addLabel(g, 'الهدف خارج المدى: لا حل', [-5.2, -6.5], css(COL.y), { fontSize: 38, scale: [5, 0.8] });
+    addLabel(g, 'Target', [TARGET[0] + 0.5, TARGET[1] + 0.4], css(COL.v), { fontSize: 38 });
+    if (collapse > 0.9) addLabel(g, 'Target outside the range: no solution', [-5.2, -6.5], css(COL.y), { fontSize: 38, scale: [5, 0.8] });
   },
 });

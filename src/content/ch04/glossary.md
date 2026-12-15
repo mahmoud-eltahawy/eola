@@ -1,23 +1,23 @@
 ## {{linearSystem}}
 
-مجموعة معادلات خطية في مجهولات مشتركة؛ حلها نقطة التقاطع (أو خط، أو لا حل).
+A set of linear equations in shared unknowns; its solution is the intersection point (or line, or nothing).
 
 ## {{inverse}}
 
-التحويل الذي يفكّ $M$: تطبيق $M$ ثم $M^{-1}$ يعيد كل شيء. يوجد فقط إذا كان المحدد غير صفر.
+The map that undoes $M$: applying $M$ and then $M^{-1}$ returns everything. It exists only when the determinant is not zero.
 
 ## {{columnSpace}}
 
-كل النواتج الممكنة للتحويل: الفضاء المولَّد من أعمدة المصفوفة. الهدف في المدى إذا وفقط إذا كان فيها.
+Every possible output of the map: the span of the matrix's columns. A target is in the range exactly when it lies here.
 
 ## {{nullSpace}}
 
-كل المتجهات التي يرسلها التحويل إلى المتجه الصفري. بُعدها هو العيب (nullity).
+Every vector the map sends to the zero vector. Its dimension is the nullity.
 
 ## {{rank}}
 
-بُعد فضاء الأعمدة: عدد الأعمدة المستقلة. ولمصفوفة $2\times 2$: $\operatorname{rank} + \operatorname{nullity} = 2$.
+The dimension of the column space: the number of independent columns. For a $2\times 2$ matrix, $\operatorname{rank} + \operatorname{nullity} = 2$.
 
 ## {{identityMatrix}}
 
-المصفوفة $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$: لا تحرّك شيئًا، وهي محايدة في الضرب.
+The matrix $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$: it moves nothing and is neutral under multiplication.

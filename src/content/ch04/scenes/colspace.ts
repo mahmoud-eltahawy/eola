@@ -6,7 +6,7 @@ const TARGET = [3, 1] as const;
 
 /** The column space is everything A can output: the target is reachable iff it lies in the span of the columns. */
 export default defineScene({
-  id: 'ch04/colspace', title: 'فضاء الأعمدة · Column space', duration: 10, camera: '2d',
+  id: 'ch04/colspace', title: 'Column space', duration: 10, camera: '2d',
   controls: [control('a', 'a', 1), control('b', 'b', 0), control('c', 'c', 0), control('d', 'd', 1)],
   draw(g, { params: { a, b, c, d } }) {
     drawGrid(g, { plane: 'xy', alpha: 0.35 });
@@ -17,7 +17,7 @@ export default defineScene({
     drawVector3(g, [0, 0], [a, c], COL.x, { headLength: 0.25 });
     drawVector3(g, [0, 0], [b, d], COL.y, { headLength: 0.25 });
     drawVector3(g, [0, 0], TARGET, reachable ? COL.v : COL.muted, { headLength: 0.25, alpha: reachable ? 1 : 0.5 });
-    addLabel(g, reachable ? 'قابل للوصول' : 'خارج المدى', [3.4, 1.6], css(reachable ? COL.v : COL.muted), { fontSize: 38, scale: [3, 0.75] });
+    addLabel(g, reachable ? 'Reachable' : 'Outside the range', [3.4, 1.6], css(reachable ? COL.v : COL.muted), { fontSize: 38, scale: [3, 0.75] });
     addLabel(g, `det = ${determinant.toFixed(2)}`, [-5.5, 6.4], css(COL.muted), { fontSize: 36, scale: [2.4, 0.6] });
   },
 });
