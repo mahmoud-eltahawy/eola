@@ -4,8 +4,7 @@ import { clamp } from '~/core/math';
 import { advance, finish, replay as replayClock, startClock, statusOf, toggle, type Clock, type StageStatus } from './clock';
 import { err, ok, type Result } from '~/core/result';
 import type { G, ParamValues, Scene } from './types';
-
-const HALF_HEIGHT = 8;
+import { HALF_HEIGHT, viewHalfExtents, worldPerPixel } from './view';
 
 /** Upper bound on cached label textures; least-recently-used entries are disposed first. */
 const TEXTURE_CACHE_LIMIT = 256;
@@ -13,17 +12,6 @@ const TEXTURE_CACHE_LIMIT = 256;
 const ADAPT_EVERY = 120;
 const SLOW_FRAME_MS = 24;
 const FAST_FRAME_MS = 12;
-
-/**
- * Half-extents of the 2D ortho view for a given aspect ratio: the ±HALF_HEIGHT authoring box
- * always fits, so a scene drawn within ±8 is visible on every screen shape (a narrow column
- * shows more vertically instead of cropping horizontally).
- */
-export function viewHalfExtents(aspect: number): { readonly halfW: number; readonly halfH: number } {
-  if (!(aspect > 0)) return { halfW: HALF_HEIGHT, halfH: HALF_HEIGHT };
-  const halfW = Math.max(HALF_HEIGHT, HALF_HEIGHT * aspect);
-  return { halfW, halfH: halfW / aspect };
-}
 
 /**
  * Next pixel ratio for a sustained average frame time: step down when frames are slow, step up
@@ -244,6 +232,7 @@ export class Stage {
   #graphics(): G {
     return {
       scene: this.#scene,
+      camera: this.#def?.camera ?? '2d',
       size: { width: this.#host.clientWidth, height: this.#host.clientHeight },
       dpr: this.#renderer.getPixelRatio(),
       track: (...resources) => { for (const r of resources) this.#disposables.add(r); },
@@ -342,9 +331,9 @@ export class Stage {
         this.#orbit.theta = drag.theta - dx * 0.008;
         this.#orbit.phi = clamp(drag.phi + dy * 0.008, 0.15, Math.PI - 0.15);
       } else {
-        const worldPerPixel = ((2 * HALF_HEIGHT) / this.#host.clientHeight) / this.#cam2.zoom;
-        this.#cam2.position.x = drag.camX - dx * worldPerPixel;
-        this.#cam2.position.y = drag.camY + dy * worldPerPixel;
+        const wpp = worldPerPixel(this.#host.clientWidth, this.#host.clientHeight) / this.#cam2.zoom;
+        this.#cam2.position.x = drag.camX - dx * wpp;
+        this.#cam2.position.y = drag.camY + dy * wpp;
       }
       this.#dirty = true;
     }, { signal });

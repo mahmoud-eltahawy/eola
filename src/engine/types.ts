@@ -9,6 +9,7 @@ export interface Freeable { dispose(): void }
 /** Per-frame drawing surface handed to scenes and helpers. */
 export interface G {
   readonly scene: THREE.Scene;
+  readonly camera: CameraKind;
   readonly size: { readonly width: number; readonly height: number };
   /** Device pixel ratio to draw 2D label canvases at. */
   readonly dpr: number;

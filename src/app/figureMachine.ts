@@ -66,10 +66,11 @@ export const initialFigureState: FigureState = {
   hasCheckpoint: false,
 };
 
-/** A checkpoint is pending: it exists, has not passed, and its card is showing. */
-const gatePending = (s: FigureState): boolean => s.hasCheckpoint && !s.passed && s.phase !== 'idle';
-
-const relock = (s: FigureState): FigureState => ({ ...s, lock: s.playing || gatePending(s) });
+/**
+ * Scrolling is locked only while an animation is actually playing. A pending checkpoint
+ * does not trap the page: `canActivateSection` prevents skipping it, so reading stays free.
+ */
+const relock = (s: FigureState): FigureState => ({ ...s, lock: s.playing });
 
 const passed = (s: FigureState): FigureState => ({
   ...s, phase: 'idle', revealed: false, passed: true, attempts: 0, picked: undefined, lock: false,
@@ -87,7 +88,7 @@ export function reduce(state: FigureState, event: FigureEvent): FigureState {
           const done = { ...state, playing: false };
           // The animation is over: offer the green confirmation, never the question straight away.
           if (!done.hasCheckpoint || done.passed || done.phase !== 'idle') return relock(done);
-          return { ...done, phase: 'confirm', revealed: true, lock: true };
+          return { ...done, phase: 'confirm', revealed: true, lock: false };
         }
       }
     // status is handled by the exhaustive inner switch above
@@ -95,7 +96,7 @@ export function reduce(state: FigureState, event: FigureEvent): FigureState {
       const phase: FigurePhase = !event.animate && event.hasCheckpoint && !event.passed ? 'confirm' : 'idle';
       return {
         phase,
-        lock: event.animate || phase === 'confirm',
+        lock: event.animate,
         revealed: phase !== 'idle',
         passed: event.passed,
         attempts: 0,
@@ -106,17 +107,17 @@ export function reduce(state: FigureState, event: FigureEvent): FigureState {
     }
     case 'confirm':
       if (state.phase !== 'confirm') return state;
-      return { ...state, phase: 'task', revealed: true, lock: true };
+      return { ...state, phase: 'task', revealed: true, lock: false };
     case 'pick':
       if (state.phase !== 'task') return state;
-      // A wrong pick keeps the card up with feedback: no scrolling, no hidden explanation.
+      // A wrong pick keeps the card up with feedback; the page stays readable.
       return event.correct
         ? passed(state)
-        : { ...state, phase: 'feedback', revealed: true, attempts: state.attempts + 1, picked: event.index, lock: true };
+        : { ...state, phase: 'feedback', revealed: true, attempts: state.attempts + 1, picked: event.index, lock: false };
     case 'review':
-      return state.phase === 'feedback' ? { ...state, phase: 'review', revealed: true, lock: true } : state;
+      return state.phase === 'feedback' ? { ...state, phase: 'review', revealed: true, lock: false } : state;
     case 'dismissReview':
-      return state.phase === 'review' ? { ...state, phase: 'feedback', revealed: true, lock: true } : state;
+      return state.phase === 'review' ? { ...state, phase: 'feedback', revealed: true, lock: false } : state;
     case 'pass':
       return state.passed ? state : passed(state);
     case 'replay':

@@ -49,14 +49,14 @@ describe('figureMachine', () => {
     expect(s.lock).toBe(true);
   });
 
-  test('finishing with a pending checkpoint offers the confirmation and stays locked', () => {
+  test('finishing with a pending checkpoint offers the confirmation without trapping the page', () => {
     const s = reduce(
       reduce(initialFigureState, { type: 'sceneChanged', hasCheckpoint: true, passed: false, animate: true }),
       { type: 'status', phase: 'finished' },
     );
     expect(s.phase).toBe('confirm');
     expect(s.revealed).toBe(true);
-    expect(s.lock).toBe(true);
+    expect(s.lock).toBe(false);
   });
 
   test('finishing without a checkpoint unlocks', () => {
@@ -84,16 +84,16 @@ describe('figureMachine', () => {
     expect(reduce(playing, { type: 'status', phase: 'paused' }).lock).toBe(false);
   });
 
-  test('pausing keeps the lock while the checkpoint card is showing', () => {
+  test('pausing releases the lock while the checkpoint card is showing', () => {
     const s = reduce(confirmState(), { type: 'status', phase: 'paused' });
     expect(s.phase).toBe('confirm');
-    expect(s.lock).toBe(true);
+    expect(s.lock).toBe(false);
   });
 
   test('confirm reveals the question only from the confirmation phase', () => {
     expect(reduce(initialFigureState, { type: 'confirm' })).toBe(initialFigureState);
     const s = reduce(confirmState(), { type: 'confirm' });
-    expect(s).toMatchObject({ phase: 'task', revealed: true, lock: true });
+    expect(s).toMatchObject({ phase: 'task', revealed: true, lock: false });
   });
 
   test('a correct pick passes, unlocks and hides the card', () => {
@@ -103,11 +103,11 @@ describe('figureMachine', () => {
 
   test('a wrong pick keeps the card and the lock, then replay re-offers the question', () => {
     const failed = reduce(taskState(), { type: 'pick', correct: false, index: 1 });
-    expect(failed).toMatchObject({ phase: 'feedback', revealed: true, attempts: 1, picked: 1, lock: true, passed: false });
+    expect(failed).toMatchObject({ phase: 'feedback', revealed: true, attempts: 1, picked: 1, lock: false, passed: false });
     const replaying = reduce(failed, { type: 'replay' });
     expect(replaying).toMatchObject({ phase: 'idle', revealed: false, playing: true, lock: true, attempts: 1 });
     const finished = reduce(replaying, { type: 'status', phase: 'finished' });
-    expect(finished).toMatchObject({ phase: 'confirm', attempts: 1, lock: true });
+    expect(finished).toMatchObject({ phase: 'confirm', attempts: 1, lock: false });
     const back = reduce(finished, { type: 'confirm' });
     expect(back).toMatchObject({ phase: 'task', attempts: 1 });
   });
@@ -115,8 +115,8 @@ describe('figureMachine', () => {
   test('review opens from feedback and returns to it', () => {
     const failed = reduce(taskState(), { type: 'pick', correct: false, index: 0 });
     const review = reduce(failed, { type: 'review' });
-    expect(review).toMatchObject({ phase: 'review', revealed: true, lock: true, attempts: 1 });
-    expect(reduce(review, { type: 'dismissReview' })).toMatchObject({ phase: 'feedback', revealed: true, lock: true, attempts: 1 });
+    expect(review).toMatchObject({ phase: 'review', revealed: true, lock: false, attempts: 1 });
+    expect(reduce(review, { type: 'dismissReview' })).toMatchObject({ phase: 'feedback', revealed: true, lock: false, attempts: 1 });
     expect(reduce(taskState(), { type: 'review' }).phase).toBe('task');
   });
 
@@ -130,7 +130,7 @@ describe('figureMachine', () => {
 
   test('scene switch to an already watched scene offers the confirmation immediately', () => {
     const s = reduce(initialFigureState, { type: 'sceneChanged', hasCheckpoint: true, passed: false, animate: false });
-    expect(s).toMatchObject({ phase: 'confirm', revealed: true, lock: true, playing: false });
+    expect(s).toMatchObject({ phase: 'confirm', revealed: true, lock: false, playing: false });
   });
 
   test('scene switch to a passed checkpoint stays idle and unlocked', () => {
@@ -158,13 +158,13 @@ describe('figureMachine', () => {
     const withGate = reduce(playing, { type: 'sceneChanged', hasCheckpoint: true, passed: false, animate: true });
     const confirm = reduce(withGate, { type: 'status', phase: 'finished' });
     expect(effectsOf({ type: 'status', phase: 'finished' }, withGate, confirm))
-      .toEqual(['showText', 'offerConfirm', 'focusCheckpoint', 'announceReveal']);
+      .toEqual(['unlock', 'showText', 'offerConfirm', 'focusCheckpoint', 'announceReveal']);
 
     const task = reduce(confirm, { type: 'confirm' });
     expect(effectsOf({ type: 'confirm' }, confirm, task)).toEqual(['hideText', 'focusCheckpoint', 'announceQuestion']);
 
     const done = reduce(task, { type: 'pick', correct: true, index: 0 });
-    expect(effectsOf({ type: 'pick', correct: true, index: 0 }, task, done)).toEqual(['unlock', 'showText', 'passed']);
+    expect(effectsOf({ type: 'pick', correct: true, index: 0 }, task, done)).toEqual(['showText', 'passed']);
   });
 
   test('effects: landing on a passed section does not fire the pass side effects', () => {

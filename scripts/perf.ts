@@ -129,6 +129,7 @@ function drawFrame(
   const reports: string[] = [];
   const g: G = {
     scene: scene3,
+    camera: scene.camera,
     size: { width: 1280, height: 800 },
     dpr: 1,
     track: (...resources) => {

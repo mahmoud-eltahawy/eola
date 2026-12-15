@@ -61,7 +61,7 @@ export function TopBar(props: { readonly current: ChapterId | undefined }): JSX.
         'padding-left': 'max(1.25rem, env(safe-area-inset-left))',
       }}
     >
-      <a class="order-1 font-bold whitespace-nowrap text-accent no-underline" href="?overview=1">Linear Algebra, Built Up</a>
+      <a class="order-1 font-bold whitespace-nowrap text-accent no-underline" href="?overview=1">Linear Algebra<span class="hidden sm:inline">, Built Up</span></a>
       <nav class="episodes order-3 flex min-w-0 basis-full gap-1.5 overflow-x-auto [scrollbar-width:thin] md:order-2 md:basis-auto md:flex-1" onWheel={onWheel}>
         <For each={CURRICULUM}>
           {(c, i) => (

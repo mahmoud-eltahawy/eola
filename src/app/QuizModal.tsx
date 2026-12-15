@@ -152,10 +152,12 @@ export function QuizModal(props: QuizModalProps): JSX.Element {
                           disabled={picked() !== undefined}
                           onClick={() => { setS((st) => pick(st, i())); }}
                         >
-                          <span class={answerKeyClass(stateOf(i(), correctIndexOf(q())))}>{String.fromCharCode(65 + i())}</span>
-                          <span class="rich flex-1 text-start leading-[1.6]" innerHTML={text} />
+                          <span class="grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3">
+                            <span class={answerKeyClass(stateOf(i(), correctIndexOf(q())))}>{String.fromCharCode(65 + i())}</span>
+                            <span class="rich min-w-0 text-start leading-[1.7]" innerHTML={text} />
+                            <span aria-hidden="true" class="w-5 shrink-0 text-center text-lg leading-none font-bold">{answerIcon(stateOf(i(), correctIndexOf(q())))}</span>
+                          </span>
                           <span class="sr-only">{answerStateLabel(stateOf(i(), correctIndexOf(q())))}</span>
-                          <span aria-hidden="true" class="w-5 shrink-0 text-center text-lg leading-none font-bold">{answerIcon(stateOf(i(), correctIndexOf(q())))}</span>
                         </button>
                       )}
                     </For>

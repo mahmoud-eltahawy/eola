@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
-import { adaptPixelRatio, viewHalfExtents } from './stage';
+import { adaptPixelRatio } from './stage';
+import { viewHalfExtents } from './view';
 
 describe('viewHalfExtents', () => {
   test('the ±8 authoring box is visible on every aspect ratio', () => {

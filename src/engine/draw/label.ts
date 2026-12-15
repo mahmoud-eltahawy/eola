@@ -1,9 +1,22 @@
 import * as THREE from 'three';
+import { clamp } from '~/core/math';
 import type { G, Pt } from '../types';
+import { HALF_HEIGHT, worldPerPixel } from '../view';
+
+/** Smallest on-screen text height we accept before growing a label (short canvases need more). */
+const MIN_TEXT_PX_SHORT = 14;
+const MIN_TEXT_PX_TALL = 11;
+const SHORT_CANVAS_PX = 500;
+/** Labels may not grow wider than this (the visible box is at least ±8). */
+const MAX_LABEL_WIDTH = 10;
+
+const minTextPx = (g: G): number => (g.size.height < SHORT_CANVAS_PX ? MIN_TEXT_PX_SHORT : MIN_TEXT_PX_TALL);
 
 export interface LabelOpts {
   readonly fontSize?: number;
   readonly scale?: readonly [number, number];
+  /** Minimum on-screen text height; 0 keeps the authored scale for decorative labels. */
+  readonly minPx?: number;
 }
 
 interface Surface {
@@ -46,6 +59,14 @@ function place(g: G, tex: THREE.CanvasTexture, pos: Pt, sx: number, sy: number):
   g.track(mat);
 }
 
+/** Keep a 2D label's sprite inside the guaranteed ±8 box (3D has a perspective view). */
+function insideBox(g: G, pos: Pt, sx: number, sy: number): Pt {
+  if (g.camera !== '2d') return pos;
+  const x = clamp(pos[0], -HALF_HEIGHT + sx / 2, HALF_HEIGHT - sx / 2);
+  const y = clamp(pos[1], -HALF_HEIGHT + sy / 2, HALF_HEIGHT - sy / 2);
+  return pos[2] === undefined ? [x, y] : [x, y, pos[2]];
+}
+
 export function addLabel(g: G, text: string, pos: Pt, color: string, opts: LabelOpts = {}): void {
   const fontSize = opts.fontSize ?? 64;
   const tex = texture(g, `label|${g.dpr}|${color}|${fontSize}|${text}`, 512, 128, ({ ctx }) => {
@@ -56,8 +77,18 @@ export function addLabel(g: G, text: string, pos: Pt, color: string, opts: Label
     ctx.fillText(text, 256, 64);
   });
   if (tex === undefined) return;
-  const [sx, sy] = opts.scale ?? [2, 0.5];
-  place(g, tex, pos, sx, sy);
+  const [baseX, baseY] = opts.scale ?? [2, 0.5];
+  const wpp = worldPerPixel(g.size.width, g.size.height);
+  // Grow the sprite until the text is readable; the texture is 128 tall and the text em is fontSize.
+  const minPx = opts.minPx ?? minTextPx(g);
+  let sy = Math.max(baseY, (minPx * wpp * 128) / fontSize);
+  let sx = baseX * (sy / baseY);
+  if (sx > MAX_LABEL_WIDTH) {
+    const shrink = MAX_LABEL_WIDTH / sx;
+    sx *= shrink;
+    sy *= shrink;
+  }
+  place(g, tex, insideBox(g, pos, sx, sy), sx, sy);
 }
 
 export interface MatrixLabelOpts {
@@ -103,6 +134,8 @@ export function addMatrixLabel(
     ctx.stroke();
   });
   if (tex === undefined) return;
-  const k = (opts.rowHeight ?? 0.9) / rh;
-  place(g, tex, pos, W * k, H * k);
+  const wpp = worldPerPixel(g.size.width, g.size.height);
+  const minK = (minTextPx(g) * wpp) / fontSize;
+  const k = Math.min(MAX_LABEL_WIDTH / W, Math.max((opts.rowHeight ?? 0.9) / rh, minK));
+  place(g, tex, insideBox(g, pos, W * k, H * k), W * k, H * k);
 }

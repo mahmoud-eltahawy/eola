@@ -16,7 +16,7 @@ export default defineScene({
   draw(g, { t }) {
     drawInfiniteLine(g, [0, 0, 0], [1, 0, 0], COL.text, { thickness: 1.5, alpha: 0.7 });
     drawSegments(g, TICK_SEGMENTS, COL.muted, { alpha: 0.6 });
-    for (const i of TICKS) addLabel(g, String(i), [i, -0.45], css(COL.muted), { fontSize: 32 });
+    for (const i of TICKS) addLabel(g, String(i), [i, -0.45], css(COL.muted), { fontSize: 32, minPx: 0 });
 
     // step 1: 0 -> 2, then step 2: 2 -> 7 (head to tail)
     const p1 = easeOutCubic(progress(t, 1.2, 1.2));

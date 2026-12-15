@@ -13,6 +13,7 @@ if (!('document' in globalThis)) {
 
 const fakeG = (scene3: THREE.Scene, reports: string[]): G => ({
   scene: scene3,
+  camera: '2d',
   size: { width: 800, height: 600 },
   dpr: 1,
   track: () => { /* the test frame is thrown away, nothing to free */ },

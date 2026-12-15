@@ -10,36 +10,48 @@ import { setParam, valuesFor } from './state';
 import { answerClass, statusLabel } from './ui';
 
 function Controls(props: { readonly scene: Scene }): JSX.Element {
+  const [open, setOpen] = createSignal(false);
   return (
     <Show when={props.scene.controls.length > 0}>
       <div
-        class="absolute inset-x-3 z-[8] grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-x-4 gap-y-1.5 rounded-xl bg-black/75 px-3.5 py-2.5 text-[13px] text-muted backdrop-blur-md [direction:ltr]"
+        class="absolute inset-x-3 z-[8] flex flex-col items-stretch gap-1.5"
         style={{ bottom: 'calc(0.75rem + env(safe-area-inset-bottom))' }}
       >
-        <For each={props.scene.controls}>
-          {(c) => {
-            const value = (): number => valuesFor(props.scene)[c.id] ?? c.value;
-            const id = (): string => `slider-${props.scene.id}-${c.id}`;
-            return (
-              <label class="grid grid-cols-[auto_1fr_auto] items-center gap-2">
-                <span class="font-semibold text-fg">{c.label}</span>
-                <input
-                  id={id()}
-                  class="h-11 w-full accent-accent"
-                  type="range"
-                  min={c.min}
-                  max={c.max}
-                  step={c.step}
-                  value={value()}
-                  aria-label={c.label}
-                  aria-valuetext={`${c.label}: ${value()}`}
-                  onInput={(e) => { setParam(props.scene.id, c.id, e.currentTarget.valueAsNumber); }}
-                />
-                <output for={id()} class="min-w-[2.2em] text-end font-mono text-accent">{value()}</output>
-              </label>
-            );
-          }}
-        </For>
+        <button
+          class="self-start cursor-pointer rounded-full bg-black/75 px-3 py-1 text-xs text-fg backdrop-blur-md md:hidden"
+          aria-expanded={open() ? 'true' : 'false'}
+          onClick={() => { setOpen((v) => !v); }}
+        >
+          {open() ? 'Hide controls' : 'Controls'}
+        </button>
+        <div
+          class={`${open() ? 'grid' : 'hidden'} max-h-[32dvh] grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-x-4 gap-y-1.5 overflow-y-auto rounded-xl bg-black/75 px-3.5 py-2.5 text-[13px] text-muted backdrop-blur-md [direction:ltr] md:grid md:max-h-none`}
+        >
+          <For each={props.scene.controls}>
+            {(c) => {
+              const value = (): number => valuesFor(props.scene)[c.id] ?? c.value;
+              const id = (): string => `slider-${props.scene.id}-${c.id}`;
+              return (
+                <label class="grid grid-cols-[auto_1fr_auto] items-center gap-2">
+                  <span class="font-semibold text-fg">{c.label}</span>
+                  <input
+                    id={id()}
+                    class="h-11 w-full accent-accent"
+                    type="range"
+                    min={c.min}
+                    max={c.max}
+                    step={c.step}
+                    value={value()}
+                    aria-label={c.label}
+                    aria-valuetext={`${c.label}: ${value()}`}
+                    onInput={(e) => { setParam(props.scene.id, c.id, e.currentTarget.valueAsNumber); }}
+                  />
+                  <output for={id()} class="min-w-[2.2em] text-end font-mono text-accent">{value()}</output>
+                </label>
+              );
+            }}
+          </For>
+        </div>
       </div>
     </Show>
   );
@@ -67,7 +79,6 @@ export function Figure(props: FigureProps): JSX.Element {
   // The reducer state itself: `dispatch` reads this, never the signal back, because signal writes
   // inside a computation (an effect, a batched event) are only visible after the batch flushes.
   let current: FigureState = initialFigureState;
-  const [nudge, setNudge] = createSignal(false);
   const [passedFlash, setPassedFlash] = createSignal(false);
   const [polite, setPolite] = createSignal('');
   const [assertive, setAssertive] = createSignal('');
@@ -84,7 +95,6 @@ export function Figure(props: FigureProps): JSX.Element {
   let teardownStage: (() => void) | undefined;
   let stopAttempts: (() => void) | undefined;
   let springTimer: ReturnType<typeof setTimeout> | undefined;
-  let nudgeTimer: ReturnType<typeof setTimeout> | undefined;
   let flashTimer: ReturnType<typeof setTimeout> | undefined;
 
   const checkpoint = (): Checkpoint | undefined => props.section?.checkpoint;
@@ -164,12 +174,6 @@ export function Figure(props: FigureProps): JSX.Element {
     springTimer = setTimeout(() => { setShift(0, false); }, 420);
   };
 
-  const nudgePanel = (): void => {
-    setNudge(true);
-    if (nudgeTimer !== undefined) clearTimeout(nudgeTimer);
-    nudgeTimer = setTimeout(() => { setNudge(false); }, 600);
-  };
-
   /** Hide the lesson text while the question is on screen (so it cannot be answered by copying it). */
   const markHost = (on: boolean): void => {
     const host = untrack(() => props.checkpointHost());
@@ -195,9 +199,7 @@ export function Figure(props: FigureProps): JSX.Element {
       onRelease: () => {
         setShift(0, true);
         // Read the machine now (never right after a write): the gesture ends long after the dispatch.
-        const s = current;
-        if (s.playing) setSkipVisible(true);
-        else if (s.phase !== 'idle') nudgePanel();
+        if (current.playing) setSkipVisible(true);
       },
     });
   };
@@ -299,7 +301,6 @@ export function Figure(props: FigureProps): JSX.Element {
       const hasCheckpoint = untrack(() => checkpoint() !== undefined);
       setSkipVisible(false);
       setPassedFlash(false);
-      setNudge(false);
       if (s === undefined || section === undefined) {
         dispatch({ type: 'sceneChanged', hasCheckpoint, passed, animate: false });
         return;
@@ -321,12 +322,11 @@ export function Figure(props: FigureProps): JSX.Element {
     markHost(false);
     setScrollLocked(false);
     clearSpring();
-    if (nudgeTimer !== undefined) clearTimeout(nudgeTimer);
     if (flashTimer !== undefined) clearTimeout(flashTimer);
   });
 
   return (
-    <section class="sticky top-[var(--topbar-h,52px)] z-[5] -mx-1 h-[40dvh] self-start md:mx-0 md:my-2 md:h-[calc(100dvh-76px)]">
+    <section class="sticky top-[var(--topbar-h,52px)] z-[5] -mx-1 h-[40dvh] max-h-[calc(100dvh-var(--topbar-h,52px))] min-h-0 self-start md:mx-0 md:my-2 md:h-[calc(100dvh-76px)]">
       <div class="sr-only" aria-live="polite" aria-atomic="true">{polite()}</div>
       <div class="sr-only" aria-live="assertive" aria-atomic="true">{assertive()}</div>
       <div class="relative h-full overflow-hidden rounded-[14px] border border-line" ref={(el) => { hostEl = el; mountStage(); }}>
@@ -374,7 +374,7 @@ export function Figure(props: FigureProps): JSX.Element {
                   tabindex={-1}
                   role="group"
                   aria-label={machine().phase === 'review' ? 'Section review' : 'Checkpoint question'}
-                  class={`my-4 rounded-xl border p-4 ${nudge() ? 'border-bad ring-2 ring-bad/60' : 'border-line'} bg-panel/70`}
+                  class="my-4 rounded-xl border border-line bg-panel/70 p-4"
                 >
                   <Show when={machine().phase === 'confirm'}>
                     <button

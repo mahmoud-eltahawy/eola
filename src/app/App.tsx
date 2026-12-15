@@ -24,7 +24,7 @@ const loadFigure = async (): Promise<{ readonly Figure: typeof import('./Figure'
 const Figure = lazy(loadFigure, { export: 'Figure' });
 
 /** Height/position shared by the figure, its skeleton and its failure notice. */
-const FIGURE_SHELL = 'sticky top-[var(--topbar-h,52px)] z-[5] -mx-1 h-[40dvh] self-start md:mx-0 md:my-2 md:h-[calc(100dvh-76px)]';
+const FIGURE_SHELL = 'sticky top-[var(--topbar-h,52px)] z-[5] -mx-1 h-[40dvh] max-h-[calc(100dvh-var(--topbar-h,52px))] min-h-0 self-start md:mx-0 md:my-2 md:h-[calc(100dvh-76px)]';
 
 /** Placeholder with the figure's exact dimensions, so the text does not jump when the chunk lands. */
 function FigureSkeleton(): JSX.Element {

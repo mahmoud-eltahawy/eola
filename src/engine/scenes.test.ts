@@ -51,12 +51,13 @@ interface Frame {
   readonly reports: string[];
 }
 
-function newFrame(): Frame {
+function newFrame(scene: Scene): Frame {
   const root = new THREE.Scene();
   const tracked: Freeable[] = [];
   const reports: string[] = [];
   const g: G = {
     scene: root,
+    camera: scene.camera,
     size: { width: 1280, height: 800 },
     dpr: 1,
     track: (...resources) => { for (const r of resources) tracked.push(r); },
@@ -157,7 +158,7 @@ function watchDisposal(resources: readonly Resource[]): Set<Resource> {
 
 /** One frame of the soak: draw, collect, clear + dispose, and report what leaked. */
 function soakFrame(source: string, scene: Scene, t: number, params: ParamValues): readonly string[] {
-  const frame = newFrame();
+  const frame = newFrame(scene);
   const thrown = draw(scene, t, params, frame);
   if (thrown !== undefined) return [`${source}: threw at t=${t.toFixed(2)}: ${thrown}`];
   const resources = resourcesOf(frame.root);
@@ -176,7 +177,7 @@ describe('scene bounds', () => {
     test(`${source}: draws without throwing and stays inside ±8`, () => {
       const problems: string[] = [];
       for (const { t, params } of samples(scene)) {
-        const frame = newFrame();
+        const frame = newFrame(scene);
         const thrown = draw(scene, t, params, frame);
         if (thrown !== undefined) problems.push(`threw at t=${t.toFixed(2)}: ${thrown}`);
         // The ±8 box is a guarantee of the 2D ortho camera; 3D scenes have a perspective view.

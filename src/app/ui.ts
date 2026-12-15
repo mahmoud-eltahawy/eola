@@ -11,7 +11,7 @@ export const BTN_SOLID = 'border-accent bg-accent font-semibold text-bg hover:en
 export type AnswerState = 'idle' | 'correct' | 'wrong';
 
 const ANSWER_BASE =
-  'flex w-full cursor-pointer items-center gap-3 rounded-[10px] border px-4 py-[13px] text-start text-[15.5px] leading-[1.55] transition disabled:cursor-default';
+  'answer-math flex min-w-0 w-full cursor-pointer items-start gap-3 rounded-[10px] border px-4 py-[13px] text-start text-[15.5px] leading-[1.55] transition disabled:cursor-default';
 
 export function answerClass(state: AnswerState): string {
   switch (state) {

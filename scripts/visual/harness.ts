@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { COL, css } from '~/core/colors';
-import { viewHalfExtents } from '~/engine/stage';
+import { viewHalfExtents } from '~/engine/view';
 import type { Freeable, G, Scene } from '~/engine/types';
 import { CAPTION, cellHeight, cellWidth, columnWidth, compositeSize, DESKTOP, GAP, HEADER, TIMESTAMPS, VIEWPORTS, type Viewport } from './layout';
 
@@ -116,6 +116,7 @@ function frame(renderer: THREE.WebGLRenderer, scene: Scene, t: number, target: F
   const reports: string[] = [];
   const g: G = {
     scene: scene3,
+    camera: scene.camera,
     size: { width, height },
     dpr: 1,
     track: (...resources) => {
