@@ -33,6 +33,7 @@ export const CURRICULUM: readonly CurriculumEntry[] = [
   { id: 'ch17', title: 'Affine Geometry and Homogeneous Coordinates', ready: true, sections: 4, summary: 'Translation is not linear: lift the plane one dimension to make affine maps linear, and keep points and directions apart.' },
   { id: 'ch18', title: 'Projection and the Camera', ready: true, sections: 4, summary: 'Projection drops a dimension, perspective divides by depth, and the view matrix is a change of basis.' },
   { id: 'ch19', title: 'Barycentric Coordinates and Interpolation', ready: true, sections: 4, summary: 'Weights inside a triangle as area ratios, affine interpolation of attributes, and why perspective needs a correction.' },
+  { id: 'ch20', title: 'Normals, Orthogonality and the Normal Matrix', ready: true, sections: 4, summary: 'Orthogonal complements, projection, the inverse-transpose normal matrix, and Gram–Schmidt.' },
 ];
 
 /** A chapter chunk exports `build()`: it parses its markdown and returns the assembled chapter. */
@@ -59,6 +60,7 @@ const LOADERS: Readonly<Partial<Record<ChapterId, Loader>>> = {
   ch17: () => import('./ch17'),
   ch18: () => import('./ch18'),
   ch19: () => import('./ch19'),
+  ch20: () => import('./ch20'),
 };
 
 export async function loadChapter(id: ChapterId): Promise<Result<Chapter, string>> {

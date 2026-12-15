@@ -5,49 +5,49 @@ export const BASELINE: PerfBaseline = {
   "scenes": {
     "ch01/addition": {
       "source": "ch01/addition",
-      "medianMs": 0.326,
-      "worstMs": 0.606,
+      "medianMs": 0.341,
+      "worstMs": 0.64,
       "labelsPerFrame": 1,
       "objects": 7
     },
     "ch01/coords": {
       "source": "ch01/coords",
-      "medianMs": 0.223,
-      "worstMs": 1.049,
+      "medianMs": 0.188,
+      "worstMs": 0.492,
       "labelsPerFrame": 4,
       "objects": 8
     },
     "ch01/cs": {
       "source": "ch01/cs",
-      "medianMs": 0.032,
-      "worstMs": 0.035,
+      "medianMs": 0.037,
+      "worstMs": 0.053,
       "labelsPerFrame": 2,
       "objects": 3
     },
     "ch01/math": {
       "source": "ch01/math",
-      "medianMs": 0.044,
-      "worstMs": 0.065,
+      "medianMs": 0.048,
+      "worstMs": 0.066,
       "labelsPerFrame": 2,
       "objects": 9
     },
     "ch01/numberLine": {
       "source": "ch01/numberLine",
       "medianMs": 0.334,
-      "worstMs": 0.353,
+      "worstMs": 0.357,
       "labelsPerFrame": 14,
       "objects": 22
     },
     "ch01/physics": {
       "source": "ch01/physics",
-      "medianMs": 0.158,
-      "worstMs": 0.206,
+      "medianMs": 0.156,
+      "worstMs": 0.218,
       "labelsPerFrame": 1,
       "objects": 6
     },
     "ch01/scaling": {
       "source": "ch01/scaling",
-      "medianMs": 0.122,
+      "medianMs": 0.121,
       "worstMs": 0.135,
       "labelsPerFrame": 2,
       "objects": 5
@@ -55,90 +55,90 @@ export const BASELINE: PerfBaseline = {
     "ch01/threeD": {
       "source": "ch01/threeD",
       "medianMs": 0.263,
-      "worstMs": 0.647,
+      "worstMs": 0.442,
       "labelsPerFrame": 4,
       "objects": 13
     },
     "ch02/build": {
       "source": "ch02/build",
       "medianMs": 0.234,
-      "worstMs": 0.265,
+      "worstMs": 0.274,
       "labelsPerFrame": 3,
       "objects": 10
     },
     "ch02/lincomb": {
       "source": "ch02/lincomb",
-      "medianMs": 0.205,
-      "worstMs": 0.236,
+      "medianMs": 0.223,
+      "worstMs": 0.245,
       "labelsPerFrame": 3,
       "objects": 9
     },
     "ch02/skewed": {
       "source": "ch02/skewed",
-      "medianMs": 0.144,
-      "worstMs": 0.21,
+      "medianMs": 0.152,
+      "worstMs": 0.216,
       "labelsPerFrame": 4,
       "objects": 11
     },
     "ch02/span": {
       "source": "ch02/span",
-      "medianMs": 0.207,
-      "worstMs": 0.25,
+      "medianMs": 0.216,
+      "worstMs": 0.233,
       "labelsPerFrame": 2,
       "objects": 6
     },
     "ch03/compose": {
       "source": "ch03/compose",
-      "medianMs": 0.148,
+      "medianMs": 0.15,
       "worstMs": 0.225,
       "labelsPerFrame": 2,
       "objects": 10
     },
     "ch03/det": {
       "source": "ch03/det",
-      "medianMs": 0.166,
-      "worstMs": 0.217,
+      "medianMs": 0.163,
+      "worstMs": 0.198,
       "labelsPerFrame": 2,
       "objects": 14
     },
     "ch03/matrix": {
       "source": "ch03/matrix",
-      "medianMs": 0.113,
-      "worstMs": 0.133,
+      "medianMs": 0.117,
+      "worstMs": 0.139,
       "labelsPerFrame": 1,
       "objects": 7
     },
     "ch03/nonlinear": {
       "source": "ch03/nonlinear",
-      "medianMs": 0.382,
-      "worstMs": 0.477,
+      "medianMs": 0.388,
+      "worstMs": 0.454,
       "labelsPerFrame": 4,
       "objects": 14
     },
     "ch03/play": {
       "source": "ch03/play",
-      "medianMs": 0.189,
-      "worstMs": 0.254,
+      "medianMs": 0.202,
+      "worstMs": 0.258,
       "labelsPerFrame": 5,
       "objects": 13
     },
     "ch04/colspace": {
       "source": "ch04/colspace",
-      "medianMs": 0.108,
-      "worstMs": 0.145,
+      "medianMs": 0.114,
+      "worstMs": 0.13,
       "labelsPerFrame": 2,
       "objects": 6
     },
     "ch04/intersection": {
       "source": "ch04/intersection",
-      "medianMs": 0.085,
-      "worstMs": 0.173,
+      "medianMs": 0.099,
+      "worstMs": 0.148,
       "labelsPerFrame": 2,
       "objects": 7
     },
     "ch04/inverse": {
       "source": "ch04/inverse",
-      "medianMs": 0.045,
+      "medianMs": 0.046,
       "worstMs": 0.068,
       "labelsPerFrame": 2,
       "objects": 6
@@ -146,420 +146,449 @@ export const BASELINE: PerfBaseline = {
     "ch04/line": {
       "source": "ch04/line",
       "medianMs": 0.096,
-      "worstMs": 0.115,
+      "worstMs": 0.116,
       "labelsPerFrame": 3,
       "objects": 7
     },
     "ch04/nosolution": {
       "source": "ch04/nosolution",
-      "medianMs": 0.187,
-      "worstMs": 0.21,
+      "medianMs": 0.181,
+      "worstMs": 0.197,
       "labelsPerFrame": 2,
       "objects": 11
     },
     "ch04/nullspace": {
       "source": "ch04/nullspace",
-      "medianMs": 0.116,
-      "worstMs": 0.135,
+      "medianMs": 0.115,
+      "worstMs": 0.136,
       "labelsPerFrame": 2,
       "objects": 13
     },
     "ch04/rank": {
       "source": "ch04/rank",
-      "medianMs": 0.081,
-      "worstMs": 0.085,
+      "medianMs": 0.084,
+      "worstMs": 0.104,
       "labelsPerFrame": 2,
       "objects": 5
     },
     "ch05/cross3d": {
       "source": "ch05/cross3d",
-      "medianMs": 0.202,
-      "worstMs": 0.234,
+      "medianMs": 0.23,
+      "worstMs": 0.235,
       "labelsPerFrame": 2,
       "objects": 11
     },
     "ch05/crossarea": {
       "source": "ch05/crossarea",
-      "medianMs": 0.106,
-      "worstMs": 0.152,
+      "medianMs": 0.104,
+      "worstMs": 0.113,
       "labelsPerFrame": 4,
       "objects": 8
     },
     "ch05/dot": {
       "source": "ch05/dot",
-      "medianMs": 0.128,
-      "worstMs": 0.137,
+      "medianMs": 0.13,
+      "worstMs": 0.153,
       "labelsPerFrame": 3,
       "objects": 8
     },
     "ch05/dotangle": {
       "source": "ch05/dotangle",
-      "medianMs": 0.105,
-      "worstMs": 0.108,
+      "medianMs": 0.104,
+      "worstMs": 0.11,
       "labelsPerFrame": 2,
       "objects": 6
     },
     "ch05/duality": {
       "source": "ch05/duality",
-      "medianMs": 0.128,
-      "worstMs": 0.145,
+      "medianMs": 0.117,
+      "worstMs": 0.141,
       "labelsPerFrame": 3,
       "objects": 8
     },
     "ch05/projection": {
       "source": "ch05/projection",
-      "medianMs": 0.14,
+      "medianMs": 0.136,
       "worstMs": 0.158,
       "labelsPerFrame": 4,
       "objects": 9
     },
     "ch06/eigen": {
       "source": "ch06/eigen",
-      "medianMs": 0.093,
-      "worstMs": 0.11,
+      "medianMs": 0.091,
+      "worstMs": 0.101,
       "labelsPerFrame": 1,
       "objects": 7
     },
     "ch06/eigencalc": {
       "source": "ch06/eigencalc",
-      "medianMs": 0.075,
-      "worstMs": 0.103,
+      "medianMs": 0.076,
+      "worstMs": 0.114,
       "labelsPerFrame": 4,
       "objects": 8
     },
     "ch06/eigenplay": {
       "source": "ch06/eigenplay",
-      "medianMs": 0.501,
-      "worstMs": 0.56,
+      "medianMs": 0.492,
+      "worstMs": 0.63,
       "labelsPerFrame": 2,
       "objects": 22
     },
     "ch06/eigenstretch": {
       "source": "ch06/eigenstretch",
-      "medianMs": 0.102,
-      "worstMs": 0.116,
+      "medianMs": 0.106,
+      "worstMs": 0.119,
       "labelsPerFrame": 3,
       "objects": 6
     },
     "ch06/trace": {
       "source": "ch06/trace",
-      "medianMs": 0.063,
-      "worstMs": 0.072,
+      "medianMs": 0.058,
+      "worstMs": 0.084,
       "labelsPerFrame": 4,
       "objects": 8
     },
     "ch07/decomposition": {
       "source": "ch07/decomposition",
       "medianMs": 0.032,
-      "worstMs": 0.072,
+      "worstMs": 0.06,
       "labelsPerFrame": 1,
       "objects": 3
     },
     "ch07/funcspace": {
       "source": "ch07/funcspace",
-      "medianMs": 0.156,
-      "worstMs": 0.193,
+      "medianMs": 0.147,
+      "worstMs": 0.205,
       "labelsPerFrame": 1,
       "objects": 9
     },
     "ch07/poly": {
       "source": "ch07/poly",
       "medianMs": 0.056,
-      "worstMs": 0.085,
+      "worstMs": 0.086,
       "labelsPerFrame": 2,
       "objects": 4
     },
     "ch07/polybasis": {
       "source": "ch07/polybasis",
-      "medianMs": 0.132,
-      "worstMs": 0.215,
+      "medianMs": 0.137,
+      "worstMs": 0.221,
       "labelsPerFrame": 4,
       "objects": 10
     },
     "ch07/svd": {
       "source": "ch07/svd",
-      "medianMs": 0.04,
-      "worstMs": 0.213,
+      "medianMs": 0.041,
+      "worstMs": 0.234,
       "labelsPerFrame": 2,
       "objects": 5
     },
     "ch07/svdexplorer": {
       "source": "ch07/svdexplorer",
-      "medianMs": 0.107,
-      "worstMs": 0.14,
+      "medianMs": 0.101,
+      "worstMs": 0.153,
       "labelsPerFrame": 2,
       "objects": 6
     },
     "ch08/rankns": {
       "source": "ch08/rankns",
-      "medianMs": 0.113,
-      "worstMs": 0.159,
+      "medianMs": 0.102,
+      "worstMs": 0.139,
       "labelsPerFrame": 1,
       "objects": 6
     },
     "ch08/to2d": {
       "source": "ch08/to2d",
-      "medianMs": 0.095,
-      "worstMs": 0.102,
+      "medianMs": 0.098,
+      "worstMs": 0.141,
       "labelsPerFrame": 1,
       "objects": 6
     },
     "ch08/to3d": {
       "source": "ch08/to3d",
-      "medianMs": 0.181,
-      "worstMs": 0.225,
+      "medianMs": 0.18,
+      "worstMs": 0.25,
       "labelsPerFrame": 2,
       "objects": 9
     },
     "ch09/cramer": {
       "source": "ch09/cramer",
-      "medianMs": 0.178,
-      "worstMs": 0.207,
+      "medianMs": 0.177,
+      "worstMs": 0.241,
       "labelsPerFrame": 3,
       "objects": 10
     },
     "ch09/cramerwhy": {
       "source": "ch09/cramerwhy",
-      "medianMs": 0.128,
-      "worstMs": 0.139,
+      "medianMs": 0.123,
+      "worstMs": 0.136,
       "labelsPerFrame": 4,
       "objects": 10
     },
     "ch10/changebasis": {
       "source": "ch10/changebasis",
-      "medianMs": 0.183,
-      "worstMs": 0.204,
+      "medianMs": 0.173,
+      "worstMs": 0.207,
       "labelsPerFrame": 4,
       "objects": 11
     },
     "ch10/changematrix": {
       "source": "ch10/changematrix",
-      "medianMs": 0.038,
-      "worstMs": 0.047,
+      "medianMs": 0.04,
+      "worstMs": 0.05,
       "labelsPerFrame": 2,
       "objects": 6
     },
     "ch10/similar": {
       "source": "ch10/similar",
-      "medianMs": 0.172,
-      "worstMs": 0.179,
+      "medianMs": 0.165,
+      "worstMs": 0.172,
       "labelsPerFrame": 3,
       "objects": 13
     },
     "ch11/compose2": {
       "source": "ch11/compose2",
       "medianMs": 0.042,
-      "worstMs": 0.052,
+      "worstMs": 0.053,
       "labelsPerFrame": 1,
       "objects": 6
     },
     "ch11/matmul": {
       "source": "ch11/matmul",
-      "medianMs": 0.064,
-      "worstMs": 0.111,
+      "medianMs": 0.063,
+      "worstMs": 0.097,
       "labelsPerFrame": 7,
       "objects": 11
     },
     "ch11/order": {
       "source": "ch11/order",
-      "medianMs": 0.03,
-      "worstMs": 0.033,
+      "medianMs": 0.027,
+      "worstMs": 0.03,
       "labelsPerFrame": 2,
       "objects": 4
     },
     "ch12/mat3d": {
       "source": "ch12/mat3d",
-      "medianMs": 0.176,
-      "worstMs": 0.239,
+      "medianMs": 0.173,
+      "worstMs": 0.2,
       "labelsPerFrame": 3,
       "objects": 11
     },
     "ch12/rotation": {
       "source": "ch12/rotation",
-      "medianMs": 0.158,
-      "worstMs": 0.181,
+      "medianMs": 0.156,
+      "worstMs": 0.203,
       "labelsPerFrame": 1,
       "objects": 9
     },
     "ch12/volume": {
       "source": "ch12/volume",
-      "medianMs": 0.166,
-      "worstMs": 0.208,
+      "medianMs": 0.171,
+      "worstMs": 0.196,
       "labelsPerFrame": 1,
       "objects": 10
     },
     "ch13/functional": {
       "source": "ch13/functional",
-      "medianMs": 0.149,
-      "worstMs": 0.182,
+      "medianMs": 0.144,
+      "worstMs": 0.186,
       "labelsPerFrame": 10,
       "objects": 15
     },
     "ch13/rowvec": {
       "source": "ch13/rowvec",
-      "medianMs": 0.153,
-      "worstMs": 0.214,
+      "medianMs": 0.15,
+      "worstMs": 0.179,
       "labelsPerFrame": 4,
       "objects": 11
     },
     "ch14/markov": {
       "source": "ch14/markov",
-      "medianMs": 0.184,
-      "worstMs": 0.196,
+      "medianMs": 0.167,
+      "worstMs": 0.185,
       "labelsPerFrame": 2,
       "objects": 23
     },
     "ch14/markov2": {
       "source": "ch14/markov2",
-      "medianMs": 0.169,
-      "worstMs": 0.178,
+      "medianMs": 0.165,
+      "worstMs": 0.175,
       "labelsPerFrame": 2,
       "objects": 18
     },
     "ch15/data": {
       "source": "ch15/data",
-      "medianMs": 0.053,
-      "worstMs": 0.084,
+      "medianMs": 0.059,
+      "worstMs": 0.085,
       "labelsPerFrame": 2,
       "objects": 5
     },
     "ch15/pcaplay": {
       "source": "ch15/pcaplay",
-      "medianMs": 0.051,
-      "worstMs": 0.089,
+      "medianMs": 0.052,
+      "worstMs": 0.09,
       "labelsPerFrame": 2,
       "objects": 5
     },
     "ch16/backsub": {
       "source": "ch16/backsub",
       "medianMs": 0.072,
-      "worstMs": 0.097,
+      "worstMs": 0.083,
       "labelsPerFrame": 2,
       "objects": 8
     },
     "ch16/eliminate": {
       "source": "ch16/eliminate",
-      "medianMs": 0.064,
-      "worstMs": 0.076,
+      "medianMs": 0.069,
+      "worstMs": 0.072,
       "labelsPerFrame": 3,
       "objects": 7
     },
     "ch16/rowops": {
       "source": "ch16/rowops",
-      "medianMs": 0.066,
-      "worstMs": 0.179,
+      "medianMs": 0.069,
+      "worstMs": 0.09,
       "labelsPerFrame": 3,
       "objects": 7
     },
     "ch17/compose": {
       "source": "ch17/compose",
-      "medianMs": 0.045,
-      "worstMs": 0.053,
+      "medianMs": 0.044,
+      "worstMs": 0.057,
       "labelsPerFrame": 3,
       "objects": 7
     },
     "ch17/lift": {
       "source": "ch17/lift",
-      "medianMs": 0.091,
-      "worstMs": 0.116,
+      "medianMs": 0.092,
+      "worstMs": 0.119,
       "labelsPerFrame": 7,
       "objects": 11
     },
     "ch17/pointdir": {
       "source": "ch17/pointdir",
-      "medianMs": 0.118,
-      "worstMs": 0.131,
+      "medianMs": 0.112,
+      "worstMs": 0.127,
       "labelsPerFrame": 4,
       "objects": 9
     },
     "ch17/translate": {
       "source": "ch17/translate",
-      "medianMs": 0.063,
-      "worstMs": 0.08,
+      "medianMs": 0.066,
+      "worstMs": 0.079,
       "labelsPerFrame": 3,
       "objects": 7
     },
     "ch18/ndc": {
       "source": "ch18/ndc",
-      "medianMs": 0.035,
-      "worstMs": 0.049,
+      "medianMs": 0.036,
+      "worstMs": 0.06,
       "labelsPerFrame": 3,
       "objects": 6
     },
     "ch18/ortho": {
       "source": "ch18/ortho",
-      "medianMs": 0.073,
-      "worstMs": 0.079,
+      "medianMs": 0.072,
+      "worstMs": 0.087,
       "labelsPerFrame": 3,
       "objects": 7
     },
     "ch18/pinhole": {
       "source": "ch18/pinhole",
-      "medianMs": 0.085,
-      "worstMs": 0.098,
+      "medianMs": 0.088,
+      "worstMs": 0.09,
       "labelsPerFrame": 4,
       "objects": 9
     },
     "ch18/view": {
       "source": "ch18/view",
-      "medianMs": 0.096,
-      "worstMs": 0.134,
+      "medianMs": 0.097,
+      "worstMs": 0.139,
       "labelsPerFrame": 3,
       "objects": 8
     },
     "ch19/bary": {
       "source": "ch19/bary",
-      "medianMs": 0.046,
-      "worstMs": 0.059,
+      "medianMs": 0.045,
+      "worstMs": 0.052,
       "labelsPerFrame": 4,
       "objects": 8
     },
     "ch19/baryarea": {
       "source": "ch19/baryarea",
-      "medianMs": 0.044,
-      "worstMs": 0.063,
+      "medianMs": 0.046,
+      "worstMs": 0.051,
       "labelsPerFrame": 3,
       "objects": 8
     },
     "ch19/interp": {
       "source": "ch19/interp",
-      "medianMs": 0.056,
-      "worstMs": 0.098,
+      "medianMs": 0.055,
+      "worstMs": 0.066,
       "labelsPerFrame": 6,
       "objects": 11
     },
     "ch19/persp": {
       "source": "ch19/persp",
       "medianMs": 0.055,
-      "worstMs": 0.066,
+      "worstMs": 0.148,
       "labelsPerFrame": 4,
       "objects": 8
+    },
+    "ch20/gramschmidt": {
+      "source": "ch20/gramschmidt",
+      "medianMs": 0.121,
+      "worstMs": 0.142,
+      "labelsPerFrame": 3,
+      "objects": 9
+    },
+    "ch20/normalmatrix": {
+      "source": "ch20/normalmatrix",
+      "medianMs": 0.105,
+      "worstMs": 0.254,
+      "labelsPerFrame": 4,
+      "objects": 10
+    },
+    "ch20/orthocomp": {
+      "source": "ch20/orthocomp",
+      "medianMs": 0.107,
+      "worstMs": 0.116,
+      "labelsPerFrame": 3,
+      "objects": 8
+    },
+    "ch20/proj": {
+      "source": "ch20/proj",
+      "medianMs": 0.105,
+      "worstMs": 0.117,
+      "labelsPerFrame": 4,
+      "objects": 9
     }
   },
   "bundles": {
-    "mainGzip": 31720,
+    "mainGzip": 31898,
     "chapters": {
-      "ch10": 13182,
-      "ch05": 21199,
-      "ch07": 16869,
-      "ch16": 9866,
-      "ch12": 11341,
-      "ch06": 15379,
-      "ch19": 14347,
-      "ch13": 14586,
-      "ch03": 22343,
+      "ch14": 10545,
       "ch15": 6342,
-      "ch11": 12063,
-      "ch04": 17284,
-      "ch14": 10544,
+      "ch02": 17539,
+      "ch09": 11329,
       "ch01": 22734,
+      "ch20": 21982,
+      "ch05": 21203,
+      "ch08": 8143,
+      "ch13": 14587,
       "ch17": 17046,
-      "ch09": 11327,
-      "ch08": 8142,
-      "ch18": 21831,
-      "ch02": 17539
+      "ch18": 21832,
+      "ch16": 9867,
+      "ch07": 16870,
+      "ch10": 13182,
+      "ch06": 15379,
+      "ch04": 17284,
+      "ch03": 22342,
+      "ch19": 14348,
+      "ch12": 11341,
+      "ch11": 12062
     },
-    "sceneChunkGzip": 8875,
+    "sceneChunkGzip": 8876,
     "cssGzip": 7500
   }
 };

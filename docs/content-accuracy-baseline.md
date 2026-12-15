@@ -28,6 +28,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch17 · Affine Geometry and Homogeneous Coordinates | 4 | 4 | 6 | 33 | 0 |
 | ch18 · Projection and the Camera | 4 | 4 | 6 | 31 | 0 |
 | ch19 · Barycentric Coordinates and Interpolation | 4 | 4 | 6 | 23 | 0 |
+| ch20 · Normals, Orthogonality and the Normal Matrix | 4 | 4 | 6 | 26 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -2144,3 +2145,113 @@ v = \frac{1 - y}{2}\,H`
 - [ ] {{projection}}: The map that drops a dimension (orthographic) or divides by depth (perspective).
 - [ ] {{homogeneous}}: Coordinates with one extra entry, so that affine and projective maps become linear.
 - [ ] {{perspectiveDivide}}: Dividing by the last coordinate after a projective map; the step that makes perspective work.
+
+## ch20 · Normals, Orthogonality and the Normal Matrix
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `orthocomp`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `proj`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `normalmatrix`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `gramschmidt`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Orthogonal complements · scene ch20/orthocomp
+
+- [ ] line 3: `S^\perp = \{x \mid x \cdot s = 0 \text{ for every } s \in S\}.`
+- [ ] line 14: `v = (3, 4)`
+- [ ] line 15: `(-4, 3)`
+- [ ] line 16: `(4, 3)`
+- [ ] line 17: `(3, -4)`
+- [ ] line 18: `(1, 1)`
+- [ ] line 19: `3\cdot(-4) + 4\cdot 3 = 0`
+
+#### Section 2: Projection onto a line · scene ch20/proj
+
+- [ ] line 9: `P^2 = P`
+- [ ] line 10: `(3, 4)`
+- [ ] line 10: `u = (2, 1)`
+- [ ] line 11: `(4, 2)`
+- [ ] line 12: `(3, 4)`
+- [ ] line 13: `(1, 2)`
+- [ ] line 14: `(2, 1)`
+- [ ] line 15: `p\cdot u = 10`
+- [ ] line 15: `u\cdot u = 5`
+- [ ] line 15: `2u = (4,2)`
+
+#### Section 3: Normals under a map · scene ch20/normalmatrix
+
+- [ ] line 3: `n \cdot t = 0`
+- [ ] line 3: `n' \cdot (Mt) = 0`
+- [ ] line 5: `n' = (M^{-1})^T n.`
+- [ ] line 9: `n' \cdot (Mt) = ((M^{-1})^T n)^T Mt = n^T M^{-1} M t = n \cdot t = 0`
+- [ ] line 13: `(M^{-1})^T`
+- [ ] line 15: `M^{-1}`
+- [ ] line 18: `M^{-1} = M^T`
+- [ ] line 18: `(M^{-1})^T = M`
+
+#### Section 4: Gram–Schmidt · scene ch20/gramschmidt
+
+- [ ] line 3: `e_1 = \frac{v_1}{\lVert v_1 \rVert},
+\qquad
+e_2 = \frac{v_2 - (v_2 \cdot e_1)e_1}{\lVert v_2 - (v_2 \cdot e_1)e_1 \rVert}.`
+
+### Checkpoints
+
+- [ ] Section 1 (Orthogonal complements):
+  Question: $v = (3, 4)$. Which vector is perpendicular to it?
+    Answers: ✓ $(-4, 3)$ | · $(4, 3)$ | · $(3, -4)$ | · $(1, 1)$
+    Explanation: $3\cdot(-4) + 4\cdot 3 = 0$, so the dot product vanishes. Swapping the entries and negating one always gives a perpendicular vector in the plane.
+- [ ] Section 2 (Projection onto a line):
+  Question: What is the projection of $(3, 4)$ onto $u = (2, 1)$?
+    Answers: ✓ $(4, 2)$ | · $(3, 4)$ | · $(1, 2)$ | · $(2, 1)$
+    Explanation: $p\cdot u = 10$ and $u\cdot u = 5$, so the coefficient is 2 and the projection is $2u = (4,2)$.
+- [ ] Section 3 (Normals under a map):
+  Question: $M$ is a rotation. What is its normal matrix $(M^{-1})^T$?
+    Answers: ✓ $M$ itself | · $M^{-1}$ | · The identity | · The zero matrix
+    Explanation: For a rotation, $M^{-1} = M^T$, so $(M^{-1})^T = M$.
+- [ ] Section 4 (Gram–Schmidt):
+  Question: After Gram–Schmidt, the resulting vectors are…
+    Answers: ✓ Orthonormal: perpendicular and of length 1 | · Still the original vectors | · Linearly dependent | · Always eigenvectors
+    Explanation: Each new vector is made perpendicular to the previous ones and then divided by its length.
+
+### Quiz keys
+
+- [ ] Question 1:
+  $v = (3, 4)$. Which vector is perpendicular to it?
+    Answers: ✓ $(-4, 3)$ | · $(4, 3)$ | · $(3, -4)$ | · $(1, 1)$
+    Explanation: $3\cdot(-4) + 4\cdot 3 = 0$. Swap the entries and negate one.
+- [ ] Question 2:
+  What is the projection of $(3, 4)$ onto $u = (2, 1)$?
+    Answers: ✓ $(4, 2)$ | · $(3, 4)$ | · $(1, 2)$ | · $(2, 1)$
+    Explanation: $p\cdot u = 10$, $u\cdot u = 5$, so the coefficient is $2$ and the result is $2u = (4,2)$.
+- [ ] Question 3:
+  For a rotation $M$, what is the normal matrix $(M^{-1})^T$?
+    Answers: ✓ $M$ itself | · $M^{-1}$ | · The identity | · The zero matrix
+    Explanation: $M^{-1} = M^T$ for a rotation, so $(M^{-1})^T = M$.
+- [ ] Question 4:
+  What does Gram–Schmidt produce?
+    Answers: ✓ An orthonormal basis | · The original basis | · A single vector | · The inverse matrix
+    Explanation: It removes projections and normalizes, giving perpendicular unit vectors.
+- [ ] Question 5:
+  For a subspace $S$ of $\mathbb{R}^n$, what is $\dim S + \dim S^\perp$?
+    Answers: ✓ $n$ | · $0$ | · Always $2$ | · It depends on the basis
+    Explanation: Space splits into a part in $S$ and a part in $S^\perp$, and the dimensions add.
+- [ ] Question 6:
+  Under a shear, does $M n$ stay perpendicular to $M t$?
+    Answers: · Yes, always | ✓ No, in general it does not | · Only when $n$ has length 1 | · Only for rotations
+    Explanation: A shear can tilt the naive normal away from perpendicularity; the inverse transpose is the correct matrix.
+
+### Terms
+
+- [ ] {{orthogonal}}: At right angles: their dot product is zero.
+- [ ] {{orthogonalComplement}}: For a subspace $S$, the set of vectors perpendicular to everything in $S$; its dimension plus $\dim S$ is the whole space.
+- [ ] {{projection}}: The shadow of one vector on another direction: $\operatorname{proj}_u p = \dfrac{p\cdot u}{u\cdot u}u$.
+- [ ] {{normal}}: A vector perpendicular to a surface or line; in 3D, perpendicular to a plane.
+- [ ] {{normalMatrix}}: The matrix $(M^{-1})^T$ that transforms normals correctly when geometry is transformed by $M$.
+- [ ] {{orthonormal}}: A basis whose vectors are perpendicular and of length 1.
