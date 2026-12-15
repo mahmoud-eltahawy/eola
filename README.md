@@ -15,7 +15,8 @@ bun run build
 | `bun run build` | content compile + typecheck + Vite build | `dist/` |
 | `bun run perf` (`perf:update`) | gzip size per chunk, draw cost, label allocations | `tests/perf/baseline.ts` |
 | `bun run visual` (`visual:update`) | headless-Firefox screenshot of every scene at 3 timestamps × desktop/mobile | `tests/visual/baselines/*.webp` |
-| `bun run e2e` | headless-Firefox reload test: pass a checkpoint, reload, the pass and the active section are restored | needs `firefox` |
+| `bun run e2e` | headless-Firefox reload test: pass a checkpoint, reload, the pass, active section and offline shell are restored | needs `firefox` |
+| `bun run lighthouse` | Lighthouse ≥ 95 (median of 3 runs) for a11y, performance, best practices and SEO | needs Chromium: `bun run lighthouse:install` |
 | `bun run accuracy` (`accuracy:update`) | content structure; regenerates the per-chapter sign-off checklist | `docs/content-accuracy-baseline.md` |
 
 `bun run visual` needs Firefox and ImageMagick and is a local gate (it launches a browser per scene);

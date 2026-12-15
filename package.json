@@ -18,6 +18,9 @@
     "e2e": "bun run build && bun run scripts/e2e.ts",
     "e2e:mobile": "bun run build && E2E_WINDOW=360,640 bun run scripts/e2e.ts",
     "e2e:landscape": "bun run build && E2E_WINDOW=640,360 bun run scripts/e2e.ts",
+    "lighthouse": "bash scripts/lighthouse.sh",
+    "lighthouse:install": "bunx playwright install chromium",
+    "keyboard": "bash scripts/keyboard.sh",
     "perf": "bun run scripts/perf.ts",
     "perf:update": "bun run scripts/perf.ts --update",
     "accuracy": "bun run scripts/accuracy.ts",
@@ -40,11 +43,13 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@solidjs/vite-plugin": "^3.0.1",
     "@tailwindcss/vite": "^4.1.0",
     "@types/bun": "latest",
     "@types/three": "^0.187.0",
     "axe-core": "^4.14.1",
+    "lighthouse": "^13.8.0",
     "marked": "^18.4.1",
     "mathjax-full": "^3.2.1",
     "oxlint": "^1.98.0",

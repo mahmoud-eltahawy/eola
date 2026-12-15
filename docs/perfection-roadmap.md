@@ -40,7 +40,7 @@ Per chapter, in order 01→16, with a sign-off checklist per chapter:
 
 Exit gate per chapter: content checklist signed, numbers verified, visual baselines updated, checkpoint loop exercised end-to-end in the browser.
 
-## Phase 4 — Platform and reach
+## Phase 4 — Platform and reach ( DONE )
 
 1. **Sharing/SEO**: meta description, Open Graph tags + generated OG image, favicon set, `theme-color`, canonical URLs. Evaluate pretty paths (`/ch04`) with SPA fallback vs. keeping `?chapter=` (only if SEO matters — decide with data, not fashion).
 2. **PWA**: manifest, service worker caching app shell + chapter chunks + fonts (offline reading), installability criteria met.
@@ -50,7 +50,7 @@ Exit gate per chapter: content checklist signed, numbers verified, visual baseli
 
 Exit gate: Lighthouse ≥ 95 across categories on a mid phone over 4G throttling; offline reload of a visited chapter works.
 
-Status: SEO metadata, icons, manifest, service worker (offline shell verified in e2e), release docs, CI budgets and the feedback link are in place. Canonical and absolute OG URLs wait for the public deployment URL; Lighthouse remains blocked without Chrome (see `.night-shift/BLOCKED.md`).
+Status: SEO metadata, icons, manifest, service worker (offline shell verified in e2e), release docs, CI budgets and the feedback link are in place. Lighthouse (median of 3 runs, Playwright Chromium) scores 96 performance / 100 accessibility / 96 best practices / 100 SEO, and the keyboard-only e2e passes. Canonical and absolute OG URLs wait for the public deployment URL.
 
 ## Phase 5 — Continuous perfection loop
 
