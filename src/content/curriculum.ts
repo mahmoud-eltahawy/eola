@@ -37,6 +37,7 @@ export const CURRICULUM: readonly CurriculumEntry[] = [
   { id: 'ch21', title: 'Rotations, Complex Numbers and Quaternions', ready: true, sections: 4, summary: 'Complex multiplication as a 2D rotation, rotation matrices, unit quaternions, and SLERP.' },
   { id: 'ch22', title: 'Polynomial Curves and Surfaces', ready: true, sections: 4, summary: 'Polynomial spaces, Bézier curves, de Casteljau, and tangents/normals from derivatives.' },
   { id: 'ch23', title: 'Rays, Linearity and Monte Carlo', ready: true, sections: 4, summary: 'Ray intersections as linear systems, reflection across a normal, and Monte Carlo error as 1/√N.' },
+  { id: 'ch24', title: 'Conditioning and Numerical Stability', ready: true, sections: 4, summary: 'Norms, condition numbers, ill-conditioned systems, and floating-point cancellation.' },
 ];
 
 /** A chapter chunk exports `build()`: it parses its markdown and returns the assembled chapter. */
@@ -67,6 +68,7 @@ const LOADERS: Readonly<Partial<Record<ChapterId, Loader>>> = {
   ch21: () => import('./ch21'),
   ch22: () => import('./ch22'),
   ch23: () => import('./ch23'),
+  ch24: () => import('./ch24'),
 };
 
 export async function loadChapter(id: ChapterId): Promise<Result<Chapter, string>> {

@@ -32,6 +32,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch21 · Rotations, Complex Numbers and Quaternions | 4 | 4 | 6 | 15 | 0 |
 | ch22 · Polynomial Curves and Surfaces | 4 | 4 | 6 | 21 | 0 |
 | ch23 · Rays, Linearity and Monte Carlo | 4 | 4 | 6 | 33 | 0 |
+| ch24 · Conditioning and Numerical Stability | 4 | 4 | 6 | 33 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -2584,3 +2585,125 @@ t = \frac{n \cdot (p_0 - o)}{n \cdot d}.`
 - [ ] {{variance}}: The average squared deviation from the mean; for an average of $N$ independent samples it shrinks by $1/N$.
 - [ ] {{dotProduct}}: The sum of matching products, used to write intersections and reflections compactly.
 - [ ] {{projection}}: The shadow of one vector on another direction; the tangential part left by a reflection.
+
+## ch24 · Conditioning and Numerical Stability
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `norms`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `cond`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `illcond`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `cancel`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Norms measure size · scene ch24/norms
+
+- [ ] line 3: `\lVert v \rVert \geq 0,\qquad
+\lVert cv \rVert = |c|\,\lVert v \rVert,\qquad
+\lVert u + v \rVert \leq \lVert u \rVert + \lVert v \rVert.`
+- [ ] line 9: `L^2`
+- [ ] line 9: `\lVert v \rVert_2^2 = v\cdot v`
+- [ ] line 11: `\lVert v \rVert_1 = |x| + |y|,
+\qquad
+\lVert v \rVert_\infty = \max(|x|, |y|).`
+- [ ] line 18: `\lVert(3, 4)\rVert_2`
+- [ ] line 19: `5`
+- [ ] line 20: `7`
+- [ ] line 21: `12`
+- [ ] line 22: `25`
+- [ ] line 23: `\sqrt{3^2 + 4^2} = 5`
+
+#### Section 2: Condition number · scene ch24/cond
+
+- [ ] line 3: `\kappa(A) = \lVert A \rVert\,\lVert A^{-1} \rVert
+= \frac{\sigma_{\max}}{\sigma_{\min}}`
+- [ ] line 8: `L^2`
+- [ ] line 17: `\kappa = 1`
+- [ ] line 18: `L^2`
+- [ ] line 18: `\begin{pmatrix} 4 & 0 \\ 0 & 0.5 \end{pmatrix}`
+- [ ] line 19: `8`
+- [ ] line 20: `4`
+- [ ] line 21: `0.5`
+- [ ] line 22: `2`
+- [ ] line 23: `\kappa = 4/0.5 = 8`
+
+#### Section 3: Ill-conditioned systems · scene ch24/illcond
+
+- No numeric claims.
+
+#### Section 4: Floating point and cancellation · scene ch24/cancel
+
+- [ ] line 5: `1 - (1 - 10^{-16}) = 0`
+- [ ] line 9: `10^{-16}`
+- [ ] line 9: `1 - 10^{-16}`
+- [ ] line 9: `1`
+- [ ] line 11: `A^{-1}`
+- [ ] line 17: `A^{-1} b`
+- [ ] line 18: `1 - (1 - 10^{-16})`
+- [ ] line 19: `0`
+- [ ] line 20: `10^{-16}`
+- [ ] line 21: `1`
+- [ ] line 22: `-10^{-16}`
+- [ ] line 23: `1 - 10^{-16}`
+- [ ] line 23: `1`
+
+### Checkpoints
+
+- [ ] Section 1 (Norms measure size):
+  Question: What is $\lVert(3, 4)\rVert_2$?
+    Answers: ✓ $5$ | · $7$ | · $12$ | · $25$
+    Explanation: $\sqrt{3^2 + 4^2} = 5$.
+- [ ] Section 2 (Condition number):
+  Question: What is the $L^2$ condition number of $\begin{pmatrix} 4 & 0 \\ 0 & 0.5 \end{pmatrix}$?
+    Answers: ✓ $8$ | · $4$ | · $0.5$ | · $2$
+    Explanation: The singular values are 4 and 0.5, so $\kappa = 4/0.5 = 8$.
+- [ ] Section 3 (Ill-conditioned systems):
+  Question: A matrix has a very large condition number. What does that mean?
+    Answers: ✓ A small input error can produce a large output error | · The matrix is close to the identity | · The solution is always wrong | · The determinant is large
+    Explanation: The bound $\lVert\delta x\rVert/\lVert x\rVert \leq \kappa\,\lVert\delta b\rVert/\lVert b\rVert$ allows the error to be multiplied by $\kappa$.
+- [ ] Section 4 (Floating point and cancellation):
+  Question: In double precision, what is $1 - (1 - 10^{-16})$?
+    Answers: ✓ $0$ | · $10^{-16}$ | · $1$ | · $-10^{-16}$
+    Explanation: $1 - 10^{-16}$ rounds to $1$, so the difference is exactly zero in double precision.
+
+### Quiz keys
+
+- [ ] Question 1:
+  What is $\lVert(3, 4)\rVert_2$?
+    Answers: · 7 | ✓ 5 | · 12 | · 25
+    Explanation: $\sqrt{3^2 + 4^2} = 5$.
+- [ ] Question 2:
+  What is the $L^2$ condition number of $\begin{pmatrix} 4 & 0 \\ 0 & 0.5 \end{pmatrix}$?
+    Answers: · 4 | · 0.5 | ✓ 8 | · 2
+    Explanation: Singular values 4 and 0.5, so $\kappa = 4/0.5 = 8$.
+- [ ] Question 3:
+  A matrix has a very large condition number. What does that mean?
+    Answers: · The matrix is close to the identity | · The solution is always wrong | · The determinant is large | ✓ A small input error can produce a large output error
+    Explanation: The relative error can be amplified by $\kappa$.
+- [ ] Question 4:
+  In double precision, what is $1 - (1 - 10^{-16})$?
+    Answers: · $10^{-16}$ | ✓ 0 | · 1 | · $-10^{-16}$
+    Explanation: $1 - 10^{-16}$ rounds to 1, so the difference is zero.
+- [ ] Question 5:
+  What is the condition number of a rotation matrix (in the $L^2$ norm)?
+    Answers: · 0 | ✓ 1 | · The angle | · Infinite
+    Explanation: Both singular values are 1: rotations neither stretch nor squash.
+- [ ] Question 6:
+  Which is usually more numerically stable?
+    Answers: · Computing the inverse and multiplying | ✓ Solving with a factorization (QR or SVD) | · Taking the determinant and using Cramer's rule | · Rounding to integers
+    Explanation: Forming the inverse adds error; factorizations solve the same system with better stability.
+
+### Terms
+
+- [ ] {{norm}}: A length function: non-negative, homogeneous, and satisfying the triangle inequality. Examples are $L^1$, $L^2$ and $L^\infty$.
+- [ ] {{conditionNumber}}: $\lVert A\rVert\,\lVert A^{-1}\rVert$, or $\sigma_{\max}/\sigma_{\min}$ in the $L^2$ norm: the worst-case amplification of relative error.
+- [ ] {{machineEpsilon}}: The smallest number that changes 1 when added to it in a given floating-point format.
+- [ ] {{cancellation}}: The loss of relative precision when subtracting nearly equal floating-point numbers.
+- [ ] {{singularValue}}: The semi-axis lengths of the ellipse into which the unit circle is mapped; their ratio is the condition number.
+- [ ] {{determinant}}: The signed volume scaling factor; near zero means the matrix is close to singular.
+- [ ] {{rank}}: The dimension of the image; a matrix with a large condition number is close to having lower rank.
