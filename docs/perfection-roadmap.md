@@ -1,88 +1,117 @@
-# Graphics Track Roadmap — Linear Algebra for Graphics Programmers
+# Course Navigation and Recommendations Plan
 
-Status: implemented. English-only product, no i18n layer.
-The eight graphics chapters (ch17–ch24), the sixteen core bridges, the track metadata and the
-`[!GRAPHICS]` callout are in place. Per-chapter accuracy sign-off remains a human review.
-This replaces the earlier UI roadmap (which is implemented).
+Status: planned. English-only product, no i18n layer.
+This replaces the earlier graphics-track roadmap (which is implemented).
 
-## Non-negotiables
+## Goal
 
-- The subject is **linear algebra**. Graphics is the motivation, never the subject.
-- No code, no GLSL, no APIs, no pipeline tutorials. Scenes are visual mathematics, not programs.
-- Every chapter keeps the existing shape: English prose, one scene per section, a checkpoint with a
-  hint, a quiz, and a glossary.
-- The sixteen core chapters are the spine; graphics chapters are applications built on them.
-- No chapter ships without `content:compile`, `check`, `build`, `perf`, `accuracy`, `visual` (if a
-  scene changed), `e2e`, `a11y` and Lighthouse.
+Make the overview a general course map, not a hardcoded two-track page:
 
-## Part 1 — The graphics track (ch17 → ch24)
+- hide the chapters bar on the overview;
+- treat the two tracks as first-class **courses**;
+- let any course optionally recommend another course, either after completion or at its
+  last chapter;
+- keep the system ready for future courses without changing the renderer.
 
-| Chapter | Linear algebra core | Graphics motivation |
-|---|---|---|
-| **ch17 · Affine Geometry and Homogeneous Coordinates** | Affine maps, why translation is not linear, points vs. directions, projective coordinates | Moving objects in a scene |
-| **ch18 · Projection and the Camera** | Projections, orthographic vs. perspective, the perspective divide, view and projection matrices | Seeing a 3D scene on a 2D screen |
-| **ch19 · Barycentric Coordinates and Interpolation** | Affine combinations, triangle coordinates, interpolation under a projective map | Why a texture looks right on a tilted triangle |
-| **ch20 · Normals, Orthogonality and the Normal Matrix** | Orthogonal complements, transpose, inverse transpose | Shading and facing |
-| **ch21 · Rotations, Complex Numbers and Quaternions** | $SO(2)$, $SO(3)$, quaternion algebra, interpolation on a sphere | Orientation without gimbal lock |
-| **ch22 · Polynomial Curves and Surfaces** | Spaces of polynomials, Bézier and B-spline bases, derivatives | Smooth shapes and normals |
-| **ch23 · Rays, Linearity and Monte Carlo** | Intersections as linear systems, linearity of expectation, variance | Ray tracing and sampling |
-| **ch24 · Conditioning and Numerical Stability** | Norms, condition numbers, floating-point behaviour | Why graphics code breaks at large coordinates |
+## 1. Courses become data
 
-Each chapter follows the same per-chapter loop:
+Move course metadata out of the overview component into `src/content/curriculum.ts`
+(or a new `src/content/courses.ts`):
 
-1. Curriculum audit against Axler's *Linear Algebra Done Right* and *Discovering Linear Algebra*.
-2. English rewrite of `lesson.md`, `quiz.md`, `glossary.md`.
-3. Accuracy: every equation, checkpoint key, quiz key and numeric claim.
-4. Terminology: one canonical English term per concept, synonyms in the glossary.
-5. Pedagogy: objectives → concrete hook → prediction → worked example → checkpoint → concept map,
-   plus a misconceptions box.
-6. Checkpoint/quiz quality: one idea per checkpoint, explanations justify wrong options, keys shuffled.
-7. Interaction craft: short replayable motion, manipulate first, no video pacing.
-8. Sign-off and gates.
+```ts
+export interface CourseRecommendation {
+  readonly course: CourseId;
+  readonly trigger: 'completion' | 'last-chapter';
+  readonly note?: string;
+}
 
-## Part 2 — Graphics bridges in the core chapters
+export interface Course {
+  readonly id: CourseId;
+  readonly title: string;
+  readonly blurb: string;
+  readonly recommendations?: readonly CourseRecommendation[];
+}
+```
 
-One conceptual callout per core chapter, two or three sentences at most, pointing forward:
+- `CourseId` is derived from `COURSES`, so adding a course updates the type.
+- `CurriculumEntry.track` is renamed to `course` (one mechanical rename across entries,
+  the overview and the TopBar).
+- Each chapter belongs to exactly one course.
+- A course with no `recommendations` simply shows nothing: the feature is optional.
 
-| Chapter | Bridge |
-|---|---|
-| ch01 Vectors | Vectors are typed data (`vec2`, `vec3`, `vec4`); positions often carry a fourth component. |
-| ch02 Combinations and Basis | A basis is a coordinate frame: object, world, camera and tangent spaces. |
-| ch03 Matrices and Maps | Column-major vs. row-major is a layout choice; the map is the same. |
-| ch04 Equations and Inverse | Inverses for view matrices, ray parameters, rank and degenerate cameras. |
-| ch05 Dot and Cross | Normals, backface culling, triangle area and barycentric coordinates. |
-| ch06 Eigen | Covariance, principal axes and stable orientation. |
-| ch07 Abstract Spaces and SVD | Transform decomposition, condition number, why normals use the inverse transpose. |
-| ch08 Non-square Matrices | Projection $3D \to 2D$ is exactly a non-square map; frusta and rank. |
-| ch09 Cramer's Rule | A caution: elegant on paper, elimination is what numerical code uses. |
-| ch10 Change of Basis | World ↔ view ↔ object ↔ tangent space. |
-| ch11 Composition | Model → world → view → clip is matrix composition, in that order. |
-| ch12 3D Transforms | Handedness, winding and the sign of the determinant. |
-| ch13 Duality | Normals and gradients as covectors. |
-| ch14 Markov Chains | State transitions and sampling. |
-| ch15 PCA from SVD | Point clouds, normal estimation and mesh simplification. |
-| ch16 Elimination | Small-system solving and numerical stability. |
+## 2. TopBar
 
-Bridges stay conceptual: no code, no API names as subject matter.
+- `TopBar` gets a `showChapters` prop (default `true`).
+- `App` passes `false` on the overview route.
+- On the overview the header keeps the brand, overall progress and reset; the episode
+  strip and previous/next chapter buttons are hidden (no empty `nav` landmark, no long
+  tab trail of 24 links).
 
-## Part 3 — Product changes
+## 3. Overview page
 
-- Add `track: 'core' | 'graphics'` and optional `prerequisites` to `CurriculumEntry`; show them on the overview.
-- Group the TopBar episode strip by track (it already scrolls horizontally).
-- Add a distinct `[!GRAPHICS]` callout style (parser + CSS) so bridges are visually consistent.
-- Extend the visual suite: eight chapters of roughly four scenes each will roughly double its runtime;
-  plan baselines and thumbnail generation accordingly.
-- Progress counts every ready chapter; the overview shows the two tracks without changing the saved schema.
+- Group `CURRICULUM` by `course` with one pure helper; render only non-empty groups with
+  `For`, so a third course needs only metadata and chapters.
+- Derive every heading, count and blurb from `COURSES`; remove literals like
+  “Sixteen core chapters”.
+- Keep card numbering global and stable (position in `CURRICULUM`), even inside a group.
+- Keep the thumbnail fallback for chapters without a generated image.
+- Show prerequisites on graphics cards as today.
+- When a course is complete, render a highlighted “Next course” card for every
+  `completion` recommendation of that course.
 
-## Part 4 — Sequencing
+## 4. Completion and recommendations
 
-1. ch17 Homogeneous Coordinates and ch18 Projection and the Camera.
-2. Graphics bridges in ch01, ch03, ch05, ch10, ch11 and ch12.
-3. ch19 Barycentric Coordinates and ch20 Normals.
-4. ch21 Rotations and Quaternions, ch22 Curves.
-5. ch23 Sampling and ch24 Conditioning.
+Add to `src/app/state.ts`:
 
-## Verification per chapter
+- `courseComplete(courseId)`: every chapter in the course is `ready` **and** every
+  checkpoint is passed. Strict on purpose: a course cannot claim completion while some
+  content is hidden or unfinished.
+- `recommendationsFor(courseId, trigger)`: the list from `COURSES`.
 
-`content:compile` → `check` → `accuracy:update` → `visual:update` (if a scene changed) →
-`build` → `perf:update` → e2e desktop/360/landscape → `a11y` → `lighthouse` → commit.
+Surfaces:
+
+- **Overview**: `completion` recommendations for a finished course.
+- **Last chapter footer**: when the current chapter is the last of its course, show the
+  `last-chapter` recommendation (or the `completion` one if the course is also complete).
+  Link to the first ready chapter of the target course, with a secondary link to its
+  overview section.
+- No trigger, no UI.
+
+## 5. Robustness
+
+Tests for the course metadata:
+
+- unique course ids;
+- every recommendation points at an existing course;
+- no self-recommendation and no duplicate `(course, trigger)` pair;
+- every chapter's `course` exists;
+- a course with zero chapters is handled;
+- a recommendation to an empty course renders nothing.
+
+Component behaviour:
+
+- derive everything from data, no literal counts;
+- empty groups are filtered out;
+- cards without thumbnails still render;
+- recommendation cards are normal links with text labels, not colour-only badges.
+
+## 6. Accessibility
+
+- axe on the overview, a chapter page and the quiz dialog.
+- Recommendation cards are reachable in reading order with visible focus.
+- Hiding the chapter strip on the overview leaves no empty landmark or hidden focusables.
+- Lighthouse stays ≥ 95.
+
+## 7. Verification
+
+- `bun run check`, `bun run build`, `bun run perf`, `bun run accuracy`.
+- e2e at desktop, 360 px and landscape.
+- Playwright driver seeds `localStorage` to test both recommendation states (shown when
+  the trigger is met, hidden otherwise).
+- `bun run a11y`, `bun run lighthouse`, `bun run keyboard`.
+
+## 8. Future extension
+
+If courses later need separate landing pages or progress scopes, `Course` can grow fields
+without changing the overview's rendering shape. The chapter id space (`chN`) stays global
+and append-only, so old progress keys keep working.
