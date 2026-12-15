@@ -30,6 +30,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch19 · Barycentric Coordinates and Interpolation | 4 | 4 | 6 | 23 | 0 |
 | ch20 · Normals, Orthogonality and the Normal Matrix | 4 | 4 | 6 | 26 | 0 |
 | ch21 · Rotations, Complex Numbers and Quaternions | 4 | 4 | 6 | 15 | 0 |
+| ch22 · Polynomial Curves and Surfaces | 4 | 4 | 6 | 21 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -2358,3 +2359,107 @@ i^2 = j^2 = k^2 = ijk = -1.`
 - [ ] {{gimbalLock}}: The loss of one degree of freedom when two Euler axes align.
 - [ ] {{orthonormal}}: A set of mutually perpendicular unit vectors; the columns of a rotation matrix are orthonormal.
 - [ ] {{determinant}}: The signed volume scaling factor; it is 1 for rotations.
+
+## ch22 · Polynomial Curves and Surfaces
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `polyspace`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `bezier`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `casteljau`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `derivative`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Polynomials form a vector space · scene ch22/polyspace
+
+- [ ] line 1: `n + 1`
+- [ ] line 1: `1, x, x^2, \dots, x^n`
+- [ ] line 9: `1, x, x^2, x^3`
+
+#### Section 2: Bézier curves · scene ch22/bezier
+
+- [ ] line 1: `P_0, P_1, P_2, P_3`
+- [ ] line 3: `B(t) = (1-t)^3 P_0 + 3(1-t)^2 t\, P_1 + 3(1-t)t^2\, P_2 + t^3 P_3.`
+- [ ] line 7: `B(0) = P_0`
+- [ ] line 7: `B(1) = P_3`
+- [ ] line 11: `t = 0`
+- [ ] line 12: `P_0`
+- [ ] line 13: `P_1`
+- [ ] line 14: `P_0P_1`
+- [ ] line 15: `P_3`
+- [ ] line 16: `t=0`
+- [ ] line 16: `(1,0,0,0)`
+
+#### Section 3: de Casteljau · scene ch22/casteljau
+
+- [ ] line 3: `Q_0 = (1-t)P_0 + tP_1`
+- [ ] line 3: `Q_1, Q_2`
+- [ ] line 4: `R_0 = (1-t)Q_0 + tQ_1`
+- [ ] line 4: `R_1 = (1-t)Q_1 + tQ_2`
+- [ ] line 5: `B(t) = (1-t)R_0 + tR_1`
+
+#### Section 4: Derivatives, tangents and surfaces · scene ch22/derivative
+
+- [ ] line 3: `B'(t) = 3(1-t)^2(P_1 - P_0) + 6(1-t)t(P_2 - P_1) + 3t^2(P_3 - P_2).`
+- [ ] line 7: `90^\circ`
+
+### Checkpoints
+
+- [ ] Section 1 (Polynomials form a vector space):
+  Question: What is the dimension of the space of polynomials of degree 3 or less?
+    Answers: ✓ 4 | · 3 | · 5 | · Infinite
+    Explanation: Basis $1, x, x^2, x^3$: four independent vectors.
+- [ ] Section 2 (Bézier curves):
+  Question: Where is the curve at $t = 0$?
+    Answers: ✓ $P_0$ | · $P_1$ | · The midpoint of $P_0P_1$ | · $P_3$
+    Explanation: At $t=0$ the weights are $(1,0,0,0)$, so only the first control point contributes.
+- [ ] Section 3 (de Casteljau):
+  Question: What building block does de Casteljau use?
+    Answers: ✓ Repeated affine interpolation | · Matrix inversion | · Determinants | · Cross products
+    Explanation: Every level is a weighted average of two points from the level before.
+- [ ] Section 4 (Derivatives, tangents and surfaces):
+  Question: A normal to the parametric surface $S(u, v)$ is…
+    Answers: ✓ $S_u \times S_v$ | · $S_u + S_v$ | · $S_u \cdot S_v$ | · $S(u, v)$ itself
+    Explanation: The partial derivatives span the tangent plane; their cross product is perpendicular to it.
+
+### Quiz keys
+
+- [ ] Question 1:
+  How many control points does a cubic Bézier curve have?
+    Answers: · 2 | · 3 | ✓ 4 | · 5
+    Explanation: Cubic means degree 3, and a degree-$n$ Bézier has $n+1$ control points.
+- [ ] Question 2:
+  What do the Bernstein weights sum to for every $t$?
+    Answers: ✓ 1 | · 0 | · $t$ | · It depends on the control points
+    Explanation: They form an affine combination, which is why the curve stays in the convex hull.
+- [ ] Question 3:
+  Where is a cubic Bézier at $t = 1$?
+    Answers: · $P_0$ | · $P_1$ | · $P_2$ | ✓ $P_3$
+    Explanation: At $t=1$ only the last weight is non-zero.
+- [ ] Question 4:
+  de Casteljau evaluates a curve using…
+    Answers: ✓ Repeated linear interpolation | · Matrix inversion | · Determinants | · Cross products
+    Explanation: Each level is a weighted average of the previous one.
+- [ ] Question 5:
+  A normal to the surface $S(u, v)$ is…
+    Answers: ✓ $S_u \times S_v$ | · $S_u + S_v$ | · $S_u \cdot S_v$ | · $S(u, v)$
+    Explanation: The partial derivatives span the tangent plane; their cross product is perpendicular to it.
+- [ ] Question 6:
+  What is the dimension of the space of polynomials of degree 3 or less?
+    Answers: · 3 | ✓ 4 | · 5 | · Infinite
+    Explanation: The basis is $1, x, x^2, x^3$.
+
+### Terms
+
+- [ ] {{bezier}}: A curve written as an affine combination of control points with Bernstein weights.
+- [ ] {{controlPoint}}: One of the points that pull a Bézier curve; only the endpoints lie on it in general.
+- [ ] {{bernstein}}: The polynomial weights $B_i^n(t) = \binom{n}{i} t^i (1-t)^{n-i}$; they are non-negative and sum to 1.
+- [ ] {{deCasteljau}}: The evaluation algorithm based on repeated linear interpolation between control points.
+- [ ] {{polynomial}}: A vector in the space spanned by $1, x, x^2, \dots$; curves can be added and scaled as vectors.
+- [ ] {{affineCombination}}: A linear combination whose coefficients sum to 1; Bézier weights are an example.
+- [ ] {{crossProduct}}: The operation returning a vector perpendicular to two vectors; used to get a surface normal from two tangents.
