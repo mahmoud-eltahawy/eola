@@ -16,6 +16,12 @@ export const CURRICULUM: readonly CurriculumEntry[] = [
   { id: 'ch08', title: 'المصفوفات غير المربعة', ready: true },
   { id: 'ch09', title: 'قاعدة كرامر', ready: true },
   { id: 'ch10', title: 'تغيير الأساس', ready: true },
+  { id: 'ch11', title: 'التركيب وضرب المصفوفات', ready: true },
+  { id: 'ch12', title: 'التحويلات في الفضاء الثلاثي', ready: true },
+  { id: 'ch13', title: 'الازدواجية', ready: true },
+  { id: 'ch14', title: 'تطبيقات: سلاسل ماركوف', ready: true },
+  { id: 'ch15', title: 'تطبيقات: PCA من SVD', ready: true },
+  { id: 'ch16', title: 'حل الأنظمة بالحذف', ready: true },
 ];
 
 /** A chapter chunk exports `build()`: it parses its markdown and returns the assembled chapter. */
@@ -33,6 +39,12 @@ const LOADERS: Readonly<Partial<Record<ChapterId, Loader>>> = {
   ch08: () => import('./ch08'),
   ch09: () => import('./ch09'),
   ch10: () => import('./ch10'),
+  ch11: () => import('./ch11'),
+  ch12: () => import('./ch12'),
+  ch13: () => import('./ch13'),
+  ch14: () => import('./ch14'),
+  ch15: () => import('./ch15'),
+  ch16: () => import('./ch16'),
 };
 
 export async function loadChapter(id: ChapterId): Promise<Result<Chapter, string>> {

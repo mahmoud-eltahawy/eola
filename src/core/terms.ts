@@ -66,6 +66,14 @@ export const TERMS = {
   nonsquare: ['المصفوفة غير المربعة', 'Non-square matrix'],
   changeBasis: ['تغيير الأساس', 'Change of basis'],
   similarMatrices: ['المصفوفات المتشابهة', 'Similar matrices'],
+  rotationMatrix: ['مصفوفة الدوران', 'Rotation matrix'],
+  markovChain: ['سلسلة ماركوف', 'Markov chain'],
+  transitionMatrix: ['مصفوفة الانتقال', 'Transition matrix'],
+  steadyState: ['الحالة المستقرة', 'Steady state'],
+  pca: ['تحليل المكونات الرئيسية', 'Principal component analysis'],
+  variance: ['التباين', 'Variance'],
+  rowOps: ['العمليات الصفية', 'Row operations'],
+  echelonForm: ['الشكل المثلثي', 'Echelon form'],
 } as const satisfies Readonly<Record<string, readonly [ar: string, en: string]>>;
 
 export type TermKey = keyof typeof TERMS;

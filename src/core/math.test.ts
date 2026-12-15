@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { applyMat, cross3, det, dot, IDENTITY, morphKeys, mulMat, progress, type Mat2 } from './math';
+import { applyMat, applyMat3, cross3, det, det3, dot, IDENTITY, IDENTITY3, mixMat3, morphKeys, mulMat, progress, rotZ, type Mat2 } from './math';
 
 const KEYS: readonly Mat2[] = [[1, 0, 0, 1], [2, 0, 0, 2], [3, 0, 0, 3], [4, 0, 0, 4]];
 
@@ -40,4 +40,14 @@ test('dot and cross3', () => {
   const c = cross3([2, 1, 0], [0, 3, 1]);
   expect(dot(c, [2, 1, 0])).toBe(0);
   expect(dot(c, [0, 3, 1])).toBe(0);
+});
+
+test('3×3 determinant, application and rotation', () => {
+  expect(det3(IDENTITY3)).toBe(1);
+  expect(det3([2, 0, 0, 0, 3, 0, 0, 0, 4])).toBe(24);
+  expect(det3([1, 2, 3, 2, 4, 6, 0, 0, 1])).toBe(0); // dependent rows
+  expect(det3(rotZ(0.7))).toBeCloseTo(1, 6);
+  expect(applyMat3(rotZ(Math.PI / 2), 1, 0, 0)[0]).toBeCloseTo(0, 6);
+  expect(applyMat3(rotZ(Math.PI / 2), 1, 0, 0)[1]).toBeCloseTo(1, 6);
+  expect(mixMat3(IDENTITY3, rotZ(1), 0)).toEqual(IDENTITY3);
 });
