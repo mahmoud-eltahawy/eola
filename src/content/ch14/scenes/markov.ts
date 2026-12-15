@@ -13,13 +13,13 @@ const diamond = (p: Pt, r: number): readonly Pt[] => [
 
 /** Repeated multiplication pulls every state toward the steady state (the λ = 1 eigenvector). */
 export default defineScene({
-  id: 'ch14/markov', title: 'العملية المتكررة · Repeated process', duration: 12, camera: '2d',
+  id: 'ch14/markov', title: 'Repeated process', duration: 12, camera: '2d',
   draw(g, { t }) {
     drawInfiniteLine(g, [1, 0], [-1, 1], COL.muted, { alpha: 0.5 });
     drawVector3(g, [0, 0], [1, 0], COL.muted, { alpha: 0.35, headLength: 0.15 });
     drawVector3(g, [0, 0], [0, 1], COL.muted, { alpha: 0.35, headLength: 0.15 });
     drawVector3(g, [0, 0], FIXED, COL.accent, { headLength: 0.2 });
-    addLabel(g, 'الحالة المستقرة', [FIXED[0] + 0.3, FIXED[1] + 0.7], css(COL.accent), { fontSize: 34, scale: [2.8, 0.65] });
+    addLabel(g, 'Steady state', [FIXED[0] + 0.3, FIXED[1] + 0.7], css(COL.accent), { fontSize: 34, scale: [2.8, 0.65] });
 
     const steps = 8;
     const phase = Math.min(steps, Math.floor(t / 1.1));

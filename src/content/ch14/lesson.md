@@ -1,45 +1,45 @@
-# تطبيقات: سلاسل ماركوف
+# Applications: Markov chains
 
-عندما نكرر التحويل نفسه مرارًا، لا يتشتت كل شيء: غالبًا يستقر النظام. هذا هو أساس {{markovChain}}، وهي أبسط تطبيق حقيقي للقيم الذاتية.
+When we repeat the same map over and over, not everything scatters: the system often settles. That is the basis of a {{markovChain}}, the simplest real application of eigenvalues.
 
-- ترى حالة تُوصف بمتجه (نسبة أو احتمال).
-- ترى مصفوفة انتقال تضاعف الحالة في كل خطوة.
-- تكتشف أن الاستقرار يعني $A v = v$، أي $\lambda = 1$.
+- See a state described by a vector (a proportion or a probability).
+- See a transition matrix advance the state at every step.
+- Discover that settling means $A v = v$, that is $\lambda = 1$.
 
-## العملية المتكررة
+## The repeated process
 <!-- scene: markov -->
-<!-- scene-alt: خط x + y = 1 عليه الحالة الأولية (1، 0). تتوالى خطوات الضرب في مصفوفة الانتقال فتظهر نقطة تتحرك وتقترب من الحالة المستقرة المعلّمة، مع تسمية عدد الخطوات A^n v. -->
+<!-- scene-alt: The line x + y = 1 with the initial state (1, 0). Repeated multiplication by the transition matrix makes a point move and approach the marked steady state, labelled with the step count A^n v. -->
 
-نبدأ بحالة $v = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ (كل شيء في الحالة الأولى)، ونضرب في {{transitionMatrix}} $A$ كل خطوة:
+Start with the state $v = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ (everything in the first state) and multiply by the {{transitionMatrix}} $A$ at each step:
 
 $$
 v \xrightarrow{A} Av \xrightarrow{A} A^2v \xrightarrow{A} \cdots
 $$
 
-أعمدة $A$ توزيعات: كل عمود مجموعه 1، فلا تختفي الكتلة ولا تزيد. في الشكل: النقاط تقفز على الخط $x + y = 1$ وتدور حول نفسها.
+The columns of $A$ are distributions: each sums to 1, so mass neither disappears nor grows. In the figure the points jump along the line $x + y = 1$ and circle toward a fixed point.
 
 <!-- check: question -->
-ما مجموع كل عمود في مصفوفة الانتقال؟
+What is the sum of each column of a transition matrix?
 
 - [x] 1
 - [ ] 0
-- [ ] يعتمد على الحالة
-- [ ] عدد الصفوف
+- [ ] It depends on the state
+- [ ] The number of rows
 
 > [!NOTE]
-> العمود هو توزيع الحالة التالية: احتمالات توزيع واحد مجموعها 1.
+> A column is the next state distribution: the probabilities of one distribution add up to 1.
 
 > [!TIP]
-> العمود يصف أين تذهب الكتلة كلها: إن كان توزيعًا احتماليًا فما مجموع احتمالاته؟ لا تخلط بالصف.
+> A column says where all the mass goes: if it is a probability distribution, what do its probabilities add to? Don't confuse it with a row.
 
-## جرّب بنفسك
+## Try it yourself
 <!-- scene: markov2 -->
-<!-- scene-alt: خط x + y = 1 مع منزلقين لتغيير احتمالين في مصفوفة الانتقال. تُرسم ست خطوات متتالية تتجه إلى حالة مستقرة تتغير بدورها مع الاحتمالين. -->
+<!-- scene-alt: The line x + y = 1 with sliders changing two probabilities in the transition matrix. Six successive steps are drawn, heading toward a steady state that itself changes with the two probabilities. -->
 
-غيّر الاحتمالات $a$ و$b$ وراقب أين تستقر السلسلة. لاحظ أن نقطة الاستقرار تتغير بتغير المصفوفة، لكن التكرار يصل إليها دائمًا.
+Change the probabilities $a$ and $b$ and watch where the chain settles. The fixed point changes with the matrix, but the iteration always reaches it.
 
 <!-- check: question -->
-الحالة المستقرة $v$ تحقق أي معادلة؟
+Which equation does a steady state $v$ satisfy?
 
 - [x] $A v = v$
 - [ ] $A v = 0$
@@ -47,32 +47,35 @@ $$
 - [ ] $v = 0$
 
 > [!NOTE]
-> الثبات يعني أن الخطوة التالية لا تغيّر شيئًا: $A v = v$، أي أن $v$ متجه ذاتي بقيمة ذاتية 1.
+> Settling means the next step changes nothing: $A v = v$, so $v$ is an eigenvector with eigenvalue 1.
 
 > [!TIP]
-> الاستقرار يعني أن الحالة لا تتغير بعد خطوة، لا أن تختفي. اكتب ما يعني «نفس الحالة» بعد الضرب في $A$.
+> Settling means the state does not change after a step, not that it disappears. Write down what “the same state” means after multiplying by $A$.
 
-## الحالة المستقرة
+## The steady state
 <!-- scene: markov -->
-<!-- scene-alt: خط x + y = 1 عليه الحالة الأولية (1، 0). تتوالى خطوات الضرب في مصفوفة الانتقال فتظهر نقطة تتحرك وتقترب من الحالة المستقرة المعلّمة، مع تسمية عدد الخطوات A^n v. -->
+<!-- scene-alt: The line x + y = 1 with the initial state (1, 0), a moving point approaching the marked steady state as powers of the transition matrix are applied, labelled A^n v. -->
 
-إذن الحالة المستقرة هي {{eigenvector}} للقيمة الذاتية {{eigenvalue}} $= 1$. هذا يفسر لماذا لا تنفجر السلاسل الاحتمالية ولا تنقرض: لا يوجد تمدد في الاتجاه المستقر، والقيمة 1 تحفظ الكتلة.
+So the steady state is an {{eigenvector}} of eigenvalue $1$. That explains why probability chains neither explode nor die out: there is no stretching in the steady direction, and the value 1 preserves mass.
 
-وإذا كانت لدينا قيم ذاتية أخرى أصغر من 1 بالقيمة المطلقة، فإن مركباتها تتلاشى وتُنسى، ويبقى الاتجاه الذاتي لـ1 وحده.
+If the other eigenvalues are smaller than 1 in absolute value, their components fade and are forgotten, leaving only the eigen-direction for 1.
+
+> [!WARNING]
+> Common misconception: a Markov chain does not always settle. The swap matrix $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ cycles forever, and the fixed points can form a whole line. The eigenvalue-1 direction exists, but convergence needs the other eigenvalues to be smaller than 1 in absolute value.
 
 > [!THINK]
-> فكّر: لماذا تنسى السلسلة بدايتها بعد خطوات كثيرة؟
+> Why does the chain forget where it started after many steps?
 
 <!-- check: question -->
-لماذا تتلاشى المركبة المرتبطة بقيمة ذاتية $0.5$ مع التكرار؟
+Why does the component belonging to the eigenvalue $0.5$ fade under iteration?
 
-- [x] لأن $0.5^n \to 0$
-- [ ] لأنها تصبح سالبة
-- [ ] لأن المصفوفة تتغير
-- [ ] لأنها لا تتلاشى
+- [x] Because $0.5^n \to 0$
+- [ ] Because it becomes negative
+- [ ] Because the matrix changes
+- [ ] It does not fade
 
 > [!NOTE]
-> كل خطوة تضرب مركبتها في $0.5$: بعد $n$ خطوة تصبح $0.5^n$ منها.
+> Each step multiplies that component by $0.5$: after $n$ steps only $0.5^n$ of it remains.
 
 > [!TIP]
-> كل تكرار يضرب تلك المركبة في العدد نفسه مرة أخرى؛ كم يتبقى بعد عدة تكرارات؟
+> Every iteration multiplies that component by the same number again; how much is left after several iterations?

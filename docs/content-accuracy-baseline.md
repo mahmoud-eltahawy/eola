@@ -22,6 +22,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch11 · Composition and Matrix Multiplication | 4 | 4 | 6 | 10 | 0 |
 | ch12 · Transformations in 3D | 3 | 3 | 6 | 4 | 0 |
 | ch13 · Duality | 3 | 3 | 6 | 23 | 0 |
+| ch14 · Applications: Markov Chains | 3 | 3 | 6 | 12 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -1530,3 +1531,89 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{matrix}}: An array whose columns are the images of the basis vectors.
 - [ ] {{projection}}: The shadow of a vector on a direction: its length is what the dot product measures.
 - [ ] {{orthogonal}}: At right angles: their dot product is zero.
+
+## ch14 · Applications: Markov Chains
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `markov`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `markov2`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `markov`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: The repeated process · scene ch14/markov
+
+- [ ] line 1: `v = \begin{pmatrix} 1 \\ 0 \end{pmatrix}`
+- [ ] line 3: `v \xrightarrow{A} Av \xrightarrow{A} A^2v \xrightarrow{A} \cdots`
+- [ ] line 7: `x + y = 1`
+
+#### Section 2: Try it yourself · scene ch14/markov2
+
+- [ ] line 4: `A v = 0`
+- [ ] line 5: `A v = 2v`
+- [ ] line 6: `v = 0`
+
+#### Section 3: The steady state · scene ch14/markov
+
+- [ ] line 1: `1`
+- [ ] line 6: `\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}`
+- [ ] line 10: `0.5`
+- [ ] line 11: `0.5^n \to 0`
+- [ ] line 15: `0.5`
+- [ ] line 15: `0.5^n`
+
+### Checkpoints
+
+- [ ] Section 1 (The repeated process):
+  Question: What is the sum of each column of a transition matrix?
+    Answers: ✓ 1 | · 0 | · It depends on the state | · The number of rows
+    Explanation: A column is the next state distribution: the probabilities of one distribution add up to 1.
+- [ ] Section 2 (Try it yourself):
+  Question: Which equation does a steady state $v$ satisfy?
+    Answers: ✓ $A v = v$ | · $A v = 0$ | · $A v = 2v$ | · $v = 0$
+    Explanation: Settling means the next step changes nothing: $A v = v$, so $v$ is an eigenvector with eigenvalue 1.
+- [ ] Section 3 (The steady state):
+  Question: Why does the component belonging to the eigenvalue $0.5$ fade under iteration?
+    Answers: ✓ Because $0.5^n \to 0$ | · Because it becomes negative | · Because the matrix changes | · It does not fade
+    Explanation: Each step multiplies that component by $0.5$: after $n$ steps only $0.5^n$ of it remains.
+
+### Quiz keys
+
+- [ ] Question 1:
+  What do the columns of a Markov transition matrix represent?
+    Answers: ✓ Probability distributions, each summing to 1 | · Vectors of length 1 | · Columns of the identity matrix | · Any positive numbers
+    Explanation: A column describes where the mass goes: probabilities that add to 1.
+- [ ] Question 2:
+  A Markov steady state is an eigenvector for which value?
+    Answers: · $\lambda = 0$ | ✓ $\lambda = 1$ | · $\lambda = -1$ | · It has nothing to do with eigenvalues
+    Explanation: $A v = v$ means $\lambda = 1$.
+- [ ] Question 3:
+  Why does the mass not explode in a Markov chain?
+    Answers: ✓ Because the columns preserve the sum (each sums to 1) | · Because the matrix is diagonal | · Because all eigenvalues are zero | · Because the state is always 1
+    Explanation: The total stays constant at every step.
+- [ ] Question 4:
+  If an iteration has eigenvalue $0.2$, what happens to its component after $n$ steps?
+    Answers: ✓ It shrinks like $0.2^n$ | · It doubles | · It stays constant | · Its sign flips each time
+    Explanation: Each step multiplies by $0.2$, so it tends to zero.
+- [ ] Question 5:
+  What does the state look like after many steps?
+    Answers: ✓ It approaches the eigenvector for 1 | · It spins forever | · It collapses to zero | · It always returns to the start
+    Explanation: The other components fade, and the eigen-direction for 1 survives with the total mass.
+- [ ] Question 6:
+  $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ (swap the two states): what are its steady states?
+    Answers: ✓ Every $v$ with $x = y$ (such as $(1,1)$) | · Only $(1, 0)$ | · Only $(0, 1)$ | · There are none
+    Explanation: $A$ swaps the two entries, so being steady means the entries are equal.
+
+### Terms
+
+- [ ] {{markovChain}}: A repeated process: the state is multiplied by a transition matrix at every step and usually approaches a steady state.
+- [ ] {{transitionMatrix}}: The matrix that carries the state one step forward; its columns are distributions each summing to 1.
+- [ ] {{steadyState}}: The state that does not change: $A v = v$, the eigenvector for the eigenvalue 1.
+- [ ] {{eigenvector}}: A vector that stays on its line after the map.
+- [ ] {{eigenvalue}}: The stretch factor along an eigen-direction; for a steady state it must be 1.
+- [ ] {{column}}: Column $j$: the fate of state $j$ at the next step.

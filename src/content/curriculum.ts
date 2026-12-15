@@ -27,7 +27,7 @@ export const CURRICULUM: readonly CurriculumEntry[] = [
   { id: 'ch11', title: 'Composition and Matrix Multiplication', ready: true, sections: 4, summary: 'One map after another: why the order of multiplication matters.' },
   { id: 'ch12', title: 'Transformations in 3D', ready: true, sections: 3, summary: 'Rotation, volume and the determinant in three dimensions.' },
   { id: 'ch13', title: 'Duality', ready: true, sections: 3, summary: 'Linear functionals as vectors: the dot product as a map on the plane.' },
-  { id: 'ch14', title: 'Applications: Markov Chains', ready: false, sections: 3, summary: 'Repeated transitions and a steady distribution: where does the chain settle?' },
+  { id: 'ch14', title: 'Applications: Markov Chains', ready: true, sections: 3, summary: 'Repeated transitions and a steady distribution: where does the chain settle?' },
   { id: 'ch15', title: 'Applications: PCA from SVD', ready: false, sections: 3, summary: 'From SVD to principal components: the axes that carry the most variance.' },
   { id: 'ch16', title: 'Solving Systems by Elimination', ready: false, sections: 3, summary: 'Gaussian elimination: simplify rows until the solution appears.' },
 ];

@@ -1,61 +1,61 @@
 <!-- threshold: 0.7 -->
 
-## ماذا تمثل أعمدة مصفوفة انتقال ماركوف؟
+## What do the columns of a Markov transition matrix represent?
 
-- [x] توزيعات احتمالية، مجموع كل منها 1
-- [ ] متجهات طولها 1
-- [ ] أعمدة المصفوفة المحايدة
-- [ ] أي أرقام موجبة
+- [x] Probability distributions, each summing to 1
+- [ ] Vectors of length 1
+- [ ] Columns of the identity matrix
+- [ ] Any positive numbers
 
 > [!NOTE]
-> العمود يصف أين تذهب الكتلة: احتمالات مجموعها 1.
+> A column describes where the mass goes: probabilities that add to 1.
 
-## الحالة المستقرة لماركوف هي متجه ذاتي لأي قيمة؟
+## A Markov steady state is an eigenvector for which value?
 
 - [ ] $\lambda = 0$
 - [x] $\lambda = 1$
 - [ ] $\lambda = -1$
-- [ ] لا علاقة لها بالقيم الذاتية
+- [ ] It has nothing to do with eigenvalues
 
 > [!NOTE]
-> $A v = v$ يعني $\lambda = 1$.
+> $A v = v$ means $\lambda = 1$.
 
-## لماذا لا تنفجر الكتلة في سلسلة ماركوف؟
+## Why does the mass not explode in a Markov chain?
 
-- [x] لأن الأعمدة تحفظ المجموع (مجموعها 1)
-- [ ] لأن المصفوفة قطري
-- [ ] لأن كل القيم صفر
-- [ ] لأن الحالة دائمًا 1
-
-> [!NOTE]
-> المجموع يبقى ثابتًا مع كل خطوة.
-
-## إذا كان للعملية قيمة ذاتية $0.2$، فماذا يحدث لمركبتها بعد $n$ خطوة؟
-
-- [x] تقل بنسبة $0.2^n$
-- [ ] تتضاعف
-- [ ] تبقى ثابتة
-- [ ] تنقلب إشارتها كل مرة
+- [x] Because the columns preserve the sum (each sums to 1)
+- [ ] Because the matrix is diagonal
+- [ ] Because all eigenvalues are zero
+- [ ] Because the state is always 1
 
 > [!NOTE]
-> كل خطوة تضرب في $0.2$، فتؤول إلى الصفر.
+> The total stays constant at every step.
 
-## ما شكل الحالة بعد خطوات كثيرة؟
+## If an iteration has eigenvalue $0.2$, what happens to its component after $n$ steps?
 
-- [x] تقترب من المتجه الذاتي للقيمة 1
-- [ ] تدور بلا نهاية
-- [ ] تنهار إلى الصفر
-- [ ] تعود دائمًا إلى البداية
-
-> [!NOTE]
-> المركبات الأخرى تتلاشى، ويبقى الاتجاه الذاتي لـ1 مع الكتلة الكلية.
-
-## $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ (تبديل الحالتين): ما الحالات المستقرة؟
-
-- [x] كل $v$ تحقق $x = y$ (مثل $(1,1)$)
-- [ ] فقط $(1, 0)$
-- [ ] فقط $(0, 1)$
-- [ ] لا توجد
+- [x] It shrinks like $0.2^n$
+- [ ] It doubles
+- [ ] It stays constant
+- [ ] Its sign flips each time
 
 > [!NOTE]
-> $A$ تبدّل الخانتين، فالثبات يعني أن الخانتين متساويتان.
+> Each step multiplies by $0.2$, so it tends to zero.
+
+## What does the state look like after many steps?
+
+- [x] It approaches the eigenvector for 1
+- [ ] It spins forever
+- [ ] It collapses to zero
+- [ ] It always returns to the start
+
+> [!NOTE]
+> The other components fade, and the eigen-direction for 1 survives with the total mass.
+
+## $A = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ (swap the two states): what are its steady states?
+
+- [x] Every $v$ with $x = y$ (such as $(1,1)$)
+- [ ] Only $(1, 0)$
+- [ ] Only $(0, 1)$
+- [ ] There are none
+
+> [!NOTE]
+> $A$ swaps the two entries, so being steady means the entries are equal.

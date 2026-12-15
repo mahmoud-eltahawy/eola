@@ -10,7 +10,7 @@ const diamond = (p: Pt, r: number): readonly Pt[] => [
 
 /** Change the transition probabilities and watch the process settle. */
 export default defineScene({
-  id: 'ch14/markov2', title: 'جرّب بنفسك · Try a transition', duration: 10, camera: '2d',
+  id: 'ch14/markov2', title: 'Try a transition', duration: 10, camera: '2d',
   controls: [control('a', 'a', 0.9, 0, 1, 0.1), control('b', 'b', 0.2, 0, 1, 0.1)],
   draw(g, { params: { a, b } }) {
     drawInfiniteLine(g, [1, 0], [-1, 1], COL.muted, { alpha: 0.5 });
@@ -21,7 +21,7 @@ export default defineScene({
     if (sum > 0.05) {
       const fixed: Pt = [b / sum, (1 - a) / sum];
       drawVector3(g, [0, 0], fixed, COL.accent, { headLength: 0.2 });
-      addLabel(g, 'الحالة المستقرة', [fixed[0] + 0.3, fixed[1] + 0.7], css(COL.accent), { fontSize: 32, scale: [2.8, 0.65] });
+      addLabel(g, 'Steady state', [fixed[0] + 0.3, fixed[1] + 0.7], css(COL.accent), { fontSize: 32, scale: [2.8, 0.65] });
     }
     let p: Pt = [1, 0];
     for (let i = 0; i < 6; i++) {
@@ -30,6 +30,6 @@ export default defineScene({
       p = [next[0], next[1]];
       drawPolyline(g, diamond(p, 0.06), COL.v);
     }
-    addLabel(g, `أعمدة a=${a}, b=${b}`, [-6.5, 6.4], css(COL.muted), { fontSize: 32, scale: [3, 0.65] });
+    addLabel(g, `columns a=${a}, b=${b}`, [-6.5, 6.4], css(COL.muted), { fontSize: 32, scale: [3, 0.65] });
   },
 });

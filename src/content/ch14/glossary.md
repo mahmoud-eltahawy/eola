@@ -1,23 +1,23 @@
 ## {{markovChain}}
 
-عملية تتكرر: الحالة تُضرب في مصفوفة انتقال في كل خطوة، وتقترب غالبًا من حالة مستقرة.
+A repeated process: the state is multiplied by a transition matrix at every step and usually approaches a steady state.
 
 ## {{transitionMatrix}}
 
-المصفوفة التي تحمل الحالة خطوة إلى الأمام؛ أعمدتها توزيعات مجموع كل منها 1.
+The matrix that carries the state one step forward; its columns are distributions each summing to 1.
 
 ## {{steadyState}}
 
-الحالة التي لا تتغير: $A v = v$، أي المتجه الذاتي للقيمة 1.
+The state that does not change: $A v = v$, the eigenvector for the eigenvalue 1.
 
 ## {{eigenvector}}
 
-متجه يبقى على خطه بعد التحويل.
+A vector that stays on its line after the map.
 
 ## {{eigenvalue}}
 
-معامل التمدد في الاتجاه الذاتي؛ للاستقرار يجب أن يكون 1.
+The stretch factor along an eigen-direction; for a steady state it must be 1.
 
 ## {{column}}
 
-العمود $j$: مصير الحالة $j$ في الخطوة التالية.
+Column $j$: the fate of state $j$ at the next step.
