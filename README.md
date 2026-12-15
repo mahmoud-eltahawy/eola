@@ -15,10 +15,12 @@ bun run build
 | `bun run build` | content compile + typecheck + Vite build | `dist/` |
 | `bun run perf` (`perf:update`) | gzip size per chunk, draw cost, label allocations | `tests/perf/baseline.ts` |
 | `bun run visual` (`visual:update`) | headless-Firefox screenshot of every scene at 3 timestamps × desktop/mobile | `tests/visual/baselines/*.webp` |
+| `bun run e2e` | headless-Firefox reload test: pass a checkpoint, reload, the pass and the active section are restored | needs `firefox` |
 | `bun run accuracy` (`accuracy:update`) | content structure; regenerates the per-chapter sign-off checklist | `docs/content-accuracy-baseline.md` |
 
 `bun run visual` needs Firefox and ImageMagick and is a local gate (it launches a browser per scene);
-the accessibility baseline and its Phase 2 backlog live in `docs/a11y-baseline.md`.
+`bun run e2e` also needs Firefox: it drives one checkpoint pass through a reload in the built app.
+The accessibility baseline and its Phase 2 backlog live in `docs/a11y-baseline.md`.
 
 ## Architecture
 | Layer | Owns | Where |

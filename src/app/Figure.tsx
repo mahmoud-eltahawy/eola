@@ -55,6 +55,9 @@ export function Figure(props: FigureProps): JSX.Element {
   const [status, setStatus] = createSignal<StageStatus>({ phase: 'finished', fraction: 1 });
   const [skipVisible, setSkipVisible] = createSignal(false);
   const [machine, setMachine] = createSignal<FigureState>(initialFigureState);
+  // The reducer state itself: `dispatch` reads this, never the signal back, because signal writes
+  // inside a computation (an effect, a batched event) are only visible after the batch flushes.
+  let current: FigureState = initialFigureState;
   const [nudge, setNudge] = createSignal(false);
   const [passedFlash, setPassedFlash] = createSignal(false);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -136,7 +139,7 @@ export function Figure(props: FigureProps): JSX.Element {
       onRelease: () => {
         setShift(0, true);
         // Read the machine now (never right after a write): the gesture ends long after the dispatch.
-        const s = machine();
+        const s = current;
         if (s.playing) setSkipVisible(true);
         else if (s.phase !== 'idle') nudgePanel();
       },
@@ -175,9 +178,10 @@ export function Figure(props: FigureProps): JSX.Element {
    * transition's effects. Nothing reads a signal after writing it.
    */
   const dispatch = (event: FigureEvent): void => {
-    const prev = machine();
+    const prev = current;
     const next = reduce(prev, event);
     if (next === prev) return;
+    current = next;
     setMachine(next);
     for (const effect of effectsOf(event, prev, next)) applyEffect(effect);
   };
@@ -190,7 +194,7 @@ export function Figure(props: FigureProps): JSX.Element {
 
   const choose = (i: number): void => {
     const cp = checkpoint();
-    const s = machine();
+    const s = current;
     if (cp === undefined || s.passed || s.phase !== 'task') return;
     const correct = i === cp.correct;
     dispatch({ type: 'pick', correct });

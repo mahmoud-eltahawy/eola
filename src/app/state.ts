@@ -15,13 +15,19 @@ const storage = ((): StorageLike | undefined => {
 })();
 
 /** One progress value for the whole app, hydrated from storage at startup and written through. */
-const [progress, setProgress] = createSignal<Progress>(loadProgress(storage));
+let current: Progress = loadProgress(storage);
+const [progress, setProgress] = createSignal<Progress>(current);
 
-/** Apply a pure update and persist it; nothing reads a signal back after writing it. */
+/**
+ * Apply a pure update and persist it. Updates reduce from `current`, not from the signal: inside a
+ * batch (two IO switches, a checkpoint pass followed by a section change) a signal read right after
+ * a write still returns the old value, which would silently drop one of the two updates.
+ */
 const update = (f: (p: Progress) => Progress): void => {
-  const prev = progress();
+  const prev = current;
   const next = f(prev);
   if (next === prev) return;
+  current = next;
   setProgress(next);
   saveProgress(storage, next);
 };
@@ -54,4 +60,7 @@ export const rememberQuiz = (chapter: string, best: QuizBest): void => {
 };
 
 /** Wipe every stored trace of progress (the «إعادة الضبط» action). */
-export const resetAll = (): void => { setProgress(resetProgress(storage)); };
+export const resetAll = (): void => {
+  current = resetProgress(storage);
+  setProgress(current);
+};

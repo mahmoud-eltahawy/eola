@@ -14,6 +14,7 @@
     "content:watch": "bun run scripts/compile-content.ts --watch",
     "visual": "bun run scripts/visual.ts",
     "visual:update": "bun run scripts/visual.ts --update",
+    "e2e": "bun run build && bun run scripts/e2e.ts",
     "perf": "bun run scripts/perf.ts",
     "perf:update": "bun run scripts/perf.ts --update",
     "accuracy": "bun run scripts/accuracy.ts",
