@@ -5,7 +5,7 @@ import type { Pt } from '~/engine/types';
 
 /** Cramer: x₁ = det(b, a₂)/det(a₁, a₂), x₂ = det(a₁, b)/det(a₁, a₂). */
 export default defineScene({
-  id: 'ch09/cramer', title: 'قاعدة كرامر · Cramer’s rule', duration: 10, camera: '2d',
+  id: 'ch09/cramer', title: "Cramer's rule", duration: 10, camera: '2d',
   controls: [
     control('a', 'a', 2), control('b', 'b', 1), control('c', 'c', 1), control('d', 'd', 2),
     control('x', 'bx', 4, -7, 7, 1), control('y', 'by', 6, -7, 7, 1),

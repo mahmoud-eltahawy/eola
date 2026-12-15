@@ -8,7 +8,7 @@ const A2: Pt = [-1, 2];
 
 /** Both parallelograms share the base a₂; their area ratio is exactly x₁. */
 export default defineScene({
-  id: 'ch09/cramerwhy', title: 'لماذا تعمل القسمة؟ · Why it works', duration: 10, camera: '2d',
+  id: 'ch09/cramerwhy', title: 'Why it works', duration: 10, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.3 });
     const k = 0.5 + 0.5 * Math.sin(t * 0.6);
@@ -21,6 +21,6 @@ export default defineScene({
     addLabel(g, 'a₁', [A1[0] + 0.4, A1[1] + 0.4], css(COL.x));
     addLabel(g, 'a₂', [A2[0] - 0.5, A2[1] + 0.4], css(COL.y));
     addLabel(g, 'b', [b[0] - 0.2, b[1] + 0.6], css(COL.v));
-    addLabel(g, `x₁ = ${k.toFixed(2)} = مساحة الثاني ÷ الأول`, [-5.8, 6.4], css(COL.v), { fontSize: 32, scale: [4.2, 0.6] });
+    addLabel(g, `x₁ = ${k.toFixed(2)} = area of the second ÷ first`, [-5.8, 6.4], css(COL.v), { fontSize: 32, scale: [4.2, 0.6] });
   },
 });

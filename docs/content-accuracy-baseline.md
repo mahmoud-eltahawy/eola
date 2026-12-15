@@ -17,6 +17,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch06 · Eigenvalues and Eigenvectors | 5 | 5 | 6 | 21 | 0 |
 | ch07 · Abstract Spaces and SVD | 6 | 6 | 6 | 23 | 0 |
 | ch08 · Non-square Matrices | 4 | 4 | 6 | 6 | 0 |
+| ch09 · Cramer's Rule | 3 | 3 | 6 | 12 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -1073,3 +1074,89 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{dimension}}: The number of coordinates: the length of the vectors in the space involved.
 - [ ] {{image}}: What the map actually reaches: the space spanned by the columns of the matrix.
 - [ ] {{span}}: The set of every linear combination of a given set of vectors.
+
+## ch09 · Cramer's Rule
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `cramer`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `cramerwhy`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `cramerwhy`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Solve with two areas · scene ch09/cramer
+
+- [ ] line 1: `a_1, a_2`
+- [ ] line 3: `x_1 = \frac{\det(b, a_2)}{\det(a_1, a_2)}`
+- [ ] line 7: `x_2`
+- [ ] line 7: `x_1, x_2`
+- [ ] line 8: `\det(A) = 0`
+
+#### Section 2: Why does division work? · scene ch09/cramerwhy
+
+- [ ] line 1: `a_2`
+- [ ] line 1: `b = x_1 a_1`
+- [ ] line 1: `x_1`
+- [ ] line 5: `x_1`
+
+#### Section 3: The sign matters · scene ch09/cramerwhy
+
+- [ ] line 1: `x_1`
+- [ ] line 8: `x_1`
+- [ ] line 13: `a_1`
+
+### Checkpoints
+
+- [ ] Section 1 (Solve with two areas):
+  Question: What happens to Cramer's rule when $\det(A) = 0$?
+    Answers: ✓ It gives no unique solution (we divide by zero) | · It always gives the correct solution | · It always gives infinitely many solutions | · It becomes 1
+    Explanation: If the area collapses to zero there is no unique solution: either none or infinitely many.
+- [ ] Section 2 (Why does division work?):
+  Question: Two parallelograms share a base. If the height of the second doubles, what happens to $x_1$?
+    Answers: ✓ It doubles | · It halves | · It does not change | · It becomes zero
+    Explanation: Area is proportional to height, and the base is fixed.
+- [ ] Section 3 (The sign matters):
+  Question: If $x_1$ is negative, what does that mean?
+    Answers: ✓ We move in the direction opposite to the first column | · There is no solution | · The area is always negative | · There is a calculation error
+    Explanation: A negative sign means a negative coefficient: we walk opposite to $a_1$.
+
+### Quiz keys
+
+- [ ] Question 1:
+  When do we use Cramer's rule?
+    Answers: · Always, even if the determinant is zero | ✓ Only when the determinant is not zero | · Only for diagonal matrices | · Only in 3D space
+    Explanation: We divide by the determinant: if it is zero there is no unique solution.
+- [ ] Question 2:
+  $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ and $b = \begin{pmatrix} 3 \\ 7 \end{pmatrix}$: what is the solution?
+    Answers: · $(2, 1)$ | · $(1, 2)$ | ✓ $(1, 1)$ | · $(-1, -1)$
+    Explanation: $\det(A) = -2$, and $x_1 = \det(b, a_2)/\det(A) = (3\cdot 4 - 7\cdot 2)/(-2) = 1$, $x_2 = \det(a_1, b)/\det(A) = (1\cdot 7 - 3\cdot 3)/(-2) = 1$.
+- [ ] Question 3:
+  How do we compute $x_1$ with Cramer's rule?
+    Answers: ✓ $\dfrac{\det(b, a_2)}{\det(a_1, a_2)}$ | · $\dfrac{\det(a_1, a_2)}{\det(b, a_2)}$ | · $\det(b, a_2) \cdot \det(a_1, a_2)$ | · $\det(a_1) + \det(a_2)$
+    Explanation: Replace the first column with the target and divide by the determinant of the original columns.
+- [ ] Question 4:
+  What does $\det(A) = 0$ mean for the system?
+    Answers: · There is always a unique solution | ✓ No unique solution: there may be none or infinitely many | · The solution is always the zero vector | · The equations make no sense
+    Explanation: The columns are dependent, so some targets are reachable and others are not.
+- [ ] Question 5:
+  Why divide by the determinant of the original matrix?
+    Answers: ✓ Because areas are measured in its units | · Because it is always positive | · Because it is the number of columns | · Because it equals 1 in the equation
+    Explanation: A ratio of two areas is meaningless unless both are divided by the same reference area.
+- [ ] Question 6:
+  We swap the two columns of the matrix. What happens to the determinant?
+    Answers: · Nothing | ✓ Its sign flips | · It doubles | · It always becomes zero
+    Explanation: The determinant is signed area, and swapping columns reverses the orientation.
+
+### Terms
+
+- [ ] {{linearSystem}}: Equations in shared unknowns: their solution is the intersection point (or a line, or nothing).
+- [ ] {{determinant}}: The signed area scaling factor: zero means a dimension collapsed and the inverse is lost.
+- [ ] {{inverse}}: The map that undoes $M$; it exists only when the determinant is not zero.
+- [ ] {{columnSpace}}: Every possible output: the span of the columns. The target $b$ must lie there for a solution to exist.
+- [ ] {{image}}: What the map actually reaches; it is the same as the column space.
+- [ ] {{rank}}: The dimension of the image: the number of independent columns.

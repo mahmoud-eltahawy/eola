@@ -1,79 +1,82 @@
-# قاعدة كرامر
+# Cramer's rule
 
-حل النظام $A x = b$ يعني إيجاد المتجه الذي يصل إلى $b$ بعد التحويل. إذا كان المحدد لا يساوي صفرًا، فهناك صيغة أنيقة تكتب كل مجهول كنسبة مساحتين.
+Solving $A x = b$ means finding the vector that lands on $b$ after the map. When the determinant is not zero, there is a neat formula that writes each unknown as a ratio of two areas.
 
-- ترى المجهول $x_1$ كنسبة مساحتي متوازيي أضلاع.
-- تفهم لماذا القسمة تعمل هندسيًا.
-- ترى لماذا الإشارة جزء من الجواب.
+- See the unknown $x_1$ as a ratio of two parallelogram areas.
+- Understand why division works geometrically.
+- See why the sign is part of the answer.
 
-## حل بمساحتين
+## Solve with two areas
 <!-- scene: cramer -->
-<!-- scene-alt: شبكة إحداثيات عليها متوازي الأضلاع المبني من عمودي المصفوفة والهدف b. يظهر حل كرامر x₁ وx₂ كسهمين باهتين عندما يكون المحدد غير صفري، أو رسالة عدم وجود حل وحيد إذا انعدم، مع قيمة المحدد. -->
+<!-- scene-alt: A coordinate grid with the parallelogram built from the two columns of the matrix and the target b. Cramer’s solutions x₁ and x₂ appear as faint arrows when the determinant is non-zero, or a message that there is no unique solution when it is zero, with the determinant value. -->
 
-{{linearSystem}} $A x = b$: العمودان $a_1, a_2$ يبنيان متوازي أضلاع، والهدف $b$ نقطة داخله. المجهول الأول:
+For the {{linearSystem}} $A x = b$: the two columns $a_1, a_2$ build a parallelogram, and the target $b$ is a point inside it. The first unknown is
 
 $$
 x_1 = \frac{\det(b, a_2)}{\det(a_1, a_2)}
 $$
 
-أي مساحة متوازي الأضلاع المكوّن من $b$ والعمود الثاني، مقسومة على مساحة الأصلي. وبالمثل $x_2$ باستبدال العمود الثاني بـ$b$. جرّب المنزلقات وشاهد $x_1, x_2$ يتغيران.
+that is, the area of the parallelogram made by $b$ and the second column, divided by the original area. Similarly, $x_2$ replaces the second column with $b$. Try the sliders and watch $x_1, x_2$ change.
 
 <!-- check: question -->
-ماذا يحدث لقاعدة كرامر إذا كان $\det(A) = 0$؟
+What happens to Cramer's rule when $\det(A) = 0$?
 
-- [x] لا تعطي حلًا وحيدًا (نقسم على صفر)
-- [ ] تعطي الحل الصحيح دائمًا
-- [ ] تعطي عددًا لا نهائيًا من الحلول دائمًا
-- [ ] تصبح 1
+- [x] It gives no unique solution (we divide by zero)
+- [ ] It always gives the correct solution
+- [ ] It always gives infinitely many solutions
+- [ ] It becomes 1
 
 > [!NOTE]
-> إذا انهارت المساحة إلى صفر، لا يوجد حل وحيد: إما لا حل أو عدد لا نهائي.
+> If the area collapses to zero there is no unique solution: either none or infinitely many.
 
 > [!TIP]
-> تذكّر أن كرامر قسمة: ماذا يحدث للقسمة عندما يصير المقام صفرًا؟
+> Remember that Cramer's rule is a division: what happens to a division when the denominator becomes zero?
 
-## لماذا تعمل القسمة؟
+## Why does division work?
 <!-- scene: cramerwhy -->
-<!-- scene-alt: شبكة إحداثيات عليها متوازيا أضلاع يشتركان في القاعدة a₂، أحدهما ثابت والآخر يتغير طول ضلعه b. تظهر القيمة x₁ ونسبة المساحتين، وتتغيران معًا. -->
+<!-- scene-alt: A coordinate grid with two parallelograms sharing the base a₂, one fixed and one whose side b changes length. The value x₁ and the ratio of the two areas appear and change together. -->
 
-متوازيا الأضلاع في الشكل يشتركان في القاعدة $a_2$، والفرق الوحيد هو الارتفاع. عندما يكون $b = x_1 a_1$، يكون ارتفاع المتوازي الثاني $x_1$ مرة ارتفاع الأول، فتكون مساحته $x_1$ مرة المساحة الأصلية. لذلك $x_1$ هو نسبة المساحتين بالضبط.
+The two parallelograms in the figure share the base $a_2$; the only difference is the height. When $b = x_1 a_1$, the height of the second parallelogram is $x_1$ times the height of the first, so its area is $x_1$ times the original area. Therefore $x_1$ is exactly the ratio of the two areas.
 
 > [!TIP]
-> نفس فكرة أي نسبة مئوية: «كم من الكل؟» هنا: كم من المساحة الأصلية؟
+> It is the same idea as any percentage: “how much of the whole?” Here: how much of the original area?
 
 <!-- check: question -->
-متوازيا الأضلاع يشتركان في القاعدة. إذا تضاعف ارتفاع الثاني، فما $x_1$؟
+Two parallelograms share a base. If the height of the second doubles, what happens to $x_1$?
 
-- [x] يتضاعف
-- [ ] ينصف
-- [ ] لا يتغير
-- [ ] يصبح صفرًا
+- [x] It doubles
+- [ ] It halves
+- [ ] It does not change
+- [ ] It becomes zero
 
 > [!NOTE]
-> المساحة تتناسب طرديًا مع الارتفاع، والقاعدة ثابتة.
+> Area is proportional to height, and the base is fixed.
 
 > [!TIP]
-> المساحة تتناسب مع الارتفاع طالما القاعدة ثابتة؛ فإذا زاد ارتفاع البسط، فماذا يحدث للنسبة؟
+> Area grows with height while the base stays fixed; if the numerator's height grows, what happens to the ratio?
 
-## الإشارة تهم
+## The sign matters
 <!-- scene: cramerwhy -->
-<!-- scene-alt: شبكة إحداثيات عليها متوازيا أضلاع يشتركان في القاعدة a₂، أحدهما ثابت والآخر يتغير طول ضلعه b. تظهر القيمة x₁ ونسبة المساحتين، وتتغيران معًا. -->
+<!-- scene-alt: The same two parallelograms sharing base a₂, with the second side b changing length. x₁ and the area ratio update together. -->
 
-المساحة هنا **بإشارة** (اتجاه الدوران): إذا انقلب ترتيب العمودين انقلبت الإشارة. لذلك تعطي القسمة $x_1$ بإشارته الصحيحة، حتى لو كان سالبًا. وإذا انعدم المحدد، صارت القسمة على صفر.
+Area here is **signed** (it knows the orientation): swapping the two columns flips the sign. That is why the division gives $x_1$ with its correct sign, even when it is negative. And if the determinant is zero, the division is by zero.
+
+> [!WARNING]
+> Common misconception: Cramer's rule is not a shortcut for every system. It needs a non-zero determinant and costs one determinant per unknown; elimination is usually cheaper.
 
 > [!THINK]
-> فكّر: لماذا يعطي المحدد السالب «مساحة» سالبة؟
+> Why does a negative determinant give a “negative area”?
 
 <!-- check: question -->
-إذا كان $x_1$ سالبًا، فماذا يعني ذلك؟
+If $x_1$ is negative, what does that mean?
 
-- [x] نتحرك في اتجاه معاكس للعمود الأول
-- [ ] لا يوجد حل
-- [ ] المساحة سالبة دائمًا
-- [ ] خطأ في الحساب
+- [x] We move in the direction opposite to the first column
+- [ ] There is no solution
+- [ ] The area is always negative
+- [ ] There is a calculation error
 
 > [!NOTE]
-> الإشارة السالبة تعني معاملًا سالبًا: نسير عكس $a_1$.
+> A negative sign means a negative coefficient: we walk opposite to $a_1$.
 
 > [!TIP]
-> الإشارة السالبة معلومة، لا خطأ: المعامل السالب يعني عكس الاتجاه. لا تخلط بينها وبين انعدام الحل.
+> A negative sign is information, not an error: a negative coefficient reverses the direction. Do not confuse it with having no solution.

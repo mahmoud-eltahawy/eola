@@ -1,23 +1,23 @@
 ## {{linearSystem}}
 
-معادلات في مجهولات مشتركة: حلّها نقطة التقاطع (أو خط، أو لا حل).
+Equations in shared unknowns: their solution is the intersection point (or a line, or nothing).
 
 ## {{determinant}}
 
-عامل تغيّر المساحة بإشارة: صفره يعني انهيار بُعد وفقدان المعكوس.
+The signed area scaling factor: zero means a dimension collapsed and the inverse is lost.
 
 ## {{inverse}}
 
-التحويل الذي يفكّ $M$؛ يوجد فقط إذا كان المحدد غير صفر.
+The map that undoes $M$; it exists only when the determinant is not zero.
 
 ## {{columnSpace}}
 
-كل النواتج الممكنة: الفضاء المولَّد من الأعمدة. $b$ يجب أن يكون فيه ليكون هناك حل.
+Every possible output: the span of the columns. The target $b$ must lie there for a solution to exist.
 
 ## {{image}}
 
-الصورة: ما يصل إليه التحويل فعلًا، وهي فضاء الأعمدة نفسه.
+What the map actually reaches; it is the same as the column space.
 
 ## {{rank}}
 
-بُعد الصورة: عدد الأعمدة المستقلة.
+The dimension of the image: the number of independent columns.

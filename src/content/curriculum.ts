@@ -22,7 +22,7 @@ export const CURRICULUM: readonly CurriculumEntry[] = [
   { id: 'ch06', title: 'Eigenvalues and Eigenvectors', ready: true, sections: 5, summary: 'Directions that stay on their own line under a map, and the stretch factor that comes with them.' },
   { id: 'ch07', title: 'Abstract Spaces and SVD', ready: true, sections: 6, summary: 'From abstract vector spaces to the singular value decomposition: what a matrix really does.' },
   { id: 'ch08', title: 'Non-square Matrices', ready: true, sections: 4, summary: 'From the plane to 3D and back: dimensions do not always match.' },
-  { id: 'ch09', title: "Cramer's Rule", ready: false, sections: 3, summary: 'Solving a system with determinants: each unknown is a ratio of areas.' },
+  { id: 'ch09', title: "Cramer's Rule", ready: true, sections: 3, summary: 'Solving a system with determinants: each unknown is a ratio of areas.' },
   { id: 'ch10', title: 'Change of Basis', ready: false, sections: 4, summary: 'The same map seen through different eyes: what changing the basis means.' },
   { id: 'ch11', title: 'Composition and Matrix Multiplication', ready: false, sections: 4, summary: 'One map after another: why the order of multiplication matters.' },
   { id: 'ch12', title: 'Transformations in 3D', ready: false, sections: 3, summary: 'Rotation, volume and the determinant in three dimensions.' },
