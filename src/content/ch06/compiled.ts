@@ -5,7 +5,7 @@ import type { CompiledChapter } from '../types';
 const chapter: CompiledChapter = {
   "id": "ch06",
   "title": "Eigenvalues and eigenvectors",
-  "summary": "<p>Some maps have special directions: they stretch them without twisting. These directions reveal the “skeleton” of the map, and they are the key to chapter 7.</p>\n<ul>\n<li>See an <span class=\"border-b border-dotted border-muted/70\">eigenvector</span> as a direction that stays on its line after the map.</li>\n<li>Give the <span class=\"border-b border-dotted border-muted/70\">eigenvalue</span> the meaning of a stretch (or a flip).</li>\n<li>Compute them from the characteristic equation, and shortcut with trace and determinant.</li>\n</ul>\n",
+  "summary": "<p>Some maps have special directions: they stretch them without twisting. These directions reveal the “skeleton” of the map, and they are the key to chapter 7.</p>\n<ul>\n<li>See an <span class=\"border-b border-dotted border-muted/70\">eigenvector</span> as a direction that stays on its line after the map.</li>\n<li>Give the <span class=\"border-b border-dotted border-muted/70\">eigenvalue</span> the meaning of a stretch (or a flip).</li>\n<li>Compute them from the characteristic equation, and shortcut with trace and determinant.</li>\n</ul>\n<div class=\"graphics\"><p><strong>For graphics.</strong> Eigen-directions are the stable directions of a map. In graphics they appear in covariance matrices, principal axes and repeated transforms (ch15).</p>\n</div>",
   "sections": [
     {
       "title": "Vectors whose direction does not change",

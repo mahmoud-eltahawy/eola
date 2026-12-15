@@ -6,6 +6,9 @@ So far every “vector” we saw was an arrow or a list. The real definition is 
 - Factor any matrix into rotation, stretch, rotation (SVD).
 - Understand {{singularValue}} as the semi-axes of an ellipse.
 
+> [!GRAPHICS]
+> **For graphics.** The SVD decomposes any transform into rotate–stretch–rotate. Its singular-value ratio is the condition number that controls numerical error (ch24).
+
 ## What is a vector space?
 <!-- scene: funcspace -->
 <!-- scene-alt: A coordinate grid showing the curves of two functions f and g, then the curve of their sum f + g, and finally the dashed curve 2f. Each curve appears gradually to show point-by-point addition and scaling. -->

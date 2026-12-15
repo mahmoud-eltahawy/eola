@@ -6,6 +6,9 @@ When we repeat the same map over and over, not everything scatters: the system o
 - See a transition matrix advance the state at every step.
 - Discover that settling means $A v = v$, that is $\lambda = 1$.
 
+> [!GRAPHICS]
+> **For graphics.** Markov chains are repeated state transitions; path tracing is a Markov chain over rays, and sampling is ch23.
+
 ## The repeated process
 <!-- scene: markov -->
 <!-- scene-alt: The line x + y = 1 with the initial state (1, 0). Repeated multiplication by the transition matrix makes a point move and approach the marked steady state, labelled with the step count A^n v. -->

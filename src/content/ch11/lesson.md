@@ -6,6 +6,9 @@ Every map so far was one map. What if we apply two in a row? The result is one m
 - Know where “row times column” comes from.
 - See that order matters while grouping does not.
 
+> [!GRAPHICS]
+> **For graphics.** The model → world → view → clip chain is matrix composition. Order matters, and the matrix closest to the vector acts first.
+
 ## Two maps in a row
 <!-- scene: compose2 -->
 <!-- scene-alt: A square and grid first transformed by rotation A, then sheared by B. The label changes from A to B·A, and the final shape after both maps appears. -->

@@ -6,6 +6,9 @@ In the last chapter a {{matrix}} was a **motion** of the plane. Now the opposite
 - Undo a map with the {{inverse}}, and know when that is impossible.
 - Name what can be reached (the {{columnSpace}}), what collapses to zero (the {{nullSpace}}), and connect it all with {{rank}}.
 
+> [!GRAPHICS]
+> **For graphics.** A view matrix is an inverse: it undoes the camera placement. Rank and nullity also tell you when a camera or a projection has collapsed a dimension.
+
 ## An equation is a line
 <!-- scene: line -->
 <!-- scene-alt: A coordinate grid with the line 2x + y = 4 and a perpendicular arrow for the vector (2, 1). A point slides along the line as its coordinates change, and the equation stays satisfied the whole time. -->

@@ -6,6 +6,9 @@ We have lived in the plane for a long time. Now add the third axis: everything w
 - Understand the determinant as a volume-change factor.
 - Recognize rotation matrices.
 
+> [!GRAPHICS]
+> **For graphics.** 3D rotations, handedness and winding order are all signs of the determinant. A negative determinant means a mirror.
+
 ## The 3×3 matrix
 <!-- scene: mat3d -->
 <!-- scene-alt: A 3D space with axes and a grid, and a unit cube deformed by two sliders: one shears and the other stretches the z axis. The three edges from the origin appear as the columns of the matrix, with labels. -->

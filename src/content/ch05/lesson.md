@@ -6,6 +6,9 @@ We added vectors and scaled them. What if we multiply a vector by a vector? Some
 - Discover that every linear map from the plane to the number line is just a dot product with some vector.
 - Connect area with the determinant from chapter 3.
 
+> [!GRAPHICS]
+> **For graphics.** The dot product decides facing and lighting; the cross product gives triangle area, barycentric coordinates and surface normals (ch19–ch20).
+
 ## Why multiply two vectors?
 <!-- scene: projection -->
 <!-- scene-alt: A coordinate grid with vector u fixed and vector v rotating. The shadow of v on u appears as a highlighted arrow with a dashed connector, and the projection length and dot product values update. -->

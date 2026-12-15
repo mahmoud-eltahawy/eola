@@ -6,6 +6,9 @@ Solving $A x = b$ means finding the vector that lands on $b$ after the map. When
 - Understand why division works geometrically.
 - See why the sign is part of the answer.
 
+> [!GRAPHICS]
+> **For graphics.** Cramer's rule is elegant but expensive and fragile near a zero determinant. Graphics code almost always solves systems by elimination or factorization (ch16, ch24).
+
 ## Solve with two areas
 <!-- scene: cramer -->
 <!-- scene-alt: A coordinate grid with the parallelogram built from the two columns of the matrix and the target b. Cramer’s solutions x₁ and x₂ appear as faint arrows when the determinant is non-zero, or a message that there is no unique solution when it is zero, with the determinant value. -->

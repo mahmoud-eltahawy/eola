@@ -5,7 +5,7 @@ import type { CompiledChapter } from '../types';
 const chapter: CompiledChapter = {
   "id": "ch07",
   "title": "Abstract vector spaces and the SVD",
-  "summary": "<p>So far every “vector” we saw was an arrow or a list. The real definition is broader: anything obeying the rules we collected in chapter 1. This chapter gives that meaning its name, then views any matrix as rotation, stretch, rotation.</p>\n<ul>\n<li>See functions and polynomials as genuine vector spaces.</li>\n<li>Factor any matrix into rotation, stretch, rotation (SVD).</li>\n<li>Understand <span class=\"border-b border-dotted border-muted/70\">singular value</span> as the semi-axes of an ellipse.</li>\n</ul>\n",
+  "summary": "<p>So far every “vector” we saw was an arrow or a list. The real definition is broader: anything obeying the rules we collected in chapter 1. This chapter gives that meaning its name, then views any matrix as rotation, stretch, rotation.</p>\n<ul>\n<li>See functions and polynomials as genuine vector spaces.</li>\n<li>Factor any matrix into rotation, stretch, rotation (SVD).</li>\n<li>Understand <span class=\"border-b border-dotted border-muted/70\">singular value</span> as the semi-axes of an ellipse.</li>\n</ul>\n<div class=\"graphics\"><p><strong>For graphics.</strong> The SVD decomposes any transform into rotate–stretch–rotate. Its singular-value ratio is the condition number that controls numerical error (ch24).</p>\n</div>",
   "sections": [
     {
       "title": "What is a vector space?",

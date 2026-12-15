@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { err, ok, tryAsync, type Result } from '~/core/result';
@@ -173,6 +173,9 @@ async function main(): Promise<void> {
     passed += 1;
   }
   await server.stop(true);
+  // Each run writes ~25 MB of frames plus a Firefox profile: clean them up.
+  rmSync(work, { recursive: true, force: true });
+  rmSync(profile, { recursive: true, force: true });
 
   console.log(
     `visual: ${scenes.length} scenes · ${passed} passed · ${created} ${opts.update ? 'updated' : 'created'} · ${failed.length} failed`,

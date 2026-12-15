@@ -5,7 +5,7 @@ import type { CompiledChapter } from '../types';
 const chapter: CompiledChapter = {
   "id": "ch05",
   "title": "Dot and cross products",
-  "summary": "<p>We added vectors and scaled them. What if we multiply a vector by a vector? Sometimes the result is a <strong>number</strong> (the dot product), sometimes a <strong>vector</strong> (the cross product), and each has a clear geometric meaning.</p>\n<ul>\n<li>See the <span class=\"border-b border-dotted border-muted/70\">dot product</span> as projection and the <span class=\"border-b border-dotted border-muted/70\">cross product</span> as area.</li>\n<li>Discover that every linear map from the plane to the number line is just a dot product with some vector.</li>\n<li>Connect area with the determinant from chapter 3.</li>\n</ul>\n",
+  "summary": "<p>We added vectors and scaled them. What if we multiply a vector by a vector? Sometimes the result is a <strong>number</strong> (the dot product), sometimes a <strong>vector</strong> (the cross product), and each has a clear geometric meaning.</p>\n<ul>\n<li>See the <span class=\"border-b border-dotted border-muted/70\">dot product</span> as projection and the <span class=\"border-b border-dotted border-muted/70\">cross product</span> as area.</li>\n<li>Discover that every linear map from the plane to the number line is just a dot product with some vector.</li>\n<li>Connect area with the determinant from chapter 3.</li>\n</ul>\n<div class=\"graphics\"><p><strong>For graphics.</strong> The dot product decides facing and lighting; the cross product gives triangle area, barycentric coordinates and surface normals (ch19–ch20).</p>\n</div>",
   "sections": [
     {
       "title": "Why multiply two vectors?",

@@ -5,7 +5,7 @@ import type { CompiledChapter } from '../types';
 const chapter: CompiledChapter = {
   "id": "ch16",
   "title": "Solving systems by elimination",
-  "summary": "<p>We solved systems geometrically: two lines crossing. But how do we solve quickly by hand, for any number of equations? An old algorithm always works: elimination. Its beauty is that each step <strong>does not change the solution</strong>.</p>\n<ul>\n<li>See that row operations move the lines around the solution without moving the solution.</li>\n<li>Reach an echelon form from which one unknown is read off.</li>\n<li>Finish with back-substitution.</li>\n</ul>\n",
+  "summary": "<p>We solved systems geometrically: two lines crossing. But how do we solve quickly by hand, for any number of equations? An old algorithm always works: elimination. Its beauty is that each step <strong>does not change the solution</strong>.</p>\n<ul>\n<li>See that row operations move the lines around the solution without moving the solution.</li>\n<li>Reach an echelon form from which one unknown is read off.</li>\n<li>Finish with back-substitution.</li>\n</ul>\n<div class=\"graphics\"><p><strong>For graphics.</strong> Elimination is how small systems are actually solved; pivoting and conditioning are the difference between a stable renderer and a broken one (ch24).</p>\n</div>",
   "sections": [
     {
       "title": "Row operations",

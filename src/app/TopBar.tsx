@@ -65,19 +65,24 @@ export function TopBar(props: { readonly current: ChapterId | undefined }): JSX.
       <nav class="episodes order-3 flex min-w-0 basis-full gap-1.5 overflow-x-auto [scrollbar-width:thin] md:order-2 md:basis-auto md:flex-1" onWheel={onWheel}>
         <For each={CURRICULUM}>
           {(c, i) => (
-            <Show
-              when={c.ready}
-              fallback={<span class={`${PILL} bg-white/4 text-muted`} title="Coming soon">{i() + 1}. {c.title}</span>}
-            >
-              <a
-                href={`?chapter=${c.id}`}
-                aria-current={c.id === props.current ? 'page' : undefined}
-                class={`${PILL} ${c.id === props.current ? 'bg-accent font-semibold text-bg' : 'bg-white/5 text-muted hover:text-fg'}`}
+            <>
+              <Show when={c.id === 'ch17'}>
+                <span class="flex items-center px-1 text-[10px] font-semibold tracking-[.14em] text-muted uppercase" aria-hidden="true">graphics</span>
+              </Show>
+              <Show
+                when={c.ready}
+                fallback={<span class={`${PILL} bg-white/4 text-muted`} title="Coming soon">{i() + 1}. {c.title}</span>}
               >
-                <Show when={chapterComplete(c.id, c.sections)}><span class="me-1 text-ok">✓</span></Show>
-                {i() + 1}. {c.title}
-              </a>
-            </Show>
+                <a
+                  href={`?chapter=${c.id}`}
+                  aria-current={c.id === props.current ? 'page' : undefined}
+                  class={`${PILL} ${c.id === props.current ? 'bg-accent font-semibold text-bg' : 'bg-white/5 text-muted hover:text-fg'}`}
+                >
+                  <Show when={chapterComplete(c.id, c.sections)}><span class="me-1 text-ok">✓</span></Show>
+                  {i() + 1}. {c.title}
+                </a>
+              </Show>
+            </>
           )}
         </For>
       </nav>

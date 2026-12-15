@@ -5,7 +5,7 @@ import type { CompiledChapter } from '../types';
 const chapter: CompiledChapter = {
   "id": "ch15",
   "title": "Applications: PCA from the SVD",
-  "summary": "<p>When you have a cloud of data, the first question is: in which direction does it spread most? The answer is the same as the ellipse axes from the SVD chapter, and statistics gives it a name: principal component analysis.</p>\n<ul>\n<li>See data as points with natural axes.</li>\n<li>See that those axes are the stretch lengths (singular values) and their directions.</li>\n<li>Understand why projecting onto them is the best lower-dimensional approximation.</li>\n</ul>\n",
+  "summary": "<p>When you have a cloud of data, the first question is: in which direction does it spread most? The answer is the same as the ellipse axes from the SVD chapter, and statistics gives it a name: principal component analysis.</p>\n<ul>\n<li>See data as points with natural axes.</li>\n<li>See that those axes are the stretch lengths (singular values) and their directions.</li>\n<li>Understand why projecting onto them is the best lower-dimensional approximation.</li>\n</ul>\n<div class=\"graphics\"><p><strong>For graphics.</strong> PCA on a point cloud gives its main axes; the same SVD gives normals and mesh simplification.</p>\n</div>",
   "sections": [
     {
       "title": "Data as a cloud",

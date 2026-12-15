@@ -6,6 +6,9 @@ Until now every matrix was square: a vector in the plane went into a vector in t
 - Understand that rank never exceeds the smaller dimension.
 - Know why there is no inverse in the usual sense.
 
+> [!GRAPHICS]
+> **For graphics.** A projection from 3D to 2D is exactly a non-square map: fewer rows than columns. Rank tells you how much of the scene survives (ch18).
+
 ## From the plane to space
 <!-- scene: to3d -->
 <!-- scene-alt: A 3D space with axes and a grid. The two column vectors u and v appear with sliders controlling each column's height, and the plane they span inside the space is labelled with the images of î and ĵ. -->

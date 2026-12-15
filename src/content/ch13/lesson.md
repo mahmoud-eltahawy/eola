@@ -6,6 +6,9 @@ Every linear map from the plane to the numbers looks like a strange object, but 
 - Discover that the row $[a\ b]$ is the vector $(a, b)$.
 - See that adding two maps is adding their vectors.
 
+> [!GRAPHICS]
+> **For graphics.** Normals and gradients are covectors: they eat a direction and return a number. That is why the normal matrix is an inverse transpose (ch20).
+
 ## From vector to number
 <!-- scene: functional -->
 <!-- scene-alt: A line in the direction w = (2, 1) with number-line tick marks along it. The vector v rotates and its shadow on the line appears, with the value T(v) = 2x + y. -->

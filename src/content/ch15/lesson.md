@@ -6,6 +6,9 @@ When you have a cloud of data, the first question is: in which direction does it
 - See that those axes are the stretch lengths (singular values) and their directions.
 - Understand why projecting onto them is the best lower-dimensional approximation.
 
+> [!GRAPHICS]
+> **For graphics.** PCA on a point cloud gives its main axes; the same SVD gives normals and mesh simplification.
+
 ## Data as a cloud
 <!-- scene: data -->
 <!-- scene-alt: A cloud of data points appearing gradually on the plane. When it is complete, its two principal axes appear as dashed lines, one along the largest spread and one perpendicular to it, with the values σ₁ and σ₂. -->

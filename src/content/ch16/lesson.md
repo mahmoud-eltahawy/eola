@@ -6,6 +6,9 @@ We solved systems geometrically: two lines crossing. But how do we solve quickly
 - Reach an echelon form from which one unknown is read off.
 - Finish with back-substitution.
 
+> [!GRAPHICS]
+> **For graphics.** Elimination is how small systems are actually solved; pivoting and conditioning are the difference between a stable renderer and a broken one (ch24).
+
 ## Row operations
 <!-- scene: rowops -->
 <!-- scene-alt: A coordinate grid with the line x + y = 3 and a second line changing with a slider k. Their intersection stays marked at the solution (2, 1), labelled with the second row equation after the operation R2 − k·R1. -->

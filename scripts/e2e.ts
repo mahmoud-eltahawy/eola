@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { tryAsync } from '~/core/result';
@@ -111,6 +111,9 @@ async function main(): Promise<void> {
   browser.kill();
   await browser.exited;
   await server.stop(true);
+  // The Firefox profile and the bundled driver are ~100 MB each run: do not fill /tmp.
+  rmSync(profile, { recursive: true, force: true });
+  rmSync(work, { recursive: true, force: true });
 
   if (report === undefined) {
     console.error(`e2e: no report from the browser within ${TIMEOUT_MS / 1000}s`);

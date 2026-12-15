@@ -5,7 +5,7 @@ import type { CompiledChapter } from '../types';
 const chapter: CompiledChapter = {
   "id": "ch01",
   "title": "What is a vector, really?",
-  "summary": "<p>In this chapter you build one idea from three angles: the arrow, the list, and the abstract rule. Don&#39;t memorize a definition: imagine the motion first, then name it.</p>\n<ul>\n<li>See that a <span class=\"border-b border-dotted border-muted/70\">vector</span> is a <strong>displacement</strong>: a magnitude and a direction.</li>\n<li>Add vectors and scale them, and discover that the same rules work in every context.</li>\n<li>Leave with one idea that serves the rest of the book: a vector is not its shape, it is <strong>what it does</strong>.</li>\n</ul>\n",
+  "summary": "<p>In this chapter you build one idea from three angles: the arrow, the list, and the abstract rule. Don&#39;t memorize a definition: imagine the motion first, then name it.</p>\n<ul>\n<li>See that a <span class=\"border-b border-dotted border-muted/70\">vector</span> is a <strong>displacement</strong>: a magnitude and a direction.</li>\n<li>Add vectors and scale them, and discover that the same rules work in every context.</li>\n<li>Leave with one idea that serves the rest of the book: a vector is not its shape, it is <strong>what it does</strong>.</li>\n</ul>\n<div class=\"graphics\"><p><strong>For graphics.</strong> A position in a shader is usually a <code>vec4</code>, not a <code>vec3</code>: the fourth entry is what lets translation and projection act as linear maps (ch17).</p>\n</div>",
   "sections": [
     {
       "title": "A step to the right",

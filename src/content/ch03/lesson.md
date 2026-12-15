@@ -6,6 +6,9 @@ A {{matrix}} is not a table of numbers: it is a **motion** that moves the whole 
 - Read a matrix as the destination of the basis vectors.
 - Compose maps by multiplying matrices, and measure area change with the determinant.
 
+> [!GRAPHICS]
+> **For graphics.** Graphics APIs hand matrices to the GPU in a memory layout (column-major or row-major). The layout changes how you read the entries, not the map; see ch11 for the order of composition.
+
 ## What does “transformation” mean?
 <!-- scene: matrix -->
 <!-- scene-alt: A square grid morphing smoothly through several matrices: rotation, shear, stretch, reflection, then back to the start. The grid shape changes together with two arrows for the images of î and ĵ and the matrix of numbers shown. -->

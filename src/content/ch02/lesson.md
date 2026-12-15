@@ -6,6 +6,9 @@ When you write $\begin{pmatrix} 3 \\ 2 \end{pmatrix}$ you are giving a **recipe*
 - See when two vectors fill the plane or collapse to a line.
 - Separate independence from the number of vectors, and arrive at basis and dimension.
 
+> [!GRAPHICS]
+> **For graphics.** A basis is a coordinate frame. Object space, world space, camera space and tangent space are all bases for the same underlying vectors; changing between them is ch10.
+
 ## Coordinates are a recipe
 <!-- scene: lincomb -->
 <!-- scene-alt: A coordinate grid with the unit vectors î and ĵ. Two coefficients move periodically, showing the vector aî + bĵ with its current numeric label. -->

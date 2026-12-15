@@ -6,6 +6,9 @@ Some maps have special directions: they stretch them without twisting. These dir
 - Give the {{eigenvalue}} the meaning of a stretch (or a flip).
 - Compute them from the characteristic equation, and shortcut with trace and determinant.
 
+> [!GRAPHICS]
+> **For graphics.** Eigen-directions are the stable directions of a map. In graphics they appear in covariance matrices, principal axes and repeated transforms (ch15).
+
 ## Vectors whose direction does not change
 <!-- scene: eigen -->
 <!-- scene-alt: A grid distorted by a fixed map, with an arrow rotating around the origin and a copy of it after the map. When the copy stays on the original arrow's line, it changes colour and the label Av = λv appears. -->

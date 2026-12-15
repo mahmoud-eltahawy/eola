@@ -6,6 +6,9 @@ In this chapter you build one idea from three angles: the arrow, the list, and t
 - Add vectors and scale them, and discover that the same rules work in every context.
 - Leave with one idea that serves the rest of the book: a vector is not its shape, it is **what it does**.
 
+> [!GRAPHICS]
+> **For graphics.** A position in a shader is usually a `vec4`, not a `vec3`: the fourth entry is what lets translation and projection act as linear maps (ch17).
+
 ## A step to the right
 <!-- scene: numberLine -->
 <!-- scene-alt: A horizontal number line with numbered tick marks. A displacement of 2 appears, then a second displacement of 5 from the tip of the first, then the direct resultant arrow of length 7 labelled 2 + 5 = 7. -->

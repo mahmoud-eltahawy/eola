@@ -156,7 +156,7 @@ function renderMathToken(this: RendererThis, token: Tokens.Generic): string | fa
 
 // ---- GitHub alerts: > [!TIP] / > [!NOTE] / > [!WARNING] ... -------------------------------------
 
-type AlertKind = 'tip' | 'note' | 'warn' | 'think';
+type AlertKind = 'tip' | 'note' | 'warn' | 'think' | 'graphics';
 
 interface AlertToken extends Tokens.Generic {
   readonly type: 'alert';
@@ -166,16 +166,17 @@ interface AlertToken extends Tokens.Generic {
 
 const isAlertToken = (t: Tokens.Generic): t is AlertToken =>
   t.type === 'alert' &&
-  (t['kind'] === 'tip' || t['kind'] === 'note' || t['kind'] === 'warn' || t['kind'] === 'think') &&
+  (t['kind'] === 'tip' || t['kind'] === 'note' || t['kind'] === 'warn' || t['kind'] === 'think' || t['kind'] === 'graphics') &&
   Array.isArray(t.tokens);
 
-const ALERT_HEAD = /^ {0,3}> ?\[!(TIP|NOTE|IMPORTANT|WARNING|CAUTION|THINK)\][ \t]*(.*)$/;
+const ALERT_HEAD = /^ {0,3}> ?\[!(TIP|NOTE|IMPORTANT|WARNING|CAUTION|THINK|GRAPHICS)\][ \t]*(.*)$/;
 
 const alertKind = (label: string): AlertKind => {
   switch (label) {
     case 'TIP': return 'tip';
     case 'NOTE': return 'note';
     case 'THINK': return 'think';
+    case 'GRAPHICS': return 'graphics';
     default: return 'warn';
   }
 };

@@ -6,6 +6,9 @@ So far the basis was $\hat{\imath}, \hat{\jmath}$. But any two independent vecto
 - Understand the matrix that translates between the two languages.
 - See that one map has different matrices depending on the basis.
 
+> [!GRAPHICS]
+> **For graphics.** World, view, object and tangent spaces are all bases for the same space; a camera is a choice of basis plus a translation (ch17–ch18).
+
 ## The same vector in another language
 <!-- scene: changebasis -->
 <!-- scene-alt: A coordinate grid with two bases: fixed v and w, and sliders that set the point p. The decomposition of p into a·v and b·w appears with a dashed path, along with the standard and new coordinate labels. -->
