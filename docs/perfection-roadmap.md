@@ -1,6 +1,8 @@
 # Graphics Track Roadmap — Linear Algebra for Graphics Programmers
 
-Status: planned. English-only product, no i18n layer.
+Status: implemented. English-only product, no i18n layer.
+The eight graphics chapters (ch17–ch24), the sixteen core bridges, the track metadata and the
+`[!GRAPHICS]` callout are in place. Per-chapter accuracy sign-off remains a human review.
 This replaces the earlier UI roadmap (which is implemented).
 
 ## Non-negotiables
