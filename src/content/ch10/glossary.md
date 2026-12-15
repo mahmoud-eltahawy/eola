@@ -1,23 +1,23 @@
 ## {{changeBasis}}
 
-الانتقال من إحداثيات أساس إلى آخر: $P$ يترجم من $\{v,w\}$ إلى القياسية و$P^{-1}$ العكس.
+Moving from the coordinates of one basis to another: $P$ translates from $\{v,w\}$ to standard coordinates and $P^{-1}$ does the reverse.
 
 ## {{similarMatrices}}
 
-مصفوفتان تصفان التحويل نفسه في أساسين مختلفين: $A' = P^{-1}AP$.
+Two matrices describing the same map in different bases: $A' = P^{-1}AP$.
 
 ## {{basis}}
 
-مجموعة مستقلة تمدّ الفضاء: اللغة التي نكتب بها المتجهات.
+An independent set that spans the space: the language in which we write vectors.
 
 ## {{coordinates}}
 
-الأرقام التي تصف متجهًا بالنسبة لأساس مختار؛ تتغير بتغيّر الأساس.
+The numbers describing a vector relative to a chosen basis; they change when the basis changes.
 
 ## {{eigenvector}}
 
-اتجاه يبقى على خطه؛ اختيارها أساسًا يجعل المصفوفة قطرية.
+A direction that stays on its line; choosing eigenvectors as a basis makes the matrix diagonal.
 
 ## {{diagonalMatrix}}
 
-مصفوفة أصفارها خارج القطر: تمدد بسيط على كل محور.
+A matrix with zeros off the diagonal: a simple stretch along each axis.

@@ -1,21 +1,21 @@
-# تغيير الأساس
+# Change of basis
 
-حتى الآن كان الأساس $\hat{\imath}$ و$\hat{\jmath}$. لكن أي متجهين مستقلين يصلحان، والإحداثيات تتغير معهم. هذا الفصل عن «الترجمة» بين اللغتين.
+So far the basis was $\hat{\imath}, \hat{\jmath}$. But any two independent vectors work, and the coordinates change with them. This chapter is about translating between the languages.
 
-- ترى أن المتجه نفسه له إحداثيات مختلفة في أساس آخر.
-- تفهم المصفوفة التي تترجم بين اللغتين.
-- ترى أن التحويل الواحد له مصفوفتان مختلفتان حسب الأساس.
+- See that the same vector has different coordinates in another basis.
+- Understand the matrix that translates between the two languages.
+- See that one map has different matrices depending on the basis.
 
-## نفس المتجه بلغة أخرى
+## The same vector in another language
 <!-- scene: changebasis -->
-<!-- scene-alt: شبكة إحداثيات عليها أساسان: v وw الثابتان، ومنزلقان يحددان النقطة p. يظهر تفكيك p إلى a·v وb·w مع خط متقطع، وتسميتا الإحداثيات القياسية والجديدة. -->
+<!-- scene-alt: A coordinate grid with two bases: fixed v and w, and sliders that set the point p. The decomposition of p into a·v and b·w appears with a dashed path, along with the standard and new coordinate labels. -->
 
-في الفصل الثاني بنينا المتجه من متجهات الأساس. الآن الأساس هو $v$ و$w$ وليس $\hat{\imath}$ و$\hat{\jmath}$: النقطة نفسها $p$ تُكتب $p = a v + b w$، والأرقام $(a, b)$ هي إحداثياتها الجديدة.
+In chapter 2 we built a vector from basis vectors. Now the basis is $v$ and $w$ instead of $\hat{\imath}$ and $\hat{\jmath}$: the same point $p$ is written $p = a v + b w$, and the numbers $(a, b)$ are its new coordinates.
 
-تخيّل أنك تصف موقع بيت: «ثالث زقاق على اليمين» تعني شيئًا مختلفًا حسب الشبكة التي تستخدمها، والبيت نفسه لم يتحرك.
+Imagine describing a house: “third alley on the right” means something different depending on the grid you use, while the house itself does not move.
 
 <!-- check: question -->
-ما إحداثيات $(1, 2)$ بالنسبة إلى $v = (2, 1)$ و$w = (-1, 1)$؟
+What are the coordinates of $(1, 2)$ relative to $v = (2, 1)$ and $w = (-1, 1)$?
 
 - [x] $(1, 1)$
 - [ ] $(1, 2)$
@@ -23,78 +23,81 @@
 - [ ] $(0, 0)$
 
 > [!NOTE]
-> $(2,1) + (-1,1) = (1,2)$: نسخة واحدة من كل متجه أساس.
+> $(2,1) + (-1,1) = (1,2)$: one copy of each basis vector.
 
 > [!TIP]
-> ابحث عن عددين يحقق $a v + b w = (1,2)$؛ لا تقرأ الإحداثيات الجديدة من النقطة القديمة.
+> Look for two numbers with $a v + b w = (1,2)$; do not read the new coordinates off the old point.
 
-## المصفوفة التي تترجم
+## The matrix that translates
 <!-- scene: changematrix -->
-<!-- scene-alt: شبكة تتحول من الأصل إلى الشكل الذي تمثله المصفوفة P، ثم تعود تدريجيًا. تتغير التسمية بين P وP⁻¹ مع عرض قيمة المحدد. -->
+<!-- scene-alt: A grid transforming from its original shape to the shape represented by the matrix P, then gradually returning. The label changes between P and P⁻¹ while the determinant value is shown. -->
 
-اجمع متجهي الأساس في أعمدة: $P = (v \; w)$. هذه المصفوفة تأخذ إحداثيات في لغة $\{v, w\}$ وتعطيك الإحداثيات القياسية. وعكسها $P^{-1}$ يترجم في الاتجاه الآخر.
+Stack the basis vectors into columns: $P = (v \; w)$. This matrix takes coordinates in the $\{v, w\}$ language and gives you standard coordinates. Its inverse $P^{-1}$ translates in the other direction.
 
 > [!TIP]
-> إذا كانت $P$ قابلة للعكس (المحدد ليس صفرًا)، فكل إحداثيات قياسية لها وصف وحيد في الأساس الجديد.
+> If $P$ is invertible (its determinant is not zero), every standard coordinate has exactly one description in the new basis.
 
 <!-- check: question -->
-ما دور $P^{-1}$؟
+What is the role of $P^{-1}$?
 
-- [x] يترجم من إحداثيات $\{v, w\}$ إلى القياسية... العكس
-- [ ] يترجم من إحداثيات $\{v, w\}$ إلى القياسية فقط
-- [ ] يمدد المساحات
-- [ ] لا معنى له إذا كانت $P$ قطرية
+- [x] It translates standard coordinates into $\{v, w\}$ coordinates
+- [ ] It translates $\{v, w\}$ coordinates into standard coordinates
+- [ ] It stretches areas
+- [ ] It is meaningless when $P$ is diagonal
 
 > [!NOTE]
-> $P$ يأخذ $\{v,w\}$ إلى القياسية، فهو يحوّل العكس: من القياسية إلى $\{v,w\}$.
+> $P$ takes $\{v,w\}$ to standard coordinates, so its inverse goes back: from standard to $\{v,w\}$.
 
 > [!TIP]
-> إذا كانت $P$ تأخذ من لغة إلى أخرى، فمعكوسها يرجع من تلك اللغة. تخيّل الترجمة من العربية وإليها.
+> If $P$ takes one language to another, its inverse returns from that language. Think of translating from English and back.
 
-## المصفوفة نفسها بلغة أخرى
+## The same matrix in another language
 <!-- scene: similar -->
-<!-- scene-alt: شبكة مشوهة بتحويل A ثابت، مع خطين متقطعين يمثلان اتجاهي عمودي P. تظهر مصفوفة A، ثم تظهر إلى جانبها المصفوفة المشابهة A′، مع عبارة أن الحركة نفسها بوصف مختلف. -->
+<!-- scene-alt: A grid distorted by a fixed map A, with two dashed lines for the column directions of P. The matrix A appears, then the similar matrix A′ beside it, with the note that it is the same motion described differently. -->
 
-التحويل $A$ يحرّك المتجهات فعليًا. لكن الوصف العددي له يعتمد على اللغة: في إحداثيات $\{v, w\}$ نقول إن المصفوفة هي $A' = P^{-1} A P$: ترجم إلى القياسية، طبّق $A$، ثم عد إلى اللغة الجديدة.
+The map $A$ moves vectors for real. But its numerical description depends on the language: in $\{v, w\}$ coordinates the matrix is $A' = P^{-1} A P$: translate to standard coordinates, apply $A$, then return to the new language.
 
-هذا هو التشابه بين المصفوفات: $A$ و$A'$ مصفوفتان مختلفتان تصفان **الحركة نفسها**.
+This is similarity of matrices: $A$ and $A'$ are different matrices describing **the same motion**.
 
 <!-- check: question -->
-ماذا يعني $A' = P^{-1} A P$؟
+What does $A' = P^{-1} A P$ mean?
 
-- [x] نفس التحويل الفيزيائي مكتوبًا بإحداثيات أساس آخر
-- [ ] تحويل مختلف تمامًا
-- [ ] ضرب المصفوفة في نفسها
-- [ ] معكوس $A$
+- [x] The same physical map written in the coordinates of another basis
+- [ ] A completely different map
+- [ ] The matrix multiplied by itself
+- [ ] The inverse of $A$
 
 > [!NOTE]
-> كل ما يغيّرته هو اللغة التي نصف بها الحركة.
+> All that changed is the language in which we describe the motion.
 
 > [!TIP]
-> تتبّع الرحلة: إلى القياسي، ثم الحركة، ثم عودة إلى اللغة الأولى. هل تغيّرت الحركة نفسها أم وصفها فقط؟
+> Follow the trip: to standard coordinates, then the motion, then back to the first language. Did the motion change, or only its description?
 
-## لماذا يهم؟
+## Why it matters
 <!-- scene: similar -->
-<!-- scene-alt: شبكة مشوهة بتحويل A ثابت، مع خطين متقطعين يمثلان اتجاهي عمودي P. تظهر مصفوفة A، ثم تظهر إلى جانبها المصفوفة المشابهة A′، مع عبارة أن الحركة نفسها بوصف مختلف. -->
+<!-- scene-alt: The same grid distorted by A with the two dashed directions of P: A and the similar matrix A′ side by side, described as one motion in two languages. -->
 
-اختر $P$ بحيث تكون أعمدتها متجهات ذاتية! حينئذ يصبح $A'$ قطريًا: التحويل مجرد تمدد على كل محور، لأن الاتجاهات الذاتية صارت هي المحاور نفسها. هذه أول خطوة نحو «التقطيع» الذي يبسط أي مصفوفة.
+Choose $P$ so that its columns are eigenvectors! Then $A'$ becomes diagonal: the map is just stretching along each axis, because the eigen-directions are now the axes themselves. This is the first step toward the “splitting” that simplifies any matrix.
 
 > [!TIP]
-> هذا هو المعنى المخفّى لـ{{diagonalMatrix}}: تحويل يبدو مركّبًا في لغة، بسيط جدًا في لغة أخرى.
+> This is the hidden meaning of a {{diagonalMatrix}}: a map that looks complicated in one language is very simple in another.
+
+> [!WARNING]
+> Common misconception: similar matrices are not “the same matrix”. They are the same map written in different bases. The entries change; the determinant, trace and eigenvalues do not.
 
 > [!THINK]
-> فكّر: لماذا يُمثَّل التحويل نفسه بمصفوفتين مختلفتين؟
+> Why is the same map represented by different matrices?
 
 <!-- check: question -->
-إذا كانت أعمدة $P$ متجهات ذاتية لـ$A$، فما شكل $A'$؟
+If the columns of $P$ are eigenvectors of $A$, what is the shape of $A'$?
 
-- [x] قطري (أصفار خارج القطر)
-- [ ] المصفوفة المحايدة دائمًا
-- [ ] معكوس $A$
-- [ ] لا يمكن تحديده
+- [x] Diagonal (zeros off the diagonal)
+- [ ] Always the identity matrix
+- [ ] The inverse of $A$
+- [ ] It cannot be determined
 
 > [!NOTE]
-> على أساس الاتجاهات الذاتية، كل محور يتمدد فقط: المصفوفة قطرية والقيم على القطر هي $\lambda$.
+> In the eigenvector basis every axis is only stretched: the matrix is diagonal, with the $\lambda$ values on the diagonal.
 
 > [!TIP]
-> ماذا تفعل $A$ بمتجه ذاتي؟ تكتب الناتج كعدد مضروب في المتجه نفسه، وهذا بالضبط معنى العمود الذي لا يختلط بغيره.
+> What does $A$ do to an eigenvector? It writes the output as a number times the same vector, which is exactly what a column that does not mix with the others means.

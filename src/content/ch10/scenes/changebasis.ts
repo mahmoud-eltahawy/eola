@@ -9,7 +9,7 @@ const DET = V[0] * W[1] - V[1] * W[0];
 
 /** The same point has different coordinates in a different basis: p = a·v + b·w. */
 export default defineScene({
-  id: 'ch10/changebasis', title: 'نفس المتجه بلغة أخرى · Another basis', duration: 10, camera: '2d',
+  id: 'ch10/changebasis', title: 'Another basis', duration: 10, camera: '2d',
   controls: [control('x', 'x', 1, -4, 4, 1), control('y', 'y', 2, -4, 4, 1)],
   draw(g, { params: { x, y } }) {
     drawGrid(g, { plane: 'xy', alpha: 0.3 });

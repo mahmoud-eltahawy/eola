@@ -11,7 +11,7 @@ const f = (n: number): string => (Math.round(n * 100) / 100).toString();
 
 /** The same physical motion, written in two languages: A in standard coordinates, A′ = P⁻¹AP in {v, w}. */
 export default defineScene({
-  id: 'ch10/similar', title: 'نفس التحويل بلغة أخرى · Similar matrices', duration: 11, camera: '2d',
+  id: 'ch10/similar', title: 'Similar matrices', duration: 11, camera: '2d',
   draw(g, { t }) {
     drawTransformedGrid(g, A, 8);
     drawInfiniteLine(g, [0, 0], [P[0], P[2]], COL.x, { alpha: 0.35, dashed: true });
@@ -25,6 +25,6 @@ export default defineScene({
       addMatrixLabel(g, [[f(AP[0]), f(AP[1])], [f(AP[2]), f(AP[3])]], [3.4, 6.4], css(COL.v), o);
       addLabel(g, 'A′', [4.8, 6.4], css(COL.v), { fontSize: 42, scale: [0.8, 0.5] });
     }
-    addLabel(g, 'نفس الحركة، إحداثيات مختلفة', [-1.5, -6.6], css(COL.muted), { fontSize: 34, scale: [4, 0.6] });
+    addLabel(g, 'Same motion, different coordinates', [-1.5, -6.6], css(COL.muted), { fontSize: 34, scale: [4, 0.6] });
   },
 });

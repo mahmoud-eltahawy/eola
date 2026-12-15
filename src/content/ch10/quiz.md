@@ -1,36 +1,36 @@
 <!-- threshold: 0.7 -->
 
-## $P = (v\; w)$. ماذا يفعل $P$ بإحداثيات $\{v, w\}$؟
+## $P = (v\; w)$. What does $P$ do to coordinates in $\{v, w\}$?
 
-- [x] يحولها إلى الإحداثيات القياسية
-- [ ] يحولها إلى إحداثيات $\{v, w\}$ نفسها
-- [ ] يحسب طول المتجه
-- [ ] يعكس المصفوفة
-
-> [!NOTE]
-> $P\begin{pmatrix} a \\ b \end{pmatrix} = a v + b w$: الناتج هو المتجه في اللغة القياسية.
-
-## ما القاسم المشترك بين $A$ و$A' = P^{-1}AP$؟
-
-- [x] المحدد والأثر والقيم الذاتية
-- [ ] الأعمدة نفسها
-- [ ] نفس عناصر المصفوفة
-- [ ] لا شيء
+- [x] It turns them into standard coordinates
+- [ ] It turns them into $\{v, w\}$ coordinates again
+- [ ] It computes the length of the vector
+- [ ] It inverts the matrix
 
 > [!NOTE]
-> هما الوصف نفسه للتحويل في لغتين: الكميات الجوهرية لا تتغير.
+> $P\begin{pmatrix} a \\ b \end{pmatrix} = a v + b w$: the output is the vector in the standard language.
 
-## متى لا تصلح $P$ للترجمة؟
+## What do $A$ and $A' = P^{-1}AP$ have in common?
 
-- [ ] إذا كانت قطرية
-- [x] إذا كان محددها صفرًا
-- [ ] إذا كانت $2\times 2$
-- [ ] إذا كانت أعمدةها متجهات ذاتية
+- [x] Determinant, trace and eigenvalues
+- [ ] The same columns
+- [ ] The same entries
+- [ ] Nothing
 
 > [!NOTE]
-> الترجمة تحتاج معكوسًا: أعمدة مترابطة تعني لغة ناقصة.
+> They are the same description of the map in two languages: the essential quantities do not change.
 
-## إحداثيات $(3, 1)$ بالنسبة إلى $v = (2, 1)$ و$w = (1, 0)$؟
+## When can $P$ not be used as a translator?
+
+- [ ] If it is diagonal
+- [x] If its determinant is zero
+- [ ] If it is $2\times 2$
+- [ ] If its columns are eigenvectors
+
+> [!NOTE]
+> Translation needs an inverse: dependent columns mean an incomplete language.
+
+## What are the coordinates of $(3, 1)$ relative to $v = (2, 1)$ and $w = (1, 0)$?
 
 - [ ] $(2, 1)$
 - [ ] $(1, 2)$
@@ -38,14 +38,14 @@
 - [ ] $(3, 0)$
 
 > [!NOTE]
-> $(2,1) + (1,0) = (3,1)$: نسخة من كل متجه أساس.
+> $(2,1) + (1,0) = (3,1)$: one copy of each basis vector.
 
-## لماذا تهم المصفوفات المتشابهة؟
+## Why do similar matrices matter?
 
-- [x] نختار الأساس الذي يجعل التحويل أبسط
-- [ ] لأنها دائمًا قطرية
-- [ ] لأنها تسرع الرسم
-- [ ] لأنها تغيّر التحويل نفسه
+- [x] We can choose the basis that makes the map simplest
+- [ ] Because they are always diagonal
+- [ ] Because they speed up drawing
+- [ ] Because they change the map itself
 
 > [!NOTE]
-> التحويل واحد؛ الأساس فقط هو الذي يتغير.
+> The map is one; only the basis changes.

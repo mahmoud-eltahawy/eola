@@ -14,7 +14,7 @@ const mix = (from: Mat2, to: Mat2, k: number): Mat2 => [
 
 /** P is the translator between the standard language and the {v, w} language. */
 export default defineScene({
-  id: 'ch10/changematrix', title: 'مصفوفة الترجمة · The translator', duration: 10, camera: '2d',
+  id: 'ch10/changematrix', title: 'The translator', duration: 10, camera: '2d',
   draw(g, { t }) {
     const forward = easeInOutCubic(progress(t, 0.5, 3));
     const backward = easeInOutCubic(progress(t, 5.5, 3));

@@ -18,6 +18,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch07 · Abstract Spaces and SVD | 6 | 6 | 6 | 23 | 0 |
 | ch08 · Non-square Matrices | 4 | 4 | 6 | 6 | 0 |
 | ch09 · Cramer's Rule | 3 | 3 | 6 | 12 | 0 |
+| ch10 · Change of Basis | 4 | 4 | 5 | 12 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -1160,3 +1161,94 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{columnSpace}}: Every possible output: the span of the columns. The target $b$ must lie there for a solution to exist.
 - [ ] {{image}}: What the map actually reaches; it is the same as the column space.
 - [ ] {{rank}}: The dimension of the image: the number of independent columns.
+
+## ch10 · Change of Basis
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `changebasis`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `changematrix`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `similar`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `similar`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: The same vector in another language · scene ch10/changebasis
+
+- [ ] line 4: `(1, 2)`
+- [ ] line 4: `v = (2, 1)`
+- [ ] line 4: `w = (-1, 1)`
+- [ ] line 5: `(1, 1)`
+- [ ] line 6: `(1, 2)`
+- [ ] line 7: `(2, 1)`
+- [ ] line 8: `(0, 0)`
+- [ ] line 9: `(2,1) + (-1,1) = (1,2)`
+
+#### Section 2: The matrix that translates · scene ch10/changematrix
+
+- [ ] line 1: `P^{-1}`
+- [ ] line 5: `P^{-1}`
+
+#### Section 3: The same matrix in another language · scene ch10/similar
+
+- [ ] line 1: `A' = P^{-1} A P`
+- [ ] line 4: `A' = P^{-1} A P`
+
+#### Section 4: Why it matters · scene ch10/similar
+
+- No numeric claims.
+
+### Checkpoints
+
+- [ ] Section 1 (The same vector in another language):
+  Question: What are the coordinates of $(1, 2)$ relative to $v = (2, 1)$ and $w = (-1, 1)$?
+    Answers: ✓ $(1, 1)$ | · $(1, 2)$ | · $(2, 1)$ | · $(0, 0)$
+    Explanation: $(2,1) + (-1,1) = (1,2)$: one copy of each basis vector.
+- [ ] Section 2 (The matrix that translates):
+  Question: What is the role of $P^{-1}$?
+    Answers: ✓ It translates standard coordinates into $\{v, w\}$ coordinates | · It translates $\{v, w\}$ coordinates into standard coordinates | · It stretches areas | · It is meaningless when $P$ is diagonal
+    Explanation: $P$ takes $\{v,w\}$ to standard coordinates, so its inverse goes back: from standard to $\{v,w\}$.
+- [ ] Section 3 (The same matrix in another language):
+  Question: What does $A' = P^{-1} A P$ mean?
+    Answers: ✓ The same physical map written in the coordinates of another basis | · A completely different map | · The matrix multiplied by itself | · The inverse of $A$
+    Explanation: All that changed is the language in which we describe the motion.
+- [ ] Section 4 (Why it matters):
+  Question: If the columns of $P$ are eigenvectors of $A$, what is the shape of $A'$?
+    Answers: ✓ Diagonal (zeros off the diagonal) | · Always the identity matrix | · The inverse of $A$ | · It cannot be determined
+    Explanation: In the eigenvector basis every axis is only stretched: the matrix is diagonal, with the $\lambda$ values on the diagonal.
+
+### Quiz keys
+
+- [ ] Question 1:
+  $P = (v\; w)$. What does $P$ do to coordinates in $\{v, w\}$?
+    Answers: ✓ It turns them into standard coordinates | · It turns them into $\{v, w\}$ coordinates again | · It computes the length of the vector | · It inverts the matrix
+    Explanation: $P\begin{pmatrix} a \\ b \end{pmatrix} = a v + b w$: the output is the vector in the standard language.
+- [ ] Question 2:
+  What do $A$ and $A' = P^{-1}AP$ have in common?
+    Answers: ✓ Determinant, trace and eigenvalues | · The same columns | · The same entries | · Nothing
+    Explanation: They are the same description of the map in two languages: the essential quantities do not change.
+- [ ] Question 3:
+  When can $P$ not be used as a translator?
+    Answers: · If it is diagonal | ✓ If its determinant is zero | · If it is $2\times 2$ | · If its columns are eigenvectors
+    Explanation: Translation needs an inverse: dependent columns mean an incomplete language.
+- [ ] Question 4:
+  What are the coordinates of $(3, 1)$ relative to $v = (2, 1)$ and $w = (1, 0)$?
+    Answers: · $(2, 1)$ | · $(1, 2)$ | ✓ $(1, 1)$ | · $(3, 0)$
+    Explanation: $(2,1) + (1,0) = (3,1)$: one copy of each basis vector.
+- [ ] Question 5:
+  Why do similar matrices matter?
+    Answers: ✓ We can choose the basis that makes the map simplest | · Because they are always diagonal | · Because they speed up drawing | · Because they change the map itself
+    Explanation: The map is one; only the basis changes.
+
+### Terms
+
+- [ ] {{changeBasis}}: Moving from the coordinates of one basis to another: $P$ translates from $\{v,w\}$ to standard coordinates and $P^{-1}$ does the reverse.
+- [ ] {{similarMatrices}}: Two matrices describing the same map in different bases: $A' = P^{-1}AP$.
+- [ ] {{basis}}: An independent set that spans the space: the language in which we write vectors.
+- [ ] {{coordinates}}: The numbers describing a vector relative to a chosen basis; they change when the basis changes.
+- [ ] {{eigenvector}}: A direction that stays on its line; choosing eigenvectors as a basis makes the matrix diagonal.
+- [ ] {{diagonalMatrix}}: A matrix with zeros off the diagonal: a simple stretch along each axis.
