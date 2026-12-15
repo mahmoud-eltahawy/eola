@@ -196,7 +196,19 @@ async function checkRestored(): Promise<Result<string, string>> {
 
   const active = await waitFor('the restored active section', () => isActiveSection(1) && activeSectionStored() === 1 ? 1 : undefined);
   if (!active.ok) return err(`${active.error} (${diagnostics()})`);
-  return ok('checkpoint pass and active section survived a reload');
+
+  // Offline reading: the page is controlled, the shell is cached, and the visited chapter chunk is cached.
+  const controlled = await waitFor('the service worker controlling the page', () => navigator.serviceWorker.controller !== null ? true : undefined);
+  if (!controlled.ok) return err(`${controlled.error} (${diagnostics()})`);
+  const shell = await caches.match('/index.html');
+  if (shell === undefined) return err('the offline shell is not cached');
+  const chapterAsset = performance.getEntriesByType('resource')
+    .map((entry) => entry.name)
+    .find((name) => /\/assets\/ch01-[^/]+\.js$/.test(name));
+  if (chapterAsset === undefined) return err('the ch01 chunk is missing from the resource timeline');
+  const chapterCached = await caches.match(chapterAsset);
+  if (chapterCached === undefined) return err('the visited chapter chunk is not cached');
+  return ok('checkpoint pass, active section and offline shell survived a reload');
 }
 
 async function main(): Promise<void> {

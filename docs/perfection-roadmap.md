@@ -35,7 +35,7 @@ Per chapter, in order 01→16, with a sign-off checklist per chapter:
 4. **Pedagogy uniform pass**: objectives → bridge first-line → imagination hook → prediction prompt → worked example → checkpoint (fresh numbers, application level) → closing concept map. Common-misconceptions box per chapter (Axler's counterexample habit: offset line, shear with det 1, 3 vectors in the plane…).
 5. **Checkpoint/quiz quality**: each checkpoint tests the section's *one* idea (not recall of the worked example); explanations justify why wrong options fail; quizzes span recall → apply → justify → counterexample; correct-answer positions stay shuffled.
 6. **Interaction craft**: short replayable motion where motion explains the idea, manipulable figures where manipulation explains it, no label clutter, English-only labels, math symbols only where they belong, colour semantics consistent across chapters, camera framing checked at desktop and mobile in the visual suite.
-7. **Quotes decision gate**: either (a) ship verified classical quotes — each with a source locator, professionally checked, never paraphrase-as-quote — or (b) delete the unused epigraph machinery (parser field, types, Lesson rendering, CSS) so dead code doesn't rot. No third option of leaving it dormant.
+7. **Quotes decision gate (resolved)**: no quotes. The unused epigraph machinery (parser field, types, Lesson rendering, CSS) was deleted; nothing is left dormant.
 8. **Hands-on coverage**: where a concept is *done* by manipulating (systems, eigen hunt, SVD explorer), ensure a slider scene exists; where exploration is passive, add prediction prompts so the learner commits before the morph resolves.
 
 Exit gate per chapter: content checklist signed, numbers verified, visual baselines updated, checkpoint loop exercised end-to-end in the browser.
@@ -49,6 +49,8 @@ Exit gate per chapter: content checklist signed, numbers verified, visual baseli
 5. **Feedback channel**: in-app “Report an error” link (mailto/GitHub issue template) on every chapter footer — errors in content are inevitable; make reporting one tap.
 
 Exit gate: Lighthouse ≥ 95 across categories on a mid phone over 4G throttling; offline reload of a visited chapter works.
+
+Status: SEO metadata, icons, manifest, service worker (offline shell verified in e2e), release docs, CI budgets and the feedback link are in place. Canonical and absolute OG URLs wait for the public deployment URL; Lighthouse remains blocked without Chrome (see `.night-shift/BLOCKED.md`).
 
 ## Phase 5 — Continuous perfection loop
 

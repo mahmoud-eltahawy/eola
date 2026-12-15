@@ -14,7 +14,6 @@
   --color-line: #222c3a;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 
   /* Fluid type scale: one step per role, bounded so 360 px stays readable and 1440 px does not overgrow. */
   --text-fluid-sm: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);

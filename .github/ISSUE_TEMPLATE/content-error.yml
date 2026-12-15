@@ -1,0 +1,32 @@
+name: Content error
+description: A wrong number, a broken figure, or an explanation that does not land.
+title: "[Content] "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for catching it. The more precisely you point at the spot, the faster it can be fixed.
+  - type: input
+    id: chapter
+    attributes:
+      label: Chapter and section
+      placeholder: ch04 · Column space
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Quote the sentence, formula or checkpoint if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should it say or show?
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      placeholder: https://…/?chapter=ch04

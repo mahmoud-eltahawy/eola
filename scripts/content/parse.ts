@@ -96,26 +96,6 @@ export interface CheckpointPart {
   readonly hint?: string;
 }
 
-export interface QuotePart { readonly text: string; readonly attribution: string }
-
-/** An epigraph: the first blockquote of the preamble, its last `> — Attribution` line naming the source. */
-function takeQuote(preamble: string): { readonly quote: QuotePart | undefined; readonly rest: string } {
-  const lines = preamble.split('\n');
-  const start = lines.findIndex((l) => l.trimStart().startsWith('>'));
-  if (start < 0) return { quote: undefined, rest: preamble };
-  let end = start;
-  while (end < lines.length && (lines[end] ?? '').trimStart().startsWith('>')) end++;
-  const quoted = lines.slice(start, end).map((l) => l.replace(/^\s*>\s?/, ''));
-  const attrAt = quoted.findIndex((l) => l.startsWith('—'));
-  const attribution = attrAt < 0 ? '' : (quoted[attrAt] ?? '').replace(/^—\s*/, '').trim();
-  const text = (attrAt < 0 ? quoted : quoted.slice(0, attrAt)).join(' ').trim();
-  if (text === '' || attribution === '') return { quote: undefined, rest: preamble };
-  return {
-    quote: { text, attribution },
-    rest: [...lines.slice(0, start), ...lines.slice(end)].join('\n').trim(),
-  };
-}
-
 export interface LessonSectionPart {
   readonly title: string;
   readonly scene: string;
@@ -127,7 +107,6 @@ export interface LessonSectionPart {
 export interface LessonPart {
   readonly title: string;
   readonly summary: string;
-  readonly quote?: QuotePart;
   readonly sections: readonly LessonSectionPart[];
 }
 
@@ -242,7 +221,7 @@ export function parseLesson(md: string): Result<LessonPart, string> {
   if (title === undefined) return err('lesson.md: the first line must be "# Title"');
   const split = splitH2(rest);
   if (split.blocks.length === 0) return err('lesson.md: no "## " sections');
-  const { quote, rest: summary } = takeQuote(split.preamble);
+  const summary = split.preamble.trim();
   const sections: LessonSectionPart[] = [];
   for (const [i, block] of split.blocks.entries()) {
     const where = `lesson.md: section ${i + 1} ("${block.heading}")`;
@@ -265,7 +244,7 @@ export function parseLesson(md: string): Result<LessonPart, string> {
       ...(checkpoint === undefined ? {} : { checkpoint: checkpoint.value }),
     });
   }
-  return ok({ title, summary, sections, ...(quote === undefined ? {} : { quote }) });
+  return ok({ title, summary, sections });
 }
 
 // ---- quiz.md ----------------------------------------------------------------------------------

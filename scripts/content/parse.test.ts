@@ -19,13 +19,6 @@ describe('parseLesson', () => {
     expect(r.value.sections[0]?.checkpoint?.question).toBe('What is the result?');
     expect(parseLesson('# Title\n\n## A\n<!-- scene: first -->\n<!-- scene-alt:  -->\nText').ok).toBe(false);
   });
-  test('an epigraph is split from the summary', () => {
-    const r = parseLesson('# Title\n\n> "Wisdom"\n> — Source\n\nSummary\n\n## A\n<!-- scene: x -->\nText\n');
-    expect(r.ok).toBe(true);
-    if (!r.ok) return;
-    expect(r.value.quote).toEqual({ text: '"Wisdom"', attribution: 'Source' });
-    expect(r.value.summary).toBe('Summary');
-  });
   test('missing title / missing scene directive / unknown directive are errors', () => {
     expect(parseLesson('No title\n\n## A\n<!-- scene: x -->\nText').ok).toBe(false);
     expect(parseLesson('# Title\n\n## A\nText without a scene').ok).toBe(false);
