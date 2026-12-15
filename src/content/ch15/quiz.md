@@ -1,61 +1,61 @@
 <!-- threshold: 0.7 -->
 
-## PCA يبني على أي أداة من هذا الكتاب؟
+## Which tool from this book does PCA build on?
 
-- [ ] المحدد وحده
-- [x] SVD (بعد تمركز البيانات)
-- [ ] قاعدة كرامر
-- [ ] المصفوفة العكسية فقط
-
-> [!NOTE]
-> محاور السحابة هي المتجهات الفردية، وأطوالها القيم الفردية.
-
-## ما ترتيب محاور PCA؟
-
-- [x] تنازليًا حسب التباين (القيمة الفردية)
-- [ ] تصاعديًا
-- [ ] حسب المحور x ثم y
-- [ ] عشوائيًا
+- [ ] The determinant alone
+- [x] The SVD (after centring the data)
+- [ ] Cramer's rule
+- [ ] The inverse matrix only
 
 > [!NOTE]
-> المحور الأول أكبر تباين، ثم الثاني.
+> The axes of the cloud are the singular vectors, and their lengths are the singular values.
 
-## إذا كانت النقاط على خط مستقيم، فما $\sigma_2$؟
+## In what order are the PCA axes arranged?
+
+- [x] Descending by variance (singular value)
+- [ ] Ascending
+- [ ] By the x axis, then y
+- [ ] Randomly
+
+> [!NOTE]
+> The first axis has the largest variance, then the second.
+
+## If the points lie on a straight line, what is $\sigma_2$?
 
 - [ ] 1
-- [ ] تساوي $\sigma_1$
-- [x] صفر
-- [ ] لا يمكن تحديدها
+- [ ] Equal to $\sigma_1$
+- [x] Zero
+- [ ] It cannot be determined
 
 > [!NOTE]
-> لا انتشار في الاتجاه العمودي على الخط.
+> There is no spread perpendicular to the line.
 
-## الإسقاط على المحور الأول يعني؟
+## What does projecting onto the first axis mean?
 
-- [x] أفضل تقريب للبيانات ببُعد واحد
-- [ ] فقدان كل المعلومة
-- [ ] تدوير البيانات بلا فائدة
-- [ ] مضاعفة الأبعاد
+- [x] The best one-dimensional approximation of the data
+- [ ] Losing all information
+- [ ] Rotating the data for no reason
+- [ ] Doubling the dimensions
 
 > [!NOTE]
-> نحتفظ بأهم اتجاه ونسقط الباقي.
+> We keep the most important direction and drop the rest.
 
-## $\sigma_1 \cdot \sigma_2$ تساوي؟
+## What is $\sigma_1 \cdot \sigma_2$?
 
-- [x] $|\det|$ المصفوفة
-- [ ] دائمًا 1
-- [ ] عدد النقاط
+- [x] The $|\det|$ of the matrix
+- [ ] Always 1
+- [ ] The number of points
 - [ ] $\sigma_1 + \sigma_2$
 
 > [!NOTE]
-> حاصل الضرب هو مساحة القطع الناقص (بالتساوي مع المحدد).
+> The product is $|\det|$: the area of the ellipse is $\pi$ times it.
 
-## عندما تكون $\sigma_1 = \sigma_2$، فما شكل السحابة؟
+## When $\sigma_1 = \sigma_2$, what shape is the cloud?
 
-- [x] دائرة (تباين متساوٍ في كل الاتجاهات)
-- [ ] خط
-- [ ] نقطة
-- [ ] قطع ناقص طويل
+- [x] A circle (equal variance in every direction)
+- [ ] A line
+- [ ] A point
+- [ ] A long ellipse
 
 > [!NOTE]
-> محوران متساويان: لا اتجاه مفضل.
+> Two equal axes: no preferred direction.

@@ -1,74 +1,77 @@
-# تطبيقات: PCA من SVD
+# Applications: PCA from the SVD
 
-عندما يكون عندك سحابة بيانات، أول سؤال: في أي اتجاه تنتشر أكثر؟ الإجابة هي نفسها محاور القطع الناقص من فصل SVD، ولها اسم في الإحصاء: تحليل المكونات الرئيسية.
+When you have a cloud of data, the first question is: in which direction does it spread most? The answer is the same as the ellipse axes from the SVD chapter, and statistics gives it a name: principal component analysis.
 
-- ترى البيانات كنقاط لها محاور طبيعية.
-- ترى أن هذه المحاور هي أطوال التمدد (القيم الفردية) واتجاهاتها.
-- تفهم لماذا الإسقاط عليها أفضل تقريب بأبعاد أقل.
+- See data as points with natural axes.
+- See that those axes are the stretch lengths (singular values) and their directions.
+- Understand why projecting onto them is the best lower-dimensional approximation.
 
-## البيانات كسحابة
+## Data as a cloud
 <!-- scene: data -->
-<!-- scene-alt: سحابة من نقاط البيانات تظهر تدريجيًا على المستوى. بعد اكتمالها يظهر محوراها الرئيسيان كخطين متقطعين، أحدهما في اتجاه أكبر انتشار والآخر عمودي عليه، مع قيمتي σ₁ وσ₂. -->
+<!-- scene-alt: A cloud of data points appearing gradually on the plane. When it is complete, its two principal axes appear as dashed lines, one along the largest spread and one perpendicular to it, with the values σ₁ and σ₂. -->
 
-النقاط في الشكل مأخوذة من دائرة مشوّهة بمصفوفة: تمامًا كما كانت الدائرة تتحول إلى {{ellipse}} في فصل SVD. محورا السحابة هما اتجاه أكبر تباين وأقل تباين، وطولهما {{singularValue}}.
+The points in the figure come from a circle distorted by a matrix: exactly as the circle became an {{ellipse}} in the SVD chapter. The axes of the cloud are the directions of largest and smallest variance, and their lengths are the {{singularValue|singular values}}.
 
-تخيّل أنك تصف سحابة بمدينة: أهم محور هو الشارع الذي تسير فيه معظم الحركة.
+Imagine describing a city by its traffic: the most important axis is the street where most of the movement happens.
 
 <!-- check: question -->
-ما الذي يمثله المحور الأول (الأطول) في السحابة؟
+What does the first (longest) axis of the cloud represent?
 
-- [x] اتجاه أكبر تباين (انتشار) في البيانات
-- [ ] متوسط النقاط
-- [ ] اتجاه أصغر تباين
-- [ ] عدد النقاط
+- [x] The direction of largest variance (spread) in the data
+- [ ] The average of the points
+- [ ] The direction of smallest variance
+- [ ] The number of points
 
 > [!NOTE]
-> المحور الأطول هو الاتجاه الذي تنتشر فيه البيانات أكثر ما يمكن.
+> The longest axis is the direction in which the data spreads the most.
 
 > [!TIP]
-> الأطول يعني الانتشار الأكبر، لا المركز الذي تتجمّع حوله النقاط. ميّز بين موقع السحابة ومداها.
+> Longest means largest spread, not the centre the points cluster around. Distinguish where the cloud is from how wide it is.
 
-## جرّب بنفسك
+## Try it yourself
 <!-- scene: pcaplay -->
-<!-- scene-alt: نقاط موزعة على قطع ناقص يتغير بدورانه وتمدده بمنزلقين. يتبع محورا السحابة الشكل، ويتحدث طولاهما σ₁ وσ₂. -->
+<!-- scene-alt: Points distributed on an ellipse whose rotation and stretch change with two sliders. The axes of the cloud follow the shape, and their lengths σ₁ and σ₂ update. -->
 
-دوّر السحابة ومدّدها: المحوران يدوران ويطولان معها. لاحظ أن $\sigma_1 \geq \sigma_2$ دائمًا، وأن حاصل ضربهما يساوي مساحة القطع الناقص (أي $|\det|$).
+Rotate and stretch the cloud: the axes rotate and lengthen with it. Notice that $\sigma_1 \geq \sigma_2$ always, and their product equals $|\det|$ (the area of the ellipse is $\pi$ times that).
 
 <!-- check: question -->
-إذا انضغطت كل النقاط على خط واحد، فما قيمة $\sigma_2$؟
+If every point is squeezed onto one line, what is $\sigma_2$?
 
-- [x] صفر
+- [x] Zero
 - [ ] 1
-- [ ] لا نهائية
-- [ ] تساوي $\sigma_1$
+- [ ] Infinite
+- [ ] Equal to $\sigma_1$
 
 > [!NOTE]
-> لا انتشار في الاتجاه الثاني: المحور الثاني طوله صفر.
+> There is no spread in the second direction: the second axis has length zero.
 
 > [!TIP]
-> القيمة الفردية الثانية تقيس التمدد في الاتجاه الثاني؛ إن لم يكن هناك انتشار في ذلك الاتجاه فماذا يبقى؟
+> The second singular value measures stretching in the second direction; if nothing spreads there, what is left?
 
-## ضغط البعد
+## Compressing a dimension
 <!-- scene: pcaplay -->
-<!-- scene-alt: نقاط موزعة على قطع ناقص يتغير بدورانه وتمدده بمنزلقين. يتبع محورا السحابة الشكل، ويتحدث طولاهما σ₁ وσ₂. -->
+<!-- scene-alt: The same ellipse-shaped cloud with sliders for rotation and stretch, its two axes and the values σ₁ and σ₂ updating as it changes. -->
 
-أفضل طريقة لتقليل البيانات إلى بُعد واحد: أسقطها على المحور الأول. لأن هذا المحور يحمل أكبر تباين، فالإسقاط عليه يفقد أقل قدر ممكن من المعلومة.
+The best way to reduce the data to one dimension is to project it onto the first axis. Because that axis carries the largest variance, projecting onto it loses as little information as possible.
 
-هذا هو ما تفعله خوارزميات ضغط الصور وتحليل البيانات: احتفظ بالاتجاهات القوية (قيم فردية كبيرة) وتخلَّ عن الضعيفة.
+That is what image compression and data analysis do: keep the strong directions (large singular values) and drop the weak ones.
+
+> [!WARNING]
+> Common misconception: PCA is not just picking the longest coordinate axis. After centring the data, it finds new directions: the singular vectors, not the original x/y columns.
 
 > [!THINK]
-> فكّر: ماذا لو احتفظنا بالمحور الثاني فقط بدل الأول؟
+> What if we kept the second axis instead of the first?
 
 <!-- check: question -->
-الإسقاط على المحور الأول يحافظ على ماذا؟
+Projecting onto the first axis preserves what?
 
-- [x] أكبر قدر ممكن من التباين
-- [ ] كل النقاط كما هي
-- [ ] أقل تباين
-- [ ] عدد الأبعاد الأصلي
+- [x] As much variance as possible
+- [ ] Every point unchanged
+- [ ] The least variance
+- [ ] The original number of dimensions
 
 > [!NOTE]
-> المحور الأول هو اتجاه أكبر تباين، فالإسقاط عليه يخسر أقل معلومة.
+> The first axis is the direction of largest variance, so projecting onto it loses the least information.
 
 > [!TIP]
-> الإسقاط يفقد شيئًا دائمًا؛ السؤال أي محور يجعل الفقد أقل. قارن طول المحورين.
+> A projection always loses something; the question is which axis makes the loss smallest. Compare the two axis lengths.

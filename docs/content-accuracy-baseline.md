@@ -23,6 +23,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch12 · Transformations in 3D | 3 | 3 | 6 | 4 | 0 |
 | ch13 · Duality | 3 | 3 | 6 | 23 | 0 |
 | ch14 · Applications: Markov Chains | 3 | 3 | 6 | 12 | 0 |
+| ch15 · Applications: PCA from SVD | 3 | 3 | 6 | 3 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -1617,3 +1618,83 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{eigenvector}}: A vector that stays on its line after the map.
 - [ ] {{eigenvalue}}: The stretch factor along an eigen-direction; for a steady state it must be 1.
 - [ ] {{column}}: Column $j$: the fate of state $j$ at the next step.
+
+## ch15 · Applications: PCA from SVD
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `data`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `pcaplay`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `pcaplay`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Data as a cloud · scene ch15/data
+
+- No numeric claims.
+
+#### Section 2: Try it yourself · scene ch15/pcaplay
+
+- [ ] line 1: `\sigma_1 \geq \sigma_2`
+- [ ] line 2: `\sigma_2`
+- [ ] line 6: `\sigma_1`
+
+#### Section 3: Compressing a dimension · scene ch15/pcaplay
+
+- No numeric claims.
+
+### Checkpoints
+
+- [ ] Section 1 (Data as a cloud):
+  Question: What does the first (longest) axis of the cloud represent?
+    Answers: ✓ The direction of largest variance (spread) in the data | · The average of the points | · The direction of smallest variance | · The number of points
+    Explanation: The longest axis is the direction in which the data spreads the most.
+- [ ] Section 2 (Try it yourself):
+  Question: If every point is squeezed onto one line, what is $\sigma_2$?
+    Answers: ✓ Zero | · 1 | · Infinite | · Equal to $\sigma_1$
+    Explanation: There is no spread in the second direction: the second axis has length zero.
+- [ ] Section 3 (Compressing a dimension):
+  Question: Projecting onto the first axis preserves what?
+    Answers: ✓ As much variance as possible | · Every point unchanged | · The least variance | · The original number of dimensions
+    Explanation: The first axis is the direction of largest variance, so projecting onto it loses the least information.
+
+### Quiz keys
+
+- [ ] Question 1:
+  Which tool from this book does PCA build on?
+    Answers: · The determinant alone | ✓ The SVD (after centring the data) | · Cramer's rule | · The inverse matrix only
+    Explanation: The axes of the cloud are the singular vectors, and their lengths are the singular values.
+- [ ] Question 2:
+  In what order are the PCA axes arranged?
+    Answers: ✓ Descending by variance (singular value) | · Ascending | · By the x axis, then y | · Randomly
+    Explanation: The first axis has the largest variance, then the second.
+- [ ] Question 3:
+  If the points lie on a straight line, what is $\sigma_2$?
+    Answers: · 1 | · Equal to $\sigma_1$ | ✓ Zero | · It cannot be determined
+    Explanation: There is no spread perpendicular to the line.
+- [ ] Question 4:
+  What does projecting onto the first axis mean?
+    Answers: ✓ The best one-dimensional approximation of the data | · Losing all information | · Rotating the data for no reason | · Doubling the dimensions
+    Explanation: We keep the most important direction and drop the rest.
+- [ ] Question 5:
+  What is $\sigma_1 \cdot \sigma_2$?
+    Answers: ✓ The $|\det|$ of the matrix | · Always 1 | · The number of points | · $\sigma_1 + \sigma_2$
+    Explanation: The product is $|\det|$: the area of the ellipse is $\pi$ times it.
+- [ ] Question 6:
+  When $\sigma_1 = \sigma_2$, what shape is the cloud?
+    Answers: ✓ A circle (equal variance in every direction) | · A line | · A point | · A long ellipse
+    Explanation: Two equal axes: no preferred direction.
+
+### Terms
+
+- [ ] {{pca}}: Principal component analysis: finding the axes of greatest variance in data; it is the SVD of the centred data.
+- [ ] {{singularValue}}: The semi-axis lengths of the ellipse: how much the data spreads along each axis.
+- [ ] {{variance}}: The amount of spread in the data; the squared singular value (after centring) is proportional to it.
+- [ ] {{ellipse}}: The image of a circle under a linear map: the oval shape of the cloud.
+- [ ] {{orthonormal}}: A basis whose vectors are perpendicular and of length 1: the PCA axes are like this.
+- [ ] {{projection}}: Projecting onto an axis: dropping the components perpendicular to it.
+- [ ] {{span}}: Every linear combination: the space the data fills.

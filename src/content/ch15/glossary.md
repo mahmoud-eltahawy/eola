@@ -1,27 +1,27 @@
 ## {{pca}}
 
-تحليل المكونات الرئيسية: إيجاد محاور أكبر تباين في البيانات، وهو SVD بعد التمركز.
+Principal component analysis: finding the axes of greatest variance in data; it is the SVD of the centred data.
 
 ## {{singularValue}}
 
-أطوال أنصاف أقطار القطع الناقص: مقدار الانتشار في كل محور.
+The semi-axis lengths of the ellipse: how much the data spreads along each axis.
 
 ## {{variance}}
 
-التباين: مقدار انتشار البيانات؛ مربع القيمة الفردية (بعد التمركز) يتناسب معه.
+The amount of spread in the data; the squared singular value (after centring) is proportional to it.
 
 ## {{ellipse}}
 
-صورة الدائرة تحت تحويل خطي: شكل السحابة البيضاوي.
+The image of a circle under a linear map: the oval shape of the cloud.
 
 ## {{orthonormal}}
 
-أساس متعامد طول كل متجهاته 1: محاور PCA متعامدة.
+A basis whose vectors are perpendicular and of length 1: the PCA axes are like this.
 
 ## {{projection}}
 
-الإسقاط على محور: حذف المركبات العمودية عليه.
+Projecting onto an axis: dropping the components perpendicular to it.
 
 ## {{span}}
 
-كل التركيبات الخطية: الفضاء الذي تملؤه البيانات.
+Every linear combination: the space the data fills.

@@ -17,8 +17,8 @@ const axis = (angle: number, length: number): readonly Pt[] => [
 
 /** Stretch and rotate the cloud: the principal axes (and singular values) follow it. */
 export default defineScene({
-  id: 'ch15/pcaplay', title: 'محاور السحابة · Axes of the cloud', duration: 10, camera: '2d',
-  controls: [control('deg', 'دوران', 30, 0, 180, 15), control('st', 'تمدد', 2, 1, 3, 0.5)],
+  id: 'ch15/pcaplay', title: 'Axes of the cloud', duration: 10, camera: '2d',
+  controls: [control('deg', 'Rotation', 30, 0, 180, 15), control('st', 'Stretch', 2, 1, 3, 0.5)],
   draw(g, { params: { deg, st } }) {
     const th = (deg * Math.PI) / 180;
     const rotate: Mat2 = [Math.cos(th), -Math.sin(th), Math.sin(th), Math.cos(th)];

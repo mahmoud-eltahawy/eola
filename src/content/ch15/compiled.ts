@@ -4,95 +4,95 @@ import type { CompiledChapter } from '../types';
 
 const chapter: CompiledChapter = {
   "id": "ch15",
-  "title": "تطبيقات: PCA من SVD",
-  "summary": "<p>عندما يكون عندك سحابة بيانات، أول سؤال: في أي اتجاه تنتشر أكثر؟ الإجابة هي نفسها محاور القطع الناقص من فصل SVD، ولها اسم في الإحصاء: تحليل المكونات الرئيسية.</p>\n<ul>\n<li>ترى البيانات كنقاط لها محاور طبيعية.</li>\n<li>ترى أن هذه المحاور هي أطوال التمدد (القيم الفردية) واتجاهاتها.</li>\n<li>تفهم لماذا الإسقاط عليها أفضل تقريب بأبعاد أقل.</li>\n</ul>\n",
+  "title": "Applications: PCA from the SVD",
+  "summary": "<p>When you have a cloud of data, the first question is: in which direction does it spread most? The answer is the same as the ellipse axes from the SVD chapter, and statistics gives it a name: principal component analysis.</p>\n<ul>\n<li>See data as points with natural axes.</li>\n<li>See that those axes are the stretch lengths (singular values) and their directions.</li>\n<li>Understand why projecting onto them is the best lower-dimensional approximation.</li>\n</ul>\n",
   "sections": [
     {
-      "title": "البيانات كسحابة",
+      "title": "Data as a cloud",
       "scene": "data",
-      "sceneAlt": "سحابة من نقاط البيانات تظهر تدريجيًا على المستوى. بعد اكتمالها يظهر محوراها الرئيسيان كخطين متقطعين، أحدهما في اتجاه أكبر انتشار والآخر عمودي عليه، مع قيمتي σ₁ وσ₂.",
-      "body": "<p>النقاط في الشكل مأخوذة من دائرة مشوّهة بمصفوفة: تمامًا كما كانت الدائرة تتحول إلى <span>القطع الناقص<bdi lang=\"en\" class=\"ms-[.3em] font-serif text-[.74em] font-normal text-muted [direction:ltr] [unicode-bidi:isolate]\">(Ellipse)</bdi></span> في فصل SVD. محورا السحابة هما اتجاه أكبر تباين وأقل تباين، وطولهما <span>القيمة الفردية<bdi lang=\"en\" class=\"ms-[.3em] font-serif text-[.74em] font-normal text-muted [direction:ltr] [unicode-bidi:isolate]\">(Singular value)</bdi></span>.</p>\n<p>تخيّل أنك تصف سحابة بمدينة: أهم محور هو الشارع الذي تسير فيه معظم الحركة.</p>\n",
+      "sceneAlt": "A cloud of data points appearing gradually on the plane. When it is complete, its two principal axes appear as dashed lines, one along the largest spread and one perpendicular to it, with the values σ₁ and σ₂.",
+      "body": "<p>The points in the figure come from a circle distorted by a matrix: exactly as the circle became an <span class=\"border-b border-dotted border-muted/70\">ellipse</span> in the SVD chapter. The axes of the cloud are the directions of largest and smallest variance, and their lengths are the <span class=\"border-b border-dotted border-muted/70\">singular values</span>.</p>\n<p>Imagine describing a city by its traffic: the most important axis is the street where most of the movement happens.</p>\n",
       "checkpoint": {
         "kind": "question",
-        "question": "ما الذي يمثله المحور الأول (الأطول) في السحابة؟",
+        "question": "What does the first (longest) axis of the cloud represent?",
         "answers": [
-          "اتجاه أكبر تباين (انتشار) في البيانات",
-          "متوسط النقاط",
-          "اتجاه أصغر تباين",
-          "عدد النقاط"
+          "The direction of largest variance (spread) in the data",
+          "The average of the points",
+          "The direction of smallest variance",
+          "The number of points"
         ],
         "correct": 0,
-        "explanation": "<p>المحور الأطول هو الاتجاه الذي تنتشر فيه البيانات أكثر ما يمكن.</p>\n",
-        "hint": "<p>الأطول يعني الانتشار الأكبر، لا المركز الذي تتجمّع حوله النقاط. ميّز بين موقع السحابة ومداها.</p>\n"
+        "explanation": "<p>The longest axis is the direction in which the data spreads the most.</p>\n",
+        "hint": "<p>Longest means largest spread, not the centre the points cluster around. Distinguish where the cloud is from how wide it is.</p>\n"
       }
     },
     {
-      "title": "جرّب بنفسك",
+      "title": "Try it yourself",
       "scene": "pcaplay",
-      "sceneAlt": "نقاط موزعة على قطع ناقص يتغير بدورانه وتمدده بمنزلقين. يتبع محورا السحابة الشكل، ويتحدث طولاهما σ₁ وσ₂.",
-      "body": "<p>دوّر السحابة ومدّدها: المحوران يدوران ويطولان معها. لاحظ أن <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"7.576ex\" height=\"1.778ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -636 3348.7 786\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"31\" xlink:href=\"#MJX-TEX-N-31\"></use></g></g><g data-mml-node=\"mo\" transform=\"translate(1285.3,0)\"><use data-c=\"2265\" xlink:href=\"#MJX-TEX-N-2265\"></use></g><g data-mml-node=\"msub\" transform=\"translate(2341.1,0)\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"32\" xlink:href=\"#MJX-TEX-N-32\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>1</mn></msub><mo>≥</mo><msub><mi>σ</mi><mn>2</mn></msub></math></mjx-assistive-mml></mjx-container></span> دائمًا، وأن حاصل ضربهما يساوي مساحة القطع الناقص (أي <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.564ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"5.155ex\" height=\"2.26ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -749.5 2278.3 999\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mo\" transform=\"translate(0 -0.5)\"><use data-c=\"7C\" xlink:href=\"#MJX-TEX-N-7C\"></use></g><g data-mml-node=\"mo\" transform=\"translate(444.7,0)\"><use data-c=\"64\" xlink:href=\"#MJX-TEX-N-64\"></use><use data-c=\"65\" xlink:href=\"#MJX-TEX-N-65\" transform=\"translate(556,0)\"></use><use data-c=\"74\" xlink:href=\"#MJX-TEX-N-74\" transform=\"translate(1000,0)\"></use></g><g data-mml-node=\"mo\" transform=\"translate(2000.3,0) translate(0 -0.5)\"><use data-c=\"7C\" xlink:href=\"#MJX-TEX-N-7C\"></use></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo data-mjx-texclass=\"ORD\" stretchy=\"false\">|</mo><mo data-mjx-texclass=\"OP\" movablelimits=\"true\">det</mo><mo data-mjx-texclass=\"ORD\" stretchy=\"false\">|</mo></math></mjx-assistive-mml></mjx-container></span>).</p>\n",
+      "sceneAlt": "Points distributed on an ellipse whose rotation and stretch change with two sliders. The axes of the cloud follow the shape, and their lengths σ₁ and σ₂ update.",
+      "body": "<p>Rotate and stretch the cloud: the axes rotate and lengthen with it. Notice that <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"7.576ex\" height=\"1.778ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -636 3348.7 786\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"31\" xlink:href=\"#MJX-TEX-N-31\"></use></g></g><g data-mml-node=\"mo\" transform=\"translate(1285.3,0)\"><use data-c=\"2265\" xlink:href=\"#MJX-TEX-N-2265\"></use></g><g data-mml-node=\"msub\" transform=\"translate(2341.1,0)\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"32\" xlink:href=\"#MJX-TEX-N-32\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>1</mn></msub><mo>≥</mo><msub><mi>σ</mi><mn>2</mn></msub></math></mjx-assistive-mml></mjx-container></span> always, and their product equals <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.564ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"5.155ex\" height=\"2.26ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -749.5 2278.3 999\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mo\" transform=\"translate(0 -0.5)\"><use data-c=\"7C\" xlink:href=\"#MJX-TEX-N-7C\"></use></g><g data-mml-node=\"mo\" transform=\"translate(444.7,0)\"><use data-c=\"64\" xlink:href=\"#MJX-TEX-N-64\"></use><use data-c=\"65\" xlink:href=\"#MJX-TEX-N-65\" transform=\"translate(556,0)\"></use><use data-c=\"74\" xlink:href=\"#MJX-TEX-N-74\" transform=\"translate(1000,0)\"></use></g><g data-mml-node=\"mo\" transform=\"translate(2000.3,0) translate(0 -0.5)\"><use data-c=\"7C\" xlink:href=\"#MJX-TEX-N-7C\"></use></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo data-mjx-texclass=\"ORD\" stretchy=\"false\">|</mo><mo data-mjx-texclass=\"OP\" movablelimits=\"true\">det</mo><mo data-mjx-texclass=\"ORD\" stretchy=\"false\">|</mo></math></mjx-assistive-mml></mjx-container></span> (the area of the ellipse is <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.025ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1.29ex\" height=\"1ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -431 570 442\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><use data-c=\"1D70B\" xlink:href=\"#MJX-TEX-I-1D70B\"></use></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>π</mi></math></mjx-assistive-mml></mjx-container></span> times that).</p>\n",
       "checkpoint": {
         "kind": "question",
-        "question": "إذا انضغطت كل النقاط على خط واحد، فما قيمة <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"2.28ex\" height=\"1.314ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -431 1007.6 581\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"32\" xlink:href=\"#MJX-TEX-N-32\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>2</mn></msub></math></mjx-assistive-mml></mjx-container></span>؟",
+        "question": "If every point is squeezed onto one line, what is <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"2.28ex\" height=\"1.314ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -431 1007.6 581\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"32\" xlink:href=\"#MJX-TEX-N-32\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>2</mn></msub></math></mjx-assistive-mml></mjx-container></span>?",
         "answers": [
-          "صفر",
+          "Zero",
           "1",
-          "لا نهائية",
-          "تساوي <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"2.28ex\" height=\"1.314ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -431 1007.6 581\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"31\" xlink:href=\"#MJX-TEX-N-31\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container></span>"
+          "Infinite",
+          "Equal to <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"2.28ex\" height=\"1.314ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -431 1007.6 581\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"31\" xlink:href=\"#MJX-TEX-N-31\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container></span>"
         ],
         "correct": 0,
-        "explanation": "<p>لا انتشار في الاتجاه الثاني: المحور الثاني طوله صفر.</p>\n",
-        "hint": "<p>القيمة الفردية الثانية تقيس التمدد في الاتجاه الثاني؛ إن لم يكن هناك انتشار في ذلك الاتجاه فماذا يبقى؟</p>\n"
+        "explanation": "<p>There is no spread in the second direction: the second axis has length zero.</p>\n",
+        "hint": "<p>The second singular value measures stretching in the second direction; if nothing spreads there, what is left?</p>\n"
       }
     },
     {
-      "title": "ضغط البعد",
+      "title": "Compressing a dimension",
       "scene": "pcaplay",
-      "sceneAlt": "نقاط موزعة على قطع ناقص يتغير بدورانه وتمدده بمنزلقين. يتبع محورا السحابة الشكل، ويتحدث طولاهما σ₁ وσ₂.",
-      "body": "<p>أفضل طريقة لتقليل البيانات إلى بُعد واحد: أسقطها على المحور الأول. لأن هذا المحور يحمل أكبر تباين، فالإسقاط عليه يفقد أقل قدر ممكن من المعلومة.</p>\n<p>هذا هو ما تفعله خوارزميات ضغط الصور وتحليل البيانات: احتفظ بالاتجاهات القوية (قيم فردية كبيرة) وتخلَّ عن الضعيفة.</p>\n<div class=\"think\"><p>فكّر: ماذا لو احتفظنا بالمحور الثاني فقط بدل الأول؟</p>\n</div>",
+      "sceneAlt": "The same ellipse-shaped cloud with sliders for rotation and stretch, its two axes and the values σ₁ and σ₂ updating as it changes.",
+      "body": "<p>The best way to reduce the data to one dimension is to project it onto the first axis. Because that axis carries the largest variance, projecting onto it loses as little information as possible.</p>\n<p>That is what image compression and data analysis do: keep the strong directions (large singular values) and drop the weak ones.</p>\n<div class=\"warn\"><p>Common misconception: PCA is not just picking the longest coordinate axis. After centring the data, it finds new directions: the singular vectors, not the original x/y columns.</p>\n</div><div class=\"think\"><p>What if we kept the second axis instead of the first?</p>\n</div>",
       "checkpoint": {
         "kind": "question",
-        "question": "الإسقاط على المحور الأول يحافظ على ماذا؟",
+        "question": "Projecting onto the first axis preserves what?",
         "answers": [
-          "أكبر قدر ممكن من التباين",
-          "كل النقاط كما هي",
-          "أقل تباين",
-          "عدد الأبعاد الأصلي"
+          "As much variance as possible",
+          "Every point unchanged",
+          "The least variance",
+          "The original number of dimensions"
         ],
         "correct": 0,
-        "explanation": "<p>المحور الأول هو اتجاه أكبر تباين، فالإسقاط عليه يخسر أقل معلومة.</p>\n",
-        "hint": "<p>الإسقاط يفقد شيئًا دائمًا؛ السؤال أي محور يجعل الفقد أقل. قارن طول المحورين.</p>\n"
+        "explanation": "<p>The first axis is the direction of largest variance, so projecting onto it loses the least information.</p>\n",
+        "hint": "<p>A projection always loses something; the question is which axis makes the loss smallest. Compare the two axis lengths.</p>\n"
       }
     }
   ],
   "glossary": [
     [
       "pca",
-      "<p>تحليل المكونات الرئيسية: إيجاد محاور أكبر تباين في البيانات، وهو SVD بعد التمركز.</p>\n"
+      "<p>Principal component analysis: finding the axes of greatest variance in data; it is the SVD of the centred data.</p>\n"
     ],
     [
       "singularValue",
-      "<p>أطوال أنصاف أقطار القطع الناقص: مقدار الانتشار في كل محور.</p>\n"
+      "<p>The semi-axis lengths of the ellipse: how much the data spreads along each axis.</p>\n"
     ],
     [
       "variance",
-      "<p>التباين: مقدار انتشار البيانات؛ مربع القيمة الفردية (بعد التمركز) يتناسب معه.</p>\n"
+      "<p>The amount of spread in the data; the squared singular value (after centring) is proportional to it.</p>\n"
     ],
     [
       "ellipse",
-      "<p>صورة الدائرة تحت تحويل خطي: شكل السحابة البيضاوي.</p>\n"
+      "<p>The image of a circle under a linear map: the oval shape of the cloud.</p>\n"
     ],
     [
       "orthonormal",
-      "<p>أساس متعامد طول كل متجهاته 1: محاور PCA متعامدة.</p>\n"
+      "<p>A basis whose vectors are perpendicular and of length 1: the PCA axes are like this.</p>\n"
     ],
     [
       "projection",
-      "<p>الإسقاط على محور: حذف المركبات العمودية عليه.</p>\n"
+      "<p>Projecting onto an axis: dropping the components perpendicular to it.</p>\n"
     ],
     [
       "span",
-      "<p>كل التركيبات الخطية: الفضاء الذي تملؤه البيانات.</p>\n"
+      "<p>Every linear combination: the space the data fills.</p>\n"
     ]
   ],
   "quiz": {
@@ -100,79 +100,79 @@ const chapter: CompiledChapter = {
     "questions": [
       {
         "kind": "choice",
-        "question": "PCA يبني على أي أداة من هذا الكتاب؟",
+        "question": "Which tool from this book does PCA build on?",
         "answers": [
-          "المحدد وحده",
-          "SVD (بعد تمركز البيانات)",
-          "قاعدة كرامر",
-          "المصفوفة العكسية فقط"
+          "The determinant alone",
+          "The SVD (after centring the data)",
+          "Cramer&#39;s rule",
+          "The inverse matrix only"
         ],
         "correct": 1,
-        "explanation": "<p>محاور السحابة هي المتجهات الفردية، وأطوالها القيم الفردية.</p>\n"
+        "explanation": "<p>The axes of the cloud are the singular vectors, and their lengths are the singular values.</p>\n"
       },
       {
         "kind": "choice",
-        "question": "ما ترتيب محاور PCA؟",
+        "question": "In what order are the PCA axes arranged?",
         "answers": [
-          "تنازليًا حسب التباين (القيمة الفردية)",
-          "تصاعديًا",
-          "حسب المحور x ثم y",
-          "عشوائيًا"
+          "Descending by variance (singular value)",
+          "Ascending",
+          "By the x axis, then y",
+          "Randomly"
         ],
         "correct": 0,
-        "explanation": "<p>المحور الأول أكبر تباين، ثم الثاني.</p>\n"
+        "explanation": "<p>The first axis has the largest variance, then the second.</p>\n"
       },
       {
         "kind": "choice",
-        "question": "إذا كانت النقاط على خط مستقيم، فما <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"2.28ex\" height=\"1.314ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -431 1007.6 581\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"32\" xlink:href=\"#MJX-TEX-N-32\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>2</mn></msub></math></mjx-assistive-mml></mjx-container></span>؟",
+        "question": "If the points lie on a straight line, what is <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"2.28ex\" height=\"1.314ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -431 1007.6 581\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"32\" xlink:href=\"#MJX-TEX-N-32\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>2</mn></msub></math></mjx-assistive-mml></mjx-container></span>?",
         "answers": [
           "1",
-          "تساوي <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"2.28ex\" height=\"1.314ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -431 1007.6 581\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"31\" xlink:href=\"#MJX-TEX-N-31\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container></span>",
-          "صفر",
-          "لا يمكن تحديدها"
+          "Equal to <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"2.28ex\" height=\"1.314ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -431 1007.6 581\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"31\" xlink:href=\"#MJX-TEX-N-31\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>1</mn></msub></math></mjx-assistive-mml></mjx-container></span>",
+          "Zero",
+          "It cannot be determined"
         ],
         "correct": 2,
-        "explanation": "<p>لا انتشار في الاتجاه العمودي على الخط.</p>\n"
+        "explanation": "<p>There is no spread perpendicular to the line.</p>\n"
       },
       {
         "kind": "choice",
-        "question": "الإسقاط على المحور الأول يعني؟",
+        "question": "What does projecting onto the first axis mean?",
         "answers": [
-          "أفضل تقريب للبيانات ببُعد واحد",
-          "فقدان كل المعلومة",
-          "تدوير البيانات بلا فائدة",
-          "مضاعفة الأبعاد"
+          "The best one-dimensional approximation of the data",
+          "Losing all information",
+          "Rotating the data for no reason",
+          "Doubling the dimensions"
         ],
         "correct": 0,
-        "explanation": "<p>نحتفظ بأهم اتجاه ونسقط الباقي.</p>\n"
+        "explanation": "<p>We keep the most important direction and drop the rest.</p>\n"
       },
       {
         "kind": "choice",
-        "question": "<span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"6.194ex\" height=\"1.314ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -431 2737.6 581\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"31\" xlink:href=\"#MJX-TEX-N-31\"></use></g></g><g data-mml-node=\"mo\" transform=\"translate(1229.8,0)\"><use data-c=\"22C5\" xlink:href=\"#MJX-TEX-N-22C5\"></use></g><g data-mml-node=\"msub\" transform=\"translate(1730,0)\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"32\" xlink:href=\"#MJX-TEX-N-32\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>1</mn></msub><mo>⋅</mo><msub><mi>σ</mi><mn>2</mn></msub></math></mjx-assistive-mml></mjx-container></span> تساوي؟",
+        "question": "What is <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"6.194ex\" height=\"1.314ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -431 2737.6 581\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"31\" xlink:href=\"#MJX-TEX-N-31\"></use></g></g><g data-mml-node=\"mo\" transform=\"translate(1229.8,0)\"><use data-c=\"22C5\" xlink:href=\"#MJX-TEX-N-22C5\"></use></g><g data-mml-node=\"msub\" transform=\"translate(1730,0)\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"32\" xlink:href=\"#MJX-TEX-N-32\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>1</mn></msub><mo>⋅</mo><msub><mi>σ</mi><mn>2</mn></msub></math></mjx-assistive-mml></mjx-container></span>?",
         "answers": [
-          "<span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.564ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"5.155ex\" height=\"2.26ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -749.5 2278.3 999\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mo\" transform=\"translate(0 -0.5)\"><use data-c=\"7C\" xlink:href=\"#MJX-TEX-N-7C\"></use></g><g data-mml-node=\"mo\" transform=\"translate(444.7,0)\"><use data-c=\"64\" xlink:href=\"#MJX-TEX-N-64\"></use><use data-c=\"65\" xlink:href=\"#MJX-TEX-N-65\" transform=\"translate(556,0)\"></use><use data-c=\"74\" xlink:href=\"#MJX-TEX-N-74\" transform=\"translate(1000,0)\"></use></g><g data-mml-node=\"mo\" transform=\"translate(2000.3,0) translate(0 -0.5)\"><use data-c=\"7C\" xlink:href=\"#MJX-TEX-N-7C\"></use></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo data-mjx-texclass=\"ORD\" stretchy=\"false\">|</mo><mo data-mjx-texclass=\"OP\" movablelimits=\"true\">det</mo><mo data-mjx-texclass=\"ORD\" stretchy=\"false\">|</mo></math></mjx-assistive-mml></mjx-container></span> المصفوفة",
-          "دائمًا 1",
-          "عدد النقاط",
+          "The <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.564ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"5.155ex\" height=\"2.26ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -749.5 2278.3 999\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mo\" transform=\"translate(0 -0.5)\"><use data-c=\"7C\" xlink:href=\"#MJX-TEX-N-7C\"></use></g><g data-mml-node=\"mo\" transform=\"translate(444.7,0)\"><use data-c=\"64\" xlink:href=\"#MJX-TEX-N-64\"></use><use data-c=\"65\" xlink:href=\"#MJX-TEX-N-65\" transform=\"translate(556,0)\"></use><use data-c=\"74\" xlink:href=\"#MJX-TEX-N-74\" transform=\"translate(1000,0)\"></use></g><g data-mml-node=\"mo\" transform=\"translate(2000.3,0) translate(0 -0.5)\"><use data-c=\"7C\" xlink:href=\"#MJX-TEX-N-7C\"></use></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo data-mjx-texclass=\"ORD\" stretchy=\"false\">|</mo><mo data-mjx-texclass=\"OP\" movablelimits=\"true\">det</mo><mo data-mjx-texclass=\"ORD\" stretchy=\"false\">|</mo></math></mjx-assistive-mml></mjx-container></span> of the matrix",
+          "Always 1",
+          "The number of points",
           "<span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"7.325ex\" height=\"1.658ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -583 3237.6 733\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"31\" xlink:href=\"#MJX-TEX-N-31\"></use></g></g><g data-mml-node=\"mo\" transform=\"translate(1229.8,0)\"><use data-c=\"2B\" xlink:href=\"#MJX-TEX-N-2B\"></use></g><g data-mml-node=\"msub\" transform=\"translate(2230,0)\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"32\" xlink:href=\"#MJX-TEX-N-32\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>1</mn></msub><mo>+</mo><msub><mi>σ</mi><mn>2</mn></msub></math></mjx-assistive-mml></mjx-container></span>"
         ],
         "correct": 0,
-        "explanation": "<p>حاصل الضرب هو مساحة القطع الناقص (بالتساوي مع المحدد).</p>\n"
+        "explanation": "<p>The product is <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.564ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"5.155ex\" height=\"2.26ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -749.5 2278.3 999\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mo\" transform=\"translate(0 -0.5)\"><use data-c=\"7C\" xlink:href=\"#MJX-TEX-N-7C\"></use></g><g data-mml-node=\"mo\" transform=\"translate(444.7,0)\"><use data-c=\"64\" xlink:href=\"#MJX-TEX-N-64\"></use><use data-c=\"65\" xlink:href=\"#MJX-TEX-N-65\" transform=\"translate(556,0)\"></use><use data-c=\"74\" xlink:href=\"#MJX-TEX-N-74\" transform=\"translate(1000,0)\"></use></g><g data-mml-node=\"mo\" transform=\"translate(2000.3,0) translate(0 -0.5)\"><use data-c=\"7C\" xlink:href=\"#MJX-TEX-N-7C\"></use></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mo data-mjx-texclass=\"ORD\" stretchy=\"false\">|</mo><mo data-mjx-texclass=\"OP\" movablelimits=\"true\">det</mo><mo data-mjx-texclass=\"ORD\" stretchy=\"false\">|</mo></math></mjx-assistive-mml></mjx-container></span>: the area of the ellipse is <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.025ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"1.29ex\" height=\"1ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -431 570 442\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"mi\"><use data-c=\"1D70B\" xlink:href=\"#MJX-TEX-I-1D70B\"></use></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mi>π</mi></math></mjx-assistive-mml></mjx-container></span> times it.</p>\n"
       },
       {
         "kind": "choice",
-        "question": "عندما تكون <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"7.576ex\" height=\"1.658ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -583 3348.7 733\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"31\" xlink:href=\"#MJX-TEX-N-31\"></use></g></g><g data-mml-node=\"mo\" transform=\"translate(1285.3,0)\"><use data-c=\"3D\" xlink:href=\"#MJX-TEX-N-3D\"></use></g><g data-mml-node=\"msub\" transform=\"translate(2341.1,0)\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"32\" xlink:href=\"#MJX-TEX-N-32\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>σ</mi><mn>2</mn></msub></math></mjx-assistive-mml></mjx-container></span>، فما شكل السحابة؟",
+        "question": "When <span class=\"math-inline\"><mjx-container class=\"MathJax\" jax=\"SVG\" style=\"position: relative;\"><svg style=\"vertical-align: -0.339ex;\" xmlns=\"http://www.w3.org/2000/svg\" width=\"7.576ex\" height=\"1.658ex\" role=\"img\" focusable=\"false\" viewBox=\"0 -583 3348.7 733\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" aria-hidden=\"true\"><g stroke=\"currentColor\" fill=\"currentColor\" stroke-width=\"0\" transform=\"scale(1,-1)\"><g data-mml-node=\"math\"><g data-mml-node=\"msub\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"31\" xlink:href=\"#MJX-TEX-N-31\"></use></g></g><g data-mml-node=\"mo\" transform=\"translate(1285.3,0)\"><use data-c=\"3D\" xlink:href=\"#MJX-TEX-N-3D\"></use></g><g data-mml-node=\"msub\" transform=\"translate(2341.1,0)\"><g data-mml-node=\"mi\"><use data-c=\"1D70E\" xlink:href=\"#MJX-TEX-I-1D70E\"></use></g><g data-mml-node=\"mn\" transform=\"translate(604,-150) scale(0.707)\"><use data-c=\"32\" xlink:href=\"#MJX-TEX-N-32\"></use></g></g></g></g></svg><mjx-assistive-mml unselectable=\"on\" display=\"inline\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><msub><mi>σ</mi><mn>1</mn></msub><mo>=</mo><msub><mi>σ</mi><mn>2</mn></msub></math></mjx-assistive-mml></mjx-container></span>, what shape is the cloud?",
         "answers": [
-          "دائرة (تباين متساوٍ في كل الاتجاهات)",
-          "خط",
-          "نقطة",
-          "قطع ناقص طويل"
+          "A circle (equal variance in every direction)",
+          "A line",
+          "A point",
+          "A long ellipse"
         ],
         "correct": 0,
-        "explanation": "<p>محوران متساويان: لا اتجاه مفضل.</p>\n"
+        "explanation": "<p>Two equal axes: no preferred direction.</p>\n"
       }
     ]
   },
-  "mathFontCache": "<svg id=\"MJX-SVG-global-cache\" style=\"display: none\"><defs><path id=\"MJX-TEX-I-1D70E\" d=\"M184 -11Q116 -11 74 34T31 147Q31 247 104 333T274 430Q275 431 414 431H552Q553 430 555 429T559 427T562 425T565 422T567 420T569 416T570 412T571 407T572 401Q572 357 507 357Q500 357 490 357T476 358H416L421 348Q439 310 439 263Q439 153 359 71T184 -11ZM361 278Q361 358 276 358Q152 358 115 184Q114 180 114 178Q106 141 106 117Q106 67 131 47T188 26Q242 26 287 73Q316 103 334 153T356 233T361 278Z\"></path><path id=\"MJX-TEX-N-31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path id=\"MJX-TEX-N-2265\" d=\"M83 616Q83 624 89 630T99 636Q107 636 253 568T543 431T687 361Q694 356 694 346T687 331Q685 329 395 192L107 56H101Q83 58 83 76Q83 77 83 79Q82 86 98 95Q117 105 248 167Q326 204 378 228L626 346L360 472Q291 505 200 548Q112 589 98 597T83 616ZM84 -118Q84 -108 99 -98H678Q694 -104 694 -118Q694 -130 679 -138H98Q84 -131 84 -118Z\"></path><path id=\"MJX-TEX-N-32\" d=\"M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z\"></path><path id=\"MJX-TEX-N-7C\" d=\"M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z\"></path><path id=\"MJX-TEX-N-64\" d=\"M376 495Q376 511 376 535T377 568Q377 613 367 624T316 637H298V660Q298 683 300 683L310 684Q320 685 339 686T376 688Q393 689 413 690T443 693T454 694H457V390Q457 84 458 81Q461 61 472 55T517 46H535V0Q533 0 459 -5T380 -11H373V44L365 37Q307 -11 235 -11Q158 -11 96 50T34 215Q34 315 97 378T244 442Q319 442 376 393V495ZM373 342Q328 405 260 405Q211 405 173 369Q146 341 139 305T131 211Q131 155 138 120T173 59Q203 26 251 26Q322 26 373 103V342Z\"></path><path id=\"MJX-TEX-N-65\" d=\"M28 218Q28 273 48 318T98 391T163 433T229 448Q282 448 320 430T378 380T406 316T415 245Q415 238 408 231H126V216Q126 68 226 36Q246 30 270 30Q312 30 342 62Q359 79 369 104L379 128Q382 131 395 131H398Q415 131 415 121Q415 117 412 108Q393 53 349 21T250 -11Q155 -11 92 58T28 218ZM333 275Q322 403 238 411H236Q228 411 220 410T195 402T166 381T143 340T127 274V267H333V275Z\"></path><path id=\"MJX-TEX-N-74\" d=\"M27 422Q80 426 109 478T141 600V615H181V431H316V385H181V241Q182 116 182 100T189 68Q203 29 238 29Q282 29 292 100Q293 108 293 146V181H333V146V134Q333 57 291 17Q264 -10 221 -10Q187 -10 162 2T124 33T105 68T98 100Q97 107 97 248V385H18V422H27Z\"></path><path id=\"MJX-TEX-N-22C5\" d=\"M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z\"></path><path id=\"MJX-TEX-N-2B\" d=\"M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z\"></path><path id=\"MJX-TEX-N-3D\" d=\"M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z\"></path></defs></svg>"
+  "mathFontCache": "<svg id=\"MJX-SVG-global-cache\" style=\"display: none\"><defs><path id=\"MJX-TEX-I-1D70E\" d=\"M184 -11Q116 -11 74 34T31 147Q31 247 104 333T274 430Q275 431 414 431H552Q553 430 555 429T559 427T562 425T565 422T567 420T569 416T570 412T571 407T572 401Q572 357 507 357Q500 357 490 357T476 358H416L421 348Q439 310 439 263Q439 153 359 71T184 -11ZM361 278Q361 358 276 358Q152 358 115 184Q114 180 114 178Q106 141 106 117Q106 67 131 47T188 26Q242 26 287 73Q316 103 334 153T356 233T361 278Z\"></path><path id=\"MJX-TEX-N-31\" d=\"M213 578L200 573Q186 568 160 563T102 556H83V602H102Q149 604 189 617T245 641T273 663Q275 666 285 666Q294 666 302 660V361L303 61Q310 54 315 52T339 48T401 46H427V0H416Q395 3 257 3Q121 3 100 0H88V46H114Q136 46 152 46T177 47T193 50T201 52T207 57T213 61V578Z\"></path><path id=\"MJX-TEX-N-2265\" d=\"M83 616Q83 624 89 630T99 636Q107 636 253 568T543 431T687 361Q694 356 694 346T687 331Q685 329 395 192L107 56H101Q83 58 83 76Q83 77 83 79Q82 86 98 95Q117 105 248 167Q326 204 378 228L626 346L360 472Q291 505 200 548Q112 589 98 597T83 616ZM84 -118Q84 -108 99 -98H678Q694 -104 694 -118Q694 -130 679 -138H98Q84 -131 84 -118Z\"></path><path id=\"MJX-TEX-N-32\" d=\"M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z\"></path><path id=\"MJX-TEX-N-7C\" d=\"M139 -249H137Q125 -249 119 -235V251L120 737Q130 750 139 750Q152 750 159 735V-235Q151 -249 141 -249H139Z\"></path><path id=\"MJX-TEX-N-64\" d=\"M376 495Q376 511 376 535T377 568Q377 613 367 624T316 637H298V660Q298 683 300 683L310 684Q320 685 339 686T376 688Q393 689 413 690T443 693T454 694H457V390Q457 84 458 81Q461 61 472 55T517 46H535V0Q533 0 459 -5T380 -11H373V44L365 37Q307 -11 235 -11Q158 -11 96 50T34 215Q34 315 97 378T244 442Q319 442 376 393V495ZM373 342Q328 405 260 405Q211 405 173 369Q146 341 139 305T131 211Q131 155 138 120T173 59Q203 26 251 26Q322 26 373 103V342Z\"></path><path id=\"MJX-TEX-N-65\" d=\"M28 218Q28 273 48 318T98 391T163 433T229 448Q282 448 320 430T378 380T406 316T415 245Q415 238 408 231H126V216Q126 68 226 36Q246 30 270 30Q312 30 342 62Q359 79 369 104L379 128Q382 131 395 131H398Q415 131 415 121Q415 117 412 108Q393 53 349 21T250 -11Q155 -11 92 58T28 218ZM333 275Q322 403 238 411H236Q228 411 220 410T195 402T166 381T143 340T127 274V267H333V275Z\"></path><path id=\"MJX-TEX-N-74\" d=\"M27 422Q80 426 109 478T141 600V615H181V431H316V385H181V241Q182 116 182 100T189 68Q203 29 238 29Q282 29 292 100Q293 108 293 146V181H333V146V134Q333 57 291 17Q264 -10 221 -10Q187 -10 162 2T124 33T105 68T98 100Q97 107 97 248V385H18V422H27Z\"></path><path id=\"MJX-TEX-I-1D70B\" d=\"M132 -11Q98 -11 98 22V33L111 61Q186 219 220 334L228 358H196Q158 358 142 355T103 336Q92 329 81 318T62 297T53 285Q51 284 38 284Q19 284 19 294Q19 300 38 329T93 391T164 429Q171 431 389 431Q549 431 553 430Q573 423 573 402Q573 371 541 360Q535 358 472 358H408L405 341Q393 269 393 222Q393 170 402 129T421 65T431 37Q431 20 417 5T381 -10Q370 -10 363 -7T347 17T331 77Q330 86 330 121Q330 170 339 226T357 318T367 358H269L268 354Q268 351 249 275T206 114T175 17Q164 -11 132 -11Z\"></path><path id=\"MJX-TEX-N-22C5\" d=\"M78 250Q78 274 95 292T138 310Q162 310 180 294T199 251Q199 226 182 208T139 190T96 207T78 250Z\"></path><path id=\"MJX-TEX-N-2B\" d=\"M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z\"></path><path id=\"MJX-TEX-N-3D\" d=\"M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z\"></path></defs></svg>"
 };
 
 export default chapter;

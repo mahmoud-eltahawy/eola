@@ -21,7 +21,7 @@ const axis = (angle: number, length: number): readonly Pt[] => [
 
 /** A data cloud has a natural set of axes: the directions of most and least spread. */
 export default defineScene({
-  id: 'ch15/data', title: 'البيانات كسحابة · A cloud of data', duration: 10, camera: '2d',
+  id: 'ch15/data', title: 'A cloud of data', duration: 10, camera: '2d',
   draw(g, { t }) {
     const shown = Math.floor(Math.min(1, t / 3) * N);
     const dots: Pt[] = [];

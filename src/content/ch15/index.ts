@@ -11,5 +11,5 @@ const SCENES: Readonly<Record<string, Scene>> = { data, pcaplay };
 
 /** The chapter chunk's entry point: bind the compiled markdown to its scenes. */
 export default function chapter(): Result<Chapter, string> {
-  return bindChapter(compiled, 'الفصل الخامس عشر', SCENES);
+  return bindChapter(compiled, 'Chapter 15', SCENES);
 }
