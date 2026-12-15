@@ -1,86 +1,107 @@
-# Perfection Roadmap — Linear Algebra, Built Up
+# UI rework plan (English-only product)
 
-Goal: take the site from "working series" to a polished, serious, long-lived learning product.
-Principle: **correctness and comprehension first, then reliability, then performance, then cosmetics.**
-No item ships without its gate passing. Items are sequenced by dependency, not by ease.
+Status: active. This replaces the earlier phase roadmap.
+Scope: English-only, no i18n layer. Every fix must hold at 360×640 portrait, 640×360
+landscape, 390×844, 768×1024 and 1280×800.
 
----
+## Principles
 
-## Definition of "perfect" ( DONE )
----
-
-## Phase 0 — Baseline and safety net ( DONE )
-
-## Phase 1 — Code architecture hardening ( DONE )
-
-## Phase 2 — UX perfection ( DONE )
-
-1. **Orientation**: TopBar gains per-chapter completion (✓ when all checkpoints passed), overall progress %, prev/next chapter buttons, and a chapters overview page (objectives + scene thumbnails per chapter). Resume-where-you-left-off on reload (Phase 1.5).
-2. **Checkpoint UX**: after 2 failed attempts show a targeted hint (authored per checkpoint — extends the grammar with an optional hint paragraph); a “Review this section” escape that opens the section text without weakening the gate; attempts are never punished beyond the replay loop.
-3. **Keyboard & focus**: full keyboard completion (already mostly buttons/sliders — audit tab order), visible focus rings, focus moves to the checkpoint card on reveal and back sensibly on pass, QuizModal focus trap + Esc + return-focus.
-4. **Screen readers**: `role="img"` + `aria-label` on the canvas with a per-scene text description (authored in `lesson.md` as alt text, compiled alongside); `aria-live` announcements for checkpoint reveal/pass/fail; slider outputs labelled; MathJax SVG already carries alttext.
-5. **Motion & contrast**: reduced-motion pass over *all* motion (not just the bounce: progress bar, panel transitions, chapter transitions); contrast audit of muted text on panel backgrounds; success never conveyed by color alone (✓ text already — keep).
-6. **Mobile**: layout pass at 360 px (figure height, checkpoint card placement vs. sticky figure, slider touch targets ≥ 44 px, safe-area insets), landscape behaviour, small-height handling for the overlay.
-7. **Typography**: self-hosted Arabic webfont (subset, e.g. Noto Kufi Arabic or IBM Plex Sans Arabic) with `font-display: swap` and metric-matched fallbacks; fluid type scale; serif display face for epigraphs if quotes return.
-
-Exit gate: axe clean, keyboard-only completion of one full chapter, Lighthouse a11y ≥ 95, mobile e2e green.
-
-## Phase 3 — Content perfection (the heart of it)
-
-Per chapter, in order 01→16, with a sign-off checklist per chapter:
-
-1. **Curriculum audit**: for each chapter, compare against Axler's *Linear Algebra Done Right* for rigor (definitions before computation, counterexamples) and *Discovering Linear Algebra* for intuition and examples. Treat the sequence as a web course, not as a video series. Apply deltas as original English prose — never copied text.
-2. **Accuracy verification**: recompute every equation, checkpoint answer, and quiz key (scripted where numeric). Fix any wrong constants (the class of bug found in the fast-written chapters).
-3. **Terminology alignment**: audit `TERMS` against Axler's *Linear Algebra Done Right* (primary) and *Discovering Linear Algebra*; one canonical term per concept, synonyms recorded in the glossary, never invent vocabulary silently. The product is English-only: no second language, no locale layer.
-4. **Pedagogy uniform pass**: objectives → bridge first-line → imagination hook → prediction prompt → worked example → checkpoint (fresh numbers, application level) → closing concept map. Common-misconceptions box per chapter (Axler's counterexample habit: offset line, shear with det 1, 3 vectors in the plane…).
-5. **Checkpoint/quiz quality**: each checkpoint tests the section's *one* idea (not recall of the worked example); explanations justify why wrong options fail; quizzes span recall → apply → justify → counterexample; correct-answer positions stay shuffled.
-6. **Interaction craft**: short replayable motion where motion explains the idea, manipulable figures where manipulation explains it, no label clutter, English-only labels, math symbols only where they belong, colour semantics consistent across chapters, camera framing checked at desktop and mobile in the visual suite.
-7. **Quotes decision gate (resolved)**: no quotes. The unused epigraph machinery (parser field, types, Lesson rendering, CSS) was deleted; nothing is left dormant.
-8. **Hands-on coverage**: where a concept is *done* by manipulating (systems, eigen hunt, SVD explorer), ensure a slider scene exists; where exploration is passive, add prediction prompts so the learner commits before the morph resolves.
-
-Exit gate per chapter: content checklist signed, numbers verified, visual baselines updated, checkpoint loop exercised end-to-end in the browser.
-
-## Phase 4 — Platform and reach ( DONE )
-
-1. **Sharing/SEO**: meta description, Open Graph tags + generated OG image, favicon set, `theme-color`, canonical URLs. Evaluate pretty paths (`/ch04`) with SPA fallback vs. keeping `?chapter=` (only if SEO matters — decide with data, not fashion).
-2. **PWA**: manifest, service worker caching app shell + chapter chunks + fonts (offline reading), installability criteria met.
-3. **Performance budgets in CI**: main/chapter gzip budgets, font payload budget, build-time budget for the content compiler.
-4. **Release engineering**: semantic versioning + CHANGELOG, preview deployments per PR, rollback procedure.
-5. **Feedback channel**: in-app “Report an error” link (mailto/GitHub issue template) on every chapter footer — errors in content are inevitable; make reporting one tap.
-
-Exit gate: Lighthouse ≥ 95 across categories on a mid phone over 4G throttling; offline reload of a visited chapter works.
-
-Status: SEO metadata, icons, manifest, service worker (offline shell verified in e2e), release docs, CI budgets and the feedback link are in place. Lighthouse (median of 3 runs, Playwright Chromium) scores 96 performance / 100 accessibility / 96 best practices / 100 SEO, and the keyboard-only e2e passes. Canonical and absolute OG URLs wait for the public deployment URL.
-
-## Phase 5 — Continuous perfection loop
-
-1. **Quarterly content audit**: re-run accuracy + fidelity checklists; rotate one chapter per month through the full Phase-3 treatment (they will not all stay at day-one quality otherwise).
-2. **Learning analytics (local-first)**: checkpoint attempt counts and quiz scores stay on-device; an opt-in, privacy-respecting aggregate could later show which sections trip learners — content fixes driven by evidence.
-3. **Regression suite growth**: every bug found in production becomes a test (the stale-lock bug and the IO-guard bug are the first entries).
-4. **Dependency hygiene**: pinned versions, quarterly `bun update` with full check + visual sweep, deprecation watch (three.js, marked, mathjax-full).
+- Gate *understanding*, not reading: the reader may always scroll and review; only moving
+  past an unpassed checkpoint is blocked (`canActivateSection` already enforces this).
+- Manipulate first, animate second. Short, replayable motion; no video pacing.
+- Text drawn on the canvas must be legible at the smallest viewport, not just on desktop.
+- Math must never clip, overlap or overflow its answer button.
+- Fix the layout model, not individual screenshots.
 
 ---
 
-## Sequencing and dependencies
+## Step 1 — Code audit (do this first)
 
-```
-Phase 0 (baseline) ──► Phase 1 (architecture) ──► Phase 2 (UX)
-        │                      │
-        └──► Phase 3 (content, chapter by chapter, can overlap 1–2) ──► Phase 4 (platform) ──► Phase 5 (loop)
-```
+Search the codebase for issues and bugs before trusting the reported list. Record each
+finding with file, line and a reproduction or a geometric argument.
 
-- Phase 0 gates everything: without CI/e2e/visual baselines, later polish is unverifiable.
-- Phase 1.2 (Figure reducer) before 1.5 (persistence) and before any new checkpoint UX in Phase 2.
-- Phase 3 quotes decision (gate 3.7) can run in parallel with everything — it's research, not code.
-- Phase 4 SEO/PWA last: they amplify whatever quality exists; polishing reach before content would market flaws.
+### Confirmed in the initial audit
 
-## Risks and honest trade-offs
+- [ ] **F1 · Canvas labels are fixed in world units.** `src/engine/draw/label.ts` places
+      `addLabel` sprites at `[2, 0.5]` world units (167 call sites, default texture font 64).
+      The world-to-pixel scale depends on the canvas height, so on a 40dvh canvas the same
+      label is roughly 8 px tall while on a desktop figure it is ~25 px.
+- [ ] **F2 · The gate locks scrolling.** `figureMachine.ts` treats a pending checkpoint as
+      `lock`, and `Figure.tsx` calls `lockScroll`, which traps the page in the rubber band
+      while the checkpoint, feedback or review card is pending.
+- [ ] **F3 · The figure has a fixed height and an overlaid controls panel.**
+      `Figure.tsx` uses `h-[40dvh]` (and `calc(100dvh - 76px)` on md) with absolute controls
+      at the bottom; nothing reserves space for the controls on short screens.
+- [ ] **F4 · Answer math has no width or overflow constraints.** `QuizModal.tsx` renders
+      answer HTML in `<span class="rich flex-1 …">`; `.math-inline` is `inline-block` with no
+      `max-width`, and `.rich` never constrains `mjx-container`. Wide or tall matrices can
+      overflow or be clipped.
+- [ ] **F5 · Answer buttons are one flex row with `items-center`.** A tall matrix, the
+      answer key and the state icon share a row, so tall math is misaligned and squeezed.
+- [ ] **F6 · TopBar is dense at 360 px.** Brand, 16 episode pills, previous/next, progress
+      and reset all compete for one row; it wraps to several rows and eats viewport height
+      (the figure offset is measured, so it does not overlap, but it does shrink the stage).
+- [ ] **F7 · `addMatrixLabel` has the same viewport problem.** Its cell size, row height and
+      font are fixed (`cellW 96`, `rowH 72`, `fontSize 46`) and only the row height is exposed.
 
-- **Scope**: this is weeks of work, not days. The phase gates exist so each phase is shippable alone.
-- **Persistence + hard gate**: resuming mid-section must restore the exact gate state (animation finished? checkpoint revealed?) — the reducer (1.2) makes this definable; ad-hoc state would not survive it.
-- **Visual baselines churn**: scene polish (Phase 3.6) invalidates screenshots; accept baseline updates only alongside reviewed diffs.
-- **Quote research cost**: verified classical quotes are the slowest item per line of output. The gate (3.7) exists so the series is never blocked on it.
+### Still to sweep
 
-## Definition of done (whole program)
+- [ ] Every chapter page at all five viewports: figure, checkpoint, feedback, review.
+- [ ] Quiz modal at 360 px and landscape, including matrix answers.
+- [ ] Overview page and TopBar at 360 px.
+- [ ] Controls overlay on slider-heavy chapters (ch03, ch07, ch12, ch15).
+- [ ] Focus order, live-region noise and keyboard traps after any lock change.
+- [ ] Dead code left by earlier phases (unused CSS tokens, scroll-lock helpers, stale comments).
+- [ ] Any further issues reported by the user.
 
-The site is "perfect" when: a new learner can finish all 16 chapters on a mid-range phone, offline after first visit, entirely by keyboard if they wish, never meeting a clipped scene, a wrong number, an unexplained jump, or an unverifiable claim — and every one of those properties is enforced by an automated gate, not by memory.
+Run `bun run a11y` and `bun run lighthouse` on the current build as the audit baseline.
+
+---
+
+## Step 2 — Figure viewport and scroll behaviour
+
+- [ ] Derive the figure height from the available space, not a bare `40dvh`:
+      `min(40dvh, 100dvh - var(--topbar-h) - safe-area - text minimum)` with a sensible
+      min/max, and `min-h-0` on the flex/grid chain so nothing overflows silently.
+- [ ] Reserve space for the controls instead of overlaying the canvas on short screens;
+      collapse the controls into a disclosure when they would cover too much.
+- [ ] Stop locking the page while a checkpoint, feedback card or review sheet is pending.
+      Keep the lock only while an animation is actually playing, or remove it entirely and
+      rely on the section-activation gate. Delete the rubber-band code if it becomes unused.
+- [ ] Keep the checkpoint card reachable while scrolling; do not auto-scroll it under the
+      sticky figure.
+- [ ] Update `figureMachine` lock semantics and its tests, plus the e2e expectations.
+
+## Step 3 — Canvas label legibility
+
+- [ ] Compute the label sprite scale from `G.size` and the camera half-extents
+      (`viewHalfExtents`) instead of a fixed `[2, 0.5]` world size.
+- [ ] Target a minimum on-screen text height (≈14–16 px) and clamp the resulting label width
+      to the visible world box.
+- [ ] Tighten the offscreen texture bounds to the measured text and include the size in the
+      texture cache key.
+- [ ] Apply the same treatment to `addMatrixLabel`.
+- [ ] Refresh the visual baselines and compare desktop vs. mobile frames.
+
+## Step 4 — Math in answers
+
+- [ ] Constrain `.math-inline` / `mjx-container` inside `.rich`: `max-width: 100%`,
+      horizontal overflow only when unavoidable, no clipping by the button.
+- [ ] Restructure the answer button as a grid: key, answer content (`min-w-0`), state icon.
+      Matrix answers get a full-width row and `items-start` alignment.
+- [ ] Apply the same fix to checkpoint feedback and review-sheet answers.
+- [ ] Test with the matrix-heavy answers from ch03/ch04 at 360 px and desktop.
+
+## Step 5 — Audit sweep and polish
+
+- [ ] TopBar density at 360 px (brand, episodes, prev/next, progress, reset).
+- [ ] Controls overlay on slider-heavy chapters.
+- [ ] Quiz modal on short and landscape screens.
+- [ ] Focus rings, live-region noise, checkpoint card under the sticky figure.
+- [ ] Remaining findings from Step 1.
+- [ ] Any further issues the user adds.
+
+## Step 6 — Verification
+
+For each workstream: `bun run check`, `bun run build`, `bun run e2e` (desktop, 360 px,
+landscape), `bun run a11y`, `bun run lighthouse`. Commit each workstream separately.
