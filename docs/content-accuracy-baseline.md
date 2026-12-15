@@ -27,6 +27,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch16 · Solving Systems by Elimination | 3 | 3 | 6 | 18 | 0 |
 | ch17 · Affine Geometry and Homogeneous Coordinates | 4 | 4 | 6 | 33 | 0 |
 | ch18 · Projection and the Camera | 4 | 4 | 6 | 31 | 0 |
+| ch19 · Barycentric Coordinates and Interpolation | 4 | 4 | 6 | 23 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -2036,3 +2037,110 @@ v = \frac{1 - y}{2}\,H`
 - [ ] {{clipSpace}}: The space after the projection matrix, before the divide by $w$.
 - [ ] {{ndc}}: Normalized device coordinates: after the divide, each coordinate lies in $[-1, 1]$.
 - [ ] {{viewport}}: The pixel rectangle of the screen, entered by an affine rescale from NDC.
+
+## ch19 · Barycentric Coordinates and Interpolation
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `bary`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `baryarea`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `interp`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `persp`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: Weights that sum to one · scene ch19/bary
+
+- [ ] line 3: `P = \alpha A + \beta B + \gamma C,
+\qquad
+\alpha + \beta + \gamma = 1.`
+- [ ] line 11: `(1/3, 1/3, 1/3)`
+- [ ] line 12: `(1, 1, 1)`
+- [ ] line 13: `(0, 1/2, 1/2)`
+- [ ] line 14: `(1, 0, 0)`
+- [ ] line 15: `1/3 + 1/3 + 1/3 = 1`
+
+#### Section 2: The weights are area ratios · scene ch19/baryarea
+
+- [ ] line 13: `0`
+- [ ] line 14: `1`
+- [ ] line 15: `1/3`
+- [ ] line 17: `\alpha = 0`
+
+#### Section 3: Interpolating a value · scene ch19/interp
+
+- [ ] line 8: `f_A = 0`
+- [ ] line 8: `f_B = 1`
+- [ ] line 8: `f_C = 3`
+- [ ] line 9: `4/3`
+- [ ] line 10: `2`
+- [ ] line 11: `3`
+- [ ] line 12: `1`
+- [ ] line 13: `1/3`
+- [ ] line 13: `(0 + 1 + 3)/3 = 4/3`
+
+#### Section 4: Perspective-correct interpolation · scene ch19/persp
+
+- [ ] line 3: `1/w`
+- [ ] line 13: `1/w`
+- [ ] line 18: `1/w`
+- [ ] line 22: `1/w`
+
+### Checkpoints
+
+- [ ] Section 1 (Weights that sum to one):
+  Question: What are the barycentric coordinates of the centroid?
+    Answers: ✓ $(1/3, 1/3, 1/3)$ | · $(1, 1, 1)$ | · $(0, 1/2, 1/2)$ | · $(1, 0, 0)$
+    Explanation: The centroid averages the three corners equally, and $1/3 + 1/3 + 1/3 = 1$.
+- [ ] Section 2 (The weights are area ratios):
+  Question: If $P$ lies on the edge $BC$, what is $\alpha$?
+    Answers: ✓ $0$ | · $1$ | · $1/3$ | · It can be negative
+    Explanation: The triangle $PBC$ degenerates to a segment of area zero, so $\alpha = 0$.
+- [ ] Section 3 (Interpolating a value):
+  Question: The corners carry $f_A = 0$, $f_B = 1$, $f_C = 3$. What is the value at the centroid?
+    Answers: ✓ $4/3$ | · $2$ | · $3$ | · $1$
+    Explanation: At the centroid all weights are $1/3$: $(0 + 1 + 3)/3 = 4/3$.
+- [ ] Section 4 (Perspective-correct interpolation):
+  Question: Which quantities are interpolated linearly across a projected triangle before the divide?
+    Answers: ✓ $f/w$ and $1/w$ | · $f$ and $w$ | · Only $f$ | · Only $w$
+    Explanation: The projective map preserves ratios of the homogeneous quantities: interpolate $f/w$ and $1/w$, then divide one by the other.
+
+### Quiz keys
+
+- [ ] Question 1:
+  What do the barycentric weights of a point sum to?
+    Answers: ✓ 1 | · 0 | · The area of the triangle | · It depends on the triangle
+    Explanation: They form an affine combination: the total weight is one.
+- [ ] Question 2:
+  A point has a negative barycentric weight. Where is it?
+    Answers: · Inside the triangle | ✓ Outside the triangle | · On an edge | · At a vertex
+    Explanation: Inside means all three weights are non-negative.
+- [ ] Question 3:
+  Which formula interpolates the corner values $f_A, f_B, f_C$?
+    Answers: ✓ $\alpha f_A + \beta f_B + \gamma f_C$ | · $f_A + f_B + f_C$ | · $\alpha f_A \cdot \beta f_B \cdot \gamma f_C$ | · $(f_A + f_B + f_C)/3$ always
+    Explanation: The weights sum to 1, so the result is the affine interpolation of the three values.
+- [ ] Question 4:
+  Why do we need perspective-correct interpolation?
+    Answers: ✓ Screen-space affine interpolation does not match the 3D affine interpolation on a projected triangle | · Because colours are non-linear | · Because the triangle is always parallel to the screen | · Because barycentric coordinates are negative
+    Explanation: Projection is projective, not affine; interpolating $f/w$ and $1/w$ and dividing restores the correct result.
+- [ ] Question 5:
+  What do we interpolate linearly in screen space before dividing?
+    Answers: ✓ $f/w$ and $1/w$ | · $f$ and $w$ | · Only $f$ | · Only $w$
+    Explanation: The ratio $(f/w)/(1/w)$ is the perspective-correct attribute.
+- [ ] Question 6:
+  If all three vertices have the same depth $w$, perspective-correct interpolation…
+    Answers: ✓ Reduces to ordinary linear interpolation | · Is undefined | · Doubles the value | · Needs a determinant
+    Explanation: Equal depths cancel out of the correction formula.
+
+### Terms
+
+- [ ] {{barycentric}}: Weights $\alpha, \beta, \gamma$ for a point in a triangle: $P = \alpha A + \beta B + \gamma C$ with $\alpha + \beta + \gamma = 1$. Each equals the opposite sub-triangle's area ratio.
+- [ ] {{affineCombination}}: A linear combination whose coefficients sum to 1: it combines points rather than directions.
+- [ ] {{interpolation}}: Assigning a value between known values using weights; for a triangle, $f(P) = \alpha f_A + \beta f_B + \gamma f_C$.
+- [ ] {{projection}}: The map that drops a dimension (orthographic) or divides by depth (perspective).
+- [ ] {{homogeneous}}: Coordinates with one extra entry, so that affine and projective maps become linear.
+- [ ] {{perspectiveDivide}}: Dividing by the last coordinate after a projective map; the step that makes perspective work.
