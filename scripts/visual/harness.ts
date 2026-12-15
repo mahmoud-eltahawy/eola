@@ -117,8 +117,14 @@ function frame(renderer: THREE.WebGLRenderer, scene: Scene, t: number, target: F
   const g: G = {
     scene: scene3,
     size: { width, height },
+    dpr: 1,
     track: (...resources) => {
       for (const r of resources) tracked.push(r);
+    },
+    texture: (_key, make) => {
+      const tex = make();
+      if (tex !== undefined) tracked.push(tex);
+      return tex;
     },
     report: (message) => reports.push(message),
   };

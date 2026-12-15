@@ -10,8 +10,15 @@ export interface Freeable { dispose(): void }
 export interface G {
   readonly scene: THREE.Scene;
   readonly size: { readonly width: number; readonly height: number };
+  /** Device pixel ratio to draw 2D label canvases at. */
+  readonly dpr: number;
   /** Resources registered here are disposed before the next frame. */
   readonly track: (...resources: readonly Freeable[]) => void;
+  /**
+   * Reuse an offscreen label texture across frames, keyed by everything that changes its pixels
+   * (text, style, DPR). The owner of the cache disposes the texture; `make` runs only on a miss.
+   */
+  readonly texture: (key: string, make: () => THREE.CanvasTexture | undefined) => THREE.CanvasTexture | undefined;
   /** Surface a non-fatal problem to the UI (deduplicated). */
   readonly report: (message: string) => void;
 }

@@ -26,7 +26,7 @@ export default defineScene({
       drawPolyline(g, diamond([root, 0], 0.14 * show), COL.v);
       addLabel(g, String(root), [root, -0.6], css(COL.v), { fontSize: 44 });
     }
-    addLabel(g, 'λ² − 5λ + 6', [-6.8, 6.4], css(COL.accent), { fontSize: 40, scale: [2.8, 0.7] });
-    addLabel(g, 'λ', [7.6, -0.5], css(COL.muted), { fontSize: 36 });
+    addLabel(g, 'λ² − 5λ + 6', [-6.6, 6.4], css(COL.accent), { fontSize: 40, scale: [2.8, 0.7] });
+    addLabel(g, 'λ', [6.9, -0.5], css(COL.muted), { fontSize: 36 });
   },
 });

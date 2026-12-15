@@ -13,7 +13,13 @@ export interface LineOpts {
   readonly dashed?: boolean;
   readonly dashSize?: number;
   readonly gapSize?: number;
+  /** Background furniture (axes, grids): exempt from the ±8 scene-bounds check. */
+  readonly background?: boolean;
 }
+
+const markBackground = (o: THREE.Object3D, opts: LineOpts): void => {
+  if (opts.background === true) o.userData['infinite'] = true;
+};
 
 /** Very long constant-pixel-width line through `point` along `direction`. */
 export function drawInfiniteLine(g: G, point: Pt, direction: Pt, color: number, opts: LineOpts = {}): void {
@@ -43,6 +49,7 @@ export function drawInfiniteLine(g: G, point: Pt, direction: Pt, color: number, 
   const line = new Line2(geo, mat);
   if (opts.dashed === true) line.computeLineDistances();
   line.frustumCulled = false;
+  line.userData['infinite'] = true;
   g.scene.add(line);
   g.track(geo, mat);
 }
@@ -67,6 +74,7 @@ export function drawPolyline(g: G, points: readonly Pt[], color: number, opts: L
   const mat = material(color, opts);
   const line = new THREE.Line(geo, mat);
   if (opts.dashed === true) line.computeLineDistances();
+  markBackground(line, opts);
   g.scene.add(line);
   g.track(geo, mat);
 }
@@ -77,6 +85,7 @@ export function drawSegments(g: G, points: readonly Pt[], color: number, opts: L
   const mat = material(color, opts);
   const lines = new THREE.LineSegments(geo, mat);
   if (opts.dashed === true) lines.computeLineDistances();
+  markBackground(lines, opts);
   g.scene.add(lines);
   g.track(geo, mat);
 }

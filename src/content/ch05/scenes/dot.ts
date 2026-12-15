@@ -22,6 +22,6 @@ export default defineScene({
     drawVector3(g, [0, 0], proj, COL.accent, { headLength: 0.2 });
     addLabel(g, 'u', [ux + 0.4, uy + 0.4], css(COL.x));
     addLabel(g, 'v', [vx + 0.4, vy + 0.4], css(COL.y));
-    addLabel(g, `u·v = ${ux}×${vx} + ${uy}×${vy} = ${dot(u, v)}`, [-6.8, 6.4], css(COL.v), { fontSize: 34, scale: [3.4, 0.7] });
+    addLabel(g, `u·v = ${ux}×${vx} + ${uy}×${vy} = ${dot(u, v)}`, [-6.2, 6.4], css(COL.v), { fontSize: 34, scale: [3.4, 0.7] });
   },
 });

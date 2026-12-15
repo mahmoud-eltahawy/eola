@@ -1,9 +1,10 @@
-import { createEffect, createSignal, For, onCleanup, Show } from 'solid-js';
+import { createEffect, createSignal, For, onCleanup, Show, untrack } from 'solid-js';
 import { Portal, type JSX } from '@solidjs/web';
 import type { StageStatus } from '~/engine/clock';
 import { Stage } from '~/engine/stage';
 import type { Scene } from '~/engine/types';
 import type { Checkpoint, Section } from '~/content/types';
+import { effectsOf, initialFigureState, reduce, type FigureEffect, type FigureEvent, type FigureState } from './figureMachine';
 import { setScrollLocked, watchScrollAttempts } from './scrollLock';
 import { setParam, valuesFor } from './state';
 import { answerClass, statusLabel } from './ui';
@@ -47,16 +48,13 @@ interface FigureProps {
   readonly checkpointHost: () => HTMLElement | undefined;
 }
 
-type CheckPhase = 'idle' | 'confirm' | 'task';
-
 /** Sticky figure: Solid owns the markup, the `Stage` (three.js) owns the pixels. */
 export function Figure(props: FigureProps): JSX.Element {
   const [stage, setStage] = createSignal<Stage | undefined>(undefined);
   const [error, setError] = createSignal<string | undefined>(undefined);
   const [status, setStatus] = createSignal<StageStatus>({ phase: 'finished', fraction: 1 });
   const [skipVisible, setSkipVisible] = createSignal(false);
-  const [phase, setPhase] = createSignal<CheckPhase>('idle');
-  const [failedOnce, setFailedOnce] = createSignal(false);
+  const [machine, setMachine] = createSignal<FigureState>(initialFigureState);
   const [nudge, setNudge] = createSignal(false);
   const [passedFlash, setPassedFlash] = createSignal(false);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -64,12 +62,6 @@ export function Figure(props: FigureProps): JSX.Element {
   let canvasEl: HTMLCanvasElement | undefined;
   let teardownStage: (() => void) | undefined;
   let stopAttempts: (() => void) | undefined;
-  // Local mirrors for imperative logic: Solid 2.0 applies signal writes at batch end, so an
-  // event handler must never read a signal back after writing it.
-  let locked = false;
-  let playing = false;
-  let phaseNow: CheckPhase = 'idle';
-  let passedNow = false;
   let springTimer: ReturnType<typeof setTimeout> | undefined;
   let nudgeTimer: ReturnType<typeof setTimeout> | undefined;
   let flashTimer: ReturnType<typeof setTimeout> | undefined;
@@ -119,55 +111,12 @@ export function Figure(props: FigureProps): JSX.Element {
     nudgeTimer = setTimeout(() => { setNudge(false); }, 600);
   };
 
-  /** Apply the lock for the current reasons (animation playing, or a checkpoint in progress). */
-  const applyLock = (want: boolean): void => {
-    if (want === locked) return;
-    locked = want;
-    if (want) {
-      setScrollLocked(true);
-      stopAttempts = watchScrollAttempts({
-        onDrive: (shift) => { if (!reducedMotion) setShift(shift, false); },
-        onRelease: () => {
-          setShift(0, true);
-          if (playing) setSkipVisible(true);
-          else if (phaseNow !== 'idle') nudgePanel();
-        },
-      });
-      return;
-    }
-    stopAttempts?.();
-    stopAttempts = undefined;
-    setShift(0, false);
-    setSkipVisible(false);
-    setScrollLocked(false);
-  };
-
-  const wantLock = (): boolean => playing || (checkpoint() !== undefined && !passedNow && phaseNow !== 'idle');
-  const syncLock = (): void => { applyLock(wantLock()); };
-
-  const setPhaseBoth = (next: CheckPhase): void => {
-    phaseNow = next;
-    setPhase(next);
-  };
-
   /** Hide the lesson text while the question is on screen (so it cannot be answered by copying it). */
   const markHost = (on: boolean): void => {
-    const host = props.checkpointHost();
+    const host = untrack(() => props.checkpointHost());
     if (host === undefined) return;
     if (on) host.setAttribute('data-checkpoint', 'task');
     else host.removeAttribute('data-checkpoint');
-  };
-
-  const endTask = (): void => {
-    setPhaseBoth('idle');
-    markHost(false);
-  };
-
-  /** Animation is over: offer the green confirmation button (never the question straight away). */
-  const offerConfirm = (): void => {
-    if (checkpoint() === undefined || passedNow || phaseNow !== 'idle') return;
-    setPhaseBoth('confirm');
-    requestAnimationFrame(scrollToCheckpoint);
   };
 
   /** Bring the freshly revealed card into view (instant scroll works while the page is locked). */
@@ -179,51 +128,85 @@ export function Figure(props: FigureProps): JSX.Element {
     card.scrollIntoView({ block: 'nearest', behavior: 'instant' });
   };
 
-  const startTask = (): void => {
-    if (phaseNow !== 'confirm') return;
-    setPhaseBoth('task');
-    markHost(true);
+  const lockScroll = (): void => {
+    setScrollLocked(true);
+    stopAttempts?.();
+    stopAttempts = watchScrollAttempts({
+      onDrive: (shift) => { if (!reducedMotion) setShift(shift, false); },
+      onRelease: () => {
+        setShift(0, true);
+        // Read the machine now (never right after a write): the gesture ends long after the dispatch.
+        const s = machine();
+        if (s.playing) setSkipVisible(true);
+        else if (s.phase !== 'idle') nudgePanel();
+      },
+    });
   };
 
-  const pass = (): void => {
-    passedNow = true;
-    endTask();
-    setFailedOnce(false);
+  const unlockScroll = (): void => {
+    stopAttempts?.();
+    stopAttempts = undefined;
+    setShift(0, false);
+    setSkipVisible(false);
+    setScrollLocked(false);
+  };
+
+  const announcePassed = (): void => {
     setPassedFlash(true);
     if (flashTimer !== undefined) clearTimeout(flashTimer);
     flashTimer = setTimeout(() => { setPassedFlash(false); }, 1400);
     props.onCheckpointPassed();
-    syncLock();
     props.onAdvance();
   };
 
-  /** A wrong pick: the question disappears, the text returns, and the animation replays. */
-  const fail = (): void => {
-    setFailedOnce(true);
-    endTask();
-    stage()?.replay();
-    syncLock();
+  const applyEffect = (effect: FigureEffect): void => {
+    switch (effect) {
+      case 'lock': lockScroll(); return;
+      case 'unlock': unlockScroll(); return;
+      case 'hideText': markHost(true); return;
+      case 'showText': markHost(false); return;
+      case 'offerConfirm': requestAnimationFrame(scrollToCheckpoint); return;
+      case 'passed': announcePassed(); return;
+    }
   };
 
-  const choose = (i: number): void => {
-    const cp = checkpoint();
-    if (cp === undefined || passedNow) return;
-    if (i === cp.correct) pass();
-    else fail();
-  };
-
-  const caption = (): string => {
-    if (phase() === 'confirm') return 'شاهدت الحركة: أكّد فهمك للمتابعة';
-    if (phase() === 'task') return 'أجب على السؤال للمتابعة';
-    return statusLabel(status());
+  /**
+   * The only way the machine changes: read the current state once, reduce, write, then apply the
+   * transition's effects. Nothing reads a signal after writing it.
+   */
+  const dispatch = (event: FigureEvent): void => {
+    const prev = machine();
+    const next = reduce(prev, event);
+    if (next === prev) return;
+    setMachine(next);
+    for (const effect of effectsOf(event, prev, next)) applyEffect(effect);
   };
 
   // The Stage pushes its status (every frame while playing): react to the edges right here.
   const onStatus = (next: StageStatus): void => {
-    playing = next.phase === 'playing';
     setStatus(next);
-    if (next.phase === 'finished') offerConfirm();
-    syncLock();
+    dispatch({ type: 'status', phase: next.phase });
+  };
+
+  const choose = (i: number): void => {
+    const cp = checkpoint();
+    const s = machine();
+    if (cp === undefined || s.passed || s.phase !== 'task') return;
+    const correct = i === cp.correct;
+    dispatch({ type: 'pick', correct });
+    if (!correct) stage()?.replay();
+  };
+
+  const replay = (): void => {
+    dispatch({ type: 'replay' });
+    stage()?.replay();
+  };
+
+  const caption = (): string => {
+    const s = machine();
+    if (s.phase === 'confirm') return 'شاهدت الحركة: أكّد فهمك للمتابعة';
+    if (s.phase === 'task') return 'أجب على السؤال للمتابعة';
+    return statusLabel(status());
   };
 
   // Create the stage as soon as both DOM elements exist (ref callbacks, in either order).
@@ -242,17 +225,18 @@ export function Figure(props: FigureProps): JSX.Element {
   createEffect(
     () => [stage(), props.section] as const,
     ([s, section]) => {
-      passedNow = props.checkpointPassed;
-      setFailedOnce(false);
-      setPhaseBoth('idle');
-      markHost(false);
+      const passed = untrack(() => props.checkpointPassed);
+      const hasCheckpoint = untrack(() => checkpoint() !== undefined);
       setSkipVisible(false);
       setPassedFlash(false);
       setNudge(false);
-      if (s !== undefined && section !== undefined) s.setScene(section.scene);
-      // A repeated scene id does not re-emit status: offer the checkpoint for anything not playing.
-      if (!playing) offerConfirm();
-      syncLock();
+      if (s === undefined || section === undefined) {
+        dispatch({ type: 'sceneChanged', hasCheckpoint, passed, animate: false });
+        return;
+      }
+      // Decide before `setScene` pushes its status, so nothing is read back after a write.
+      dispatch({ type: 'sceneChanged', hasCheckpoint, passed, animate: s.willAnimate(section.scene) });
+      s.setScene(section.scene);
     },
   );
 
@@ -281,10 +265,10 @@ export function Figure(props: FigureProps): JSX.Element {
             {caption()}
           </div>
         </Show>
-        <Show when={status().phase === 'finished' && animated() && phase() === 'idle'}>
+        <Show when={status().phase === 'finished' && animated() && machine().phase === 'idle'}>
           <button
             class="absolute end-3 top-3 z-[7] cursor-pointer rounded-full border border-white/12 bg-black/60 px-3 py-1 text-xs text-fg hover:bg-black/80"
-            onClick={() => { stage()?.replay(); }}
+            onClick={() => { replay(); }}
           >
             ↻ أعد العرض
           </button>
@@ -303,23 +287,23 @@ export function Figure(props: FigureProps): JSX.Element {
           </button>
         </Show>
         {/* The checkpoint card lives in the lesson text (Portal): confirm first, then the question. */}
-        <Show when={phase() !== 'idle'}>
+        <Show when={machine().phase !== 'idle'}>
           <Show when={props.checkpointHost()}>
             {(mount) => (
               <Portal mount={mount()}>
                 <div data-checkpoint-slot class={`my-4 rounded-xl border p-4 ${nudge() ? 'border-bad ring-2 ring-bad/60' : 'border-line'} bg-panel/70`}>
-                  <Show when={phase() === 'confirm'}>
+                  <Show when={machine().phase === 'confirm'}>
                     <button
                       class="w-full cursor-pointer rounded-lg bg-ok px-4 py-2.5 text-sm font-semibold text-bg hover:bg-ok/80"
-                      onClick={() => { startTask(); }}
+                      onClick={() => { dispatch({ type: 'confirm' }); }}
                     >
                       فهمت، أظهر السؤال
                     </button>
-                    <Show when={failedOnce() ? checkpoint() : undefined}>
+                    <Show when={machine().failedOnce ? checkpoint() : undefined}>
                       {(cp) => <div class="rich mt-3 text-xs text-muted" innerHTML={cp().explanation} />}
                     </Show>
                   </Show>
-                  <Show when={phase() === 'task' && checkpoint()}>
+                  <Show when={machine().phase === 'task' && checkpoint()}>
                     {(cp) => (
                       <>
                         <div class="mb-2 text-[11px] font-semibold tracking-[.12em] text-accent">تحقّق من فهمك</div>
@@ -348,7 +332,15 @@ export function Figure(props: FigureProps): JSX.Element {
         <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[7] h-1 bg-white/10 [direction:ltr]">
           <div class="h-full bg-accent" style={{ width: `${status().fraction * 100}%` }} />
         </div>
-        <Show when={error()}>{(m) => <div class="absolute inset-0 z-20 flex items-center justify-center bg-bg/90 text-sm text-muted">{m()}</div>}</Show>
+        <Show when={error()}>
+          {(m) => (
+            <div class="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-bg/90 p-5 text-center">
+              <p class="text-sm font-semibold text-fg">تعذّر تشغيل اللوحة التفاعلية</p>
+              <p class="max-w-90 text-xs text-muted">{m()}</p>
+              <p class="text-xs text-muted">يمكنك متابعة الدرس من النص أدناه.</p>
+            </div>
+          )}
+        </Show>
       </div>
       <Show when={props.section}>{(s) => <Controls scene={s().scene} />}</Show>
     </section>

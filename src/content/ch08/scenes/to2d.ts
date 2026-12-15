@@ -17,7 +17,7 @@ export default defineScene({
     if (p > 0) drawVector3(g, [0, 0], [C1[0] * p, C1[1] * p], COL.x, { headLength: 0.25 });
     if (t > 2) drawVector3(g, [0, 0], C2, COL.y, { headLength: 0.25 });
     if (t > 3.5) drawVector3(g, [0, 0], C3, COL.scaled, { headLength: 0.25 });
-    addLabel(g, '3 مدخلات، مخرجان', [-6.6, 6.4], css(COL.muted), { fontSize: 36, scale: [3, 0.7] });
-    if (t > 5) addLabel(g, 'الصورة = مدى الأعمدة', [-6.6, 5.5], css(COL.accent), { fontSize: 34, scale: [3.2, 0.7] });
+    addLabel(g, '3 مدخلات، مخرجان', [-6.4, 6.4], css(COL.muted), { fontSize: 36, scale: [3, 0.7] });
+    if (t > 5) addLabel(g, 'الصورة = مدى الأعمدة', [-6.3, 5.5], css(COL.accent), { fontSize: 34, scale: [3.2, 0.7] });
   },
 });

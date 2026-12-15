@@ -22,6 +22,6 @@ export default defineScene({
     if (collapse > 0) drawInfiniteLine(g, [0, 0], [a, c], COL.muted, { dashed: true, alpha: collapse * 0.9 });
     addLabel(g, `det = ${det(m).toFixed(2)}`, [3.8, 6.4], css(COL.muted), { fontSize: 38, scale: [2.4, 0.6] });
     addLabel(g, 'الهدف', [TARGET[0] + 0.5, TARGET[1] + 0.4], css(COL.v), { fontSize: 38 });
-    if (collapse > 0.9) addLabel(g, 'الهدف خارج المدى: لا حل', [-6, -6.5], css(COL.y), { fontSize: 38, scale: [5, 0.8] });
+    if (collapse > 0.9) addLabel(g, 'الهدف خارج المدى: لا حل', [-5.2, -6.5], css(COL.y), { fontSize: 38, scale: [5, 0.8] });
   },
 });

@@ -10,6 +10,7 @@
     "dev": "bun run content:compile && bunx --bun vite --configLoader native",
     "build": "bun run content:compile && bun run typecheck && bunx --bun vite build --configLoader native",
     "content:compile": "bun run scripts/compile-content.ts",
+    "content:diff": "bun run scripts/content-diff.ts",
     "content:watch": "bun run scripts/compile-content.ts --watch",
     "visual": "bun run scripts/visual.ts",
     "visual:update": "bun run scripts/visual.ts --update",

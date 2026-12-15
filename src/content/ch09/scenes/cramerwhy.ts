@@ -21,6 +21,6 @@ export default defineScene({
     addLabel(g, 'a₁', [A1[0] + 0.4, A1[1] + 0.4], css(COL.x));
     addLabel(g, 'a₂', [A2[0] - 0.5, A2[1] + 0.4], css(COL.y));
     addLabel(g, 'b', [b[0] - 0.2, b[1] + 0.6], css(COL.v));
-    addLabel(g, `x₁ = ${k.toFixed(2)} = مساحة الثاني ÷ الأول`, [-6.5, 6.4], css(COL.v), { fontSize: 32, scale: [4.2, 0.6] });
+    addLabel(g, `x₁ = ${k.toFixed(2)} = مساحة الثاني ÷ الأول`, [-5.8, 6.4], css(COL.v), { fontSize: 32, scale: [4.2, 0.6] });
   },
 });

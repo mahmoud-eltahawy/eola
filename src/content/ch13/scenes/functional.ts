@@ -28,6 +28,6 @@ export default defineScene({
     drawVector3(g, [0, 0], v, COL.v, { headLength: 0.2 });
     drawPolyline(g, [v, proj], COL.muted, { dashed: true, alpha: 0.7 });
     drawVector3(g, [0, 0], W, COL.accent, { headLength: 0.18 });
-    addLabel(g, `T(v) = 2x + y = ${value.toFixed(1)}`, [-6.5, 6.4], css(COL.accent), { fontSize: 38, scale: [3.4, 0.7] });
+    addLabel(g, `T(v) = 2x + y = ${value.toFixed(1)}`, [-6.2, 6.4], css(COL.accent), { fontSize: 38, scale: [3.4, 0.7] });
   },
 });

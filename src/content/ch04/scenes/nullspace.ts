@@ -27,6 +27,6 @@ export default defineScene({
       drawPolyline(g, diamond(img, 0.1), COL.y);
     }
     addLabel(g, `det = ${det(m).toFixed(2)}`, [3.8, 6.4], css(COL.muted), { fontSize: 38, scale: [2.4, 0.6] });
-    if (Math.abs(det(m)) < 0.05) addLabel(g, 'فضاء العدم: خط كامل', [-6, -6.5], css(COL.y), { fontSize: 38, scale: [4.6, 0.8] });
+    if (Math.abs(det(m)) < 0.05) addLabel(g, 'فضاء العدم: خط كامل', [-5.2, -6.5], css(COL.y), { fontSize: 38, scale: [4.6, 0.8] });
   },
 });

@@ -12,7 +12,7 @@ const mapPt = (x: number, y: number, shift: number, bend: number): Pt => [x + sh
 
 /** Fixed test vectors for T(u+v) vs T(u)+T(v). */
 const U = [2, 1] as const;
-const V = [1, 1] as const;
+const V = [1, 0.5] as const;
 
 export default defineScene({
   id: 'ch03/nonlinear', title: 'هل هو خطي؟ · Is it linear?', duration: 10, camera: '2d',
@@ -34,11 +34,11 @@ export default defineScene({
         prevH = curH;
       }
     }
-    drawSegments(g, segments, COL.gridMajorLine, { alpha: 0.9 });
+    drawSegments(g, segments, COL.gridMajorLine, { alpha: 0.9, background: true });
 
     // where the two axes went
-    drawPolyline(g, SAMPLES.map((v) => mapPt(v, 0, s, k)), COL.x, { alpha: 0.75 });
-    drawPolyline(g, SAMPLES.map((v) => mapPt(0, v, s, k)), COL.y, { alpha: 0.75 });
+    drawPolyline(g, SAMPLES.map((v) => mapPt(v, 0, s, k)), COL.x, { alpha: 0.75, background: true });
+    drawPolyline(g, SAMPLES.map((v) => mapPt(0, v, s, k)), COL.y, { alpha: 0.75, background: true });
 
     const square: readonly Pt[] = ([[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]] as const).map(([x, y]) => mapPt(x, y, s, k));
     drawPolyline(g, square, COL.accent);
@@ -55,7 +55,7 @@ export default defineScene({
     drawVector3(g, [0, 0], tuv, COL.accent, { headLength: 0.22 });
     addLabel(g, 'T(u)', [tu[0] + 0.3, tu[1] + 0.4], css(COL.x), { fontSize: 40 });
     addLabel(g, 'T(v)', [tv[0] + 0.3, tv[1] + 0.4], css(COL.y), { fontSize: 40 });
-    addLabel(g, 'T(u)+T(v)', [sum[0] + 0.3, sum[1] - 0.5], css(COL.scaled), { fontSize: 36 });
+    addLabel(g, 'T(u)+T(v)', [Math.min(sum[0] + 0.3, 6.8), sum[1] - 0.5], css(COL.scaled), { fontSize: 36 });
     addLabel(g, 'T(u+v)', [tuv[0] + 0.3, tuv[1] + 0.4], css(COL.accent), { fontSize: 40 });
   },
 });

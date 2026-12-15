@@ -93,6 +93,7 @@ export function drawGrid(g: G, opts: GridOpts = {}): void {
   else if (plane === 'yz') mesh.rotation.y = Math.PI / 2;
   mesh.frustumCulled = false;
   mesh.renderOrder = -10;
+  mesh.userData['infinite'] = true;
   g.scene.add(mesh);
   g.track(geo, mat);
 }
@@ -105,8 +106,8 @@ export function drawTransformedGrid(g: G, m: Mat2, range = 10): void {
   for (let k = -range; k <= range; k++) {
     (k % 5 === 0 ? major : minor).push(P(k, -range), P(k, range), P(-range, k), P(range, k));
   }
-  drawSegments(g, minor, COL.gridMinorLine);
-  drawSegments(g, major, COL.gridMajorLine);
-  drawSegments(g, [P(-range, 0), P(range, 0)], COL.x);
-  drawSegments(g, [P(0, -range), P(0, range)], COL.y);
+  drawSegments(g, minor, COL.gridMinorLine, { background: true });
+  drawSegments(g, major, COL.gridMajorLine, { background: true });
+  drawSegments(g, [P(-range, 0), P(range, 0)], COL.x, { background: true });
+  drawSegments(g, [P(0, -range), P(0, range)], COL.y, { background: true });
 }

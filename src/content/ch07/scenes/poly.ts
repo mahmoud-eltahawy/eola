@@ -16,7 +16,7 @@ export default defineScene({
       if (Math.abs(y0) <= 8 && Math.abs(y1) <= 8) segs.push([x, y0], [x + 0.1, y1]);
     }
     drawSegments(g, segs, COL.accent, { alpha: 0.95 });
-    addLabel(g, `p(x) = ${a}x² + ${b}x + ${c}`, [-6.6, 6.4], css(COL.accent), { fontSize: 36, scale: [3.2, 0.7] });
-    addLabel(g, `الإحداثيات (c, b, a) = (${c}, ${b}, ${a})`, [-6.6, 5.5], css(COL.muted), { fontSize: 32, scale: [3.6, 0.7] });
+    addLabel(g, `p(x) = ${a}x² + ${b}x + ${c}`, [-6.3, 6.4], css(COL.accent), { fontSize: 36, scale: [3.2, 0.7] });
+    addLabel(g, `الإحداثيات (c, b, a) = (${c}, ${b}, ${a})`, [-6.1, 5.5], css(COL.muted), { fontSize: 32, scale: [3.6, 0.7] });
   },
 });

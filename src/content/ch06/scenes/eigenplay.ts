@@ -29,7 +29,7 @@ export default defineScene({
     const lambdas = disc < 0
       ? 'complex'
       : `${((tr - Math.sqrt(disc)) / 2).toFixed(1)}, ${((tr + Math.sqrt(disc)) / 2).toFixed(1)}`;
-    addLabel(g, `λ = ${lambdas}`, [-6.8, 6.4], css(COL.accent), { fontSize: 40, scale: [3, 0.7] });
-    addLabel(g, `tr = ${tr.toFixed(1)}   det = ${determinant.toFixed(1)}`, [-6.8, 5.4], css(COL.muted), { fontSize: 34, scale: [3.4, 0.7] });
+    addLabel(g, `λ = ${lambdas}`, [-6.3, 6.4], css(COL.accent), { fontSize: 40, scale: [3, 0.7] });
+    addLabel(g, `tr = ${tr.toFixed(1)}   det = ${determinant.toFixed(1)}`, [-6.1, 5.4], css(COL.muted), { fontSize: 34, scale: [3.4, 0.7] });
   },
 });

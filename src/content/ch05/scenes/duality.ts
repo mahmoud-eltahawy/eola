@@ -22,7 +22,7 @@ export default defineScene({
     drawPolyline(g, [
       [proj[0] - 0.1, proj[1]], [proj[0], proj[1] + 0.1], [proj[0] + 0.1, proj[1]], [proj[0], proj[1] - 0.1], [proj[0] - 0.1, proj[1]],
     ], COL.y);
-    addLabel(g, `p = (${p[0].toFixed(1)}, ${p[1].toFixed(1)})`, [-6.8, 6.4], css(COL.v), { fontSize: 34, scale: [2.8, 0.7] });
-    addLabel(g, `[2 1]·p = ${dot(W, p).toFixed(1)}`, [-6.8, 5.5], css(COL.y), { fontSize: 34, scale: [2.8, 0.7] });
+    addLabel(g, `p = (${p[0].toFixed(1)}, ${p[1].toFixed(1)})`, [-6.5, 6.4], css(COL.v), { fontSize: 34, scale: [2.8, 0.7] });
+    addLabel(g, `[2 1]·p = ${dot(W, p).toFixed(1)}`, [-6.5, 5.5], css(COL.y), { fontSize: 34, scale: [2.8, 0.7] });
   },
 });

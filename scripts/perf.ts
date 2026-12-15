@@ -59,6 +59,7 @@ interface FakeContext2d {
   moveTo: () => void;
   lineTo: () => void;
   stroke: () => void;
+  scale: () => void;
 }
 
 interface LabelCounter {
@@ -75,6 +76,7 @@ function installLabelStub(counter: LabelCounter): void {
     moveTo: () => undefined,
     lineTo: () => undefined,
     stroke: () => undefined,
+    scale: () => undefined,
   };
   const createElement = (): unknown => {
     counter.canvases += 1;
@@ -119,15 +121,26 @@ interface DrawOutcome {
   readonly reports: readonly string[];
 }
 
-function drawFrame(scene: Scene, t: number, params: ParamValues, counter: LabelCounter): DrawOutcome {
+function drawFrame(
+  scene: Scene, t: number, params: ParamValues, counter: LabelCounter, textures: Map<string, THREE.CanvasTexture>,
+): DrawOutcome {
   const scene3 = new THREE.Scene();
   const tracked: Freeable[] = [];
   const reports: string[] = [];
   const g: G = {
     scene: scene3,
     size: { width: 1280, height: 800 },
+    dpr: 1,
     track: (...resources) => {
       for (const r of resources) tracked.push(r);
+    },
+    // Same contract as the stage: a texture is drawn once per key and reused across frames.
+    texture: (key, make) => {
+      const hit = textures.get(key);
+      if (hit !== undefined) return hit;
+      const made = make();
+      if (made !== undefined) textures.set(key, made);
+      return made;
     },
     report: (message) => reports.push(message),
   };
@@ -150,10 +163,11 @@ export function measureScenes(scenes: readonly SceneSource[]): readonly SceneMea
   return withLabelStub((counter) => scenes.map(({ source, scene }) => {
     const base = defaults(scene);
     const medians: number[] = [];
+    const textures = new Map<string, THREE.CanvasTexture>();
     let labels = 0;
     let objects = 0;
     const sample = (t: number, params: ParamValues): void => {
-      const runs = Array.from({ length: REPS }, () => drawFrame(scene, t, params, counter));
+      const runs = Array.from({ length: REPS }, () => drawFrame(scene, t, params, counter, textures));
       medians.push(median(runs.map((r) => r.ms)));
       labels = Math.max(labels, ...runs.map((r) => r.labels));
       objects = Math.max(objects, ...runs.map((r) => r.objects));
@@ -162,6 +176,7 @@ export function measureScenes(scenes: readonly SceneSource[]): readonly SceneMea
     for (const c of scene.controls) {
       for (const value of [c.min, c.max]) sample(scene.duration * 0.5, { ...base, [c.id]: value });
     }
+    for (const tex of textures.values()) tex.dispose();
     return {
       source,
       medianMs: round(median(medians)),
@@ -224,8 +239,11 @@ export function sceneRegressions(baseline: PerfBaseline, measured: readonly Scen
 
 export function bundleRegressions(baseline: PerfBaseline, current: BundleSnapshot): readonly string[] {
   const out: string[] = [];
+  if (current.mainGzip > BUDGETS.mainGzipTarget) {
+    out.push(`main chunk ${current.mainGzip} B gzip > budget ${BUDGETS.mainGzipTarget} B`);
+  }
   if (current.mainGzip > baseline.bundles.mainGzip) {
-    out.push(`main chunk ${current.mainGzip} B gzip > baseline ${baseline.bundles.mainGzip} B (Phase 1 target ${BUDGETS.mainGzipTarget} B)`);
+    out.push(`main chunk ${current.mainGzip} B gzip > baseline ${baseline.bundles.mainGzip} B`);
   }
   for (const [id, size] of Object.entries(current.chapters)) {
     if (size > BUDGETS.chapterGzip) out.push(`${id} chunk ${size} B gzip > budget ${BUDGETS.chapterGzip} B`);

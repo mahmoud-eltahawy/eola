@@ -7,6 +7,13 @@ import type { G, ParamValues, Scene } from './types';
 
 const HALF_HEIGHT = 8;
 
+/** Upper bound on cached label textures; least-recently-used entries are disposed first. */
+const TEXTURE_CACHE_LIMIT = 256;
+/** Frames averaged before the adaptive pixel ratio is re-evaluated (~2 s at 60 fps). */
+const ADAPT_EVERY = 120;
+const SLOW_FRAME_MS = 24;
+const FAST_FRAME_MS = 12;
+
 /**
  * Half-extents of the 2D ortho view for a given aspect ratio: the ±HALF_HEIGHT authoring box
  * always fits, so a scene drawn within ±8 is visible on every screen shape (a narrow column
@@ -16,6 +23,23 @@ export function viewHalfExtents(aspect: number): { readonly halfW: number; reado
   if (!(aspect > 0)) return { halfW: HALF_HEIGHT, halfH: HALF_HEIGHT };
   const halfW = Math.max(HALF_HEIGHT, HALF_HEIGHT * aspect);
   return { halfW, halfH: halfW / aspect };
+}
+
+/**
+ * Next pixel ratio for a sustained average frame time: step down when frames are slow, step up
+ * when there is headroom, and keep the current ratio in the dead zone (hysteresis, no oscillation).
+ */
+export function adaptPixelRatio(current: number, averageFrameMs: number, max: number): number {
+  if (averageFrameMs > SLOW_FRAME_MS) return Math.max(1, current - 0.25);
+  if (averageFrameMs < FAST_FRAME_MS) return Math.min(max, current + 0.25);
+  return current;
+}
+
+/** Shallow equality of two parameter bags (the params effect hands a fresh object every run). */
+function sameParams(a: ParamValues, b: ParamValues): boolean {
+  const keys = Object.keys(a);
+  if (keys.length !== Object.keys(b).length) return false;
+  return keys.every((k) => a[k] === b[k]);
 }
 
 interface Orbit { theta: number; phi: number; radius: number }
@@ -58,6 +82,8 @@ export class Stage {
   readonly #cam3 = new THREE.PerspectiveCamera(50, 1, 0.1, 2000);
   readonly #views = new Map<string, SavedView>();
   readonly #disposables = new Set<{ dispose(): void }>();
+  /** Label textures reused across frames; disposed when the stage ends or when evicted. */
+  readonly #textures = new Map<string, { texture: THREE.CanvasTexture; frame: number }>();
   readonly #reported = new Set<string>();
   readonly #abort = new AbortController();
   #def: Scene | undefined;
@@ -68,6 +94,11 @@ export class Stage {
   #last = performance.now();
   #raf = 0;
   #drag: Drag | undefined;
+  /** Something visual changed since the last render (params, camera, size, scene). */
+  #dirty = true;
+  #frameNo = 0;
+  #frameMs = 16.7;
+  #frames = 0;
 
   private constructor(renderer: THREE.WebGLRenderer, canvas: HTMLCanvasElement, host: HTMLElement, hooks: StageHooks) {
     this.#renderer = renderer;
@@ -84,13 +115,18 @@ export class Stage {
     this.#raf = requestAnimationFrame(this.#tick);
   }
 
+  /** True when `setScene` would play the animation (interactive, seen, or reduced-motion scenes jump to the end). */
+  willAnimate(def: Scene): boolean {
+    return !this.#reducedMotion && def.controls.length === 0 && !this.#done.has(def.id);
+  }
+
   setScene(def: Scene): void {
     if (this.#def?.id === def.id) return;
     this.#saveView();
     this.#def = def;
     this.#restoreView(def.id);
     // Each animation plays once. Interactive scenes (sliders), scenes already seen, and reduced-motion users get the final frame.
-    const animate = !this.#reducedMotion && def.controls.length === 0 && !this.#done.has(def.id);
+    const animate = this.willAnimate(def);
     this.#clock = startClock(def.duration, animate);
     this.#emit();
   }
@@ -99,6 +135,7 @@ export class Stage {
   replay(): void {
     if (this.#def === undefined) return;
     this.#clock = replayClock(this.#clock);
+    this.#dirty = true;
     this.#emit();
   }
 
@@ -108,11 +145,14 @@ export class Stage {
     if (def === undefined || this.#clock.finished) return;
     this.#done.add(def.id);
     this.#clock = finish(this.#clock);
+    this.#dirty = true;
     this.#emit();
   }
 
   setParams(params: ParamValues): void {
+    if (sameParams(this.#params, params)) return;
     this.#params = params;
+    this.#dirty = true;
   }
 
   resize(): void {
@@ -129,12 +169,15 @@ export class Stage {
     this.#cam2.updateProjectionMatrix();
     this.#cam3.aspect = a;
     this.#cam3.updateProjectionMatrix();
+    this.#dirty = true;
   }
 
   dispose(): void {
     cancelAnimationFrame(this.#raf);
     this.#abort.abort();
     this.#clearFrame();
+    for (const entry of this.#textures.values()) entry.texture.dispose();
+    this.#textures.clear();
     this.#renderer.dispose();
   }
 
@@ -143,16 +186,54 @@ export class Stage {
   readonly #tick = (now: number): void => {
     const dt = Math.max(0, Math.min((now - this.#last) / 1000, 0.1)); // never negative
     this.#last = now;
+    this.#sampleFrame(dt * 1000);
     const def = this.#def;
     if (def !== undefined) {
       const wasFinished = this.#clock.finished;
       this.#clock = advance(this.#clock, dt);
       if (!wasFinished && this.#clock.finished) this.#done.add(def.id);
     }
-    this.#render();
+    // Slider scenes and paused/finished animations redraw only when something changed.
+    const animating = def !== undefined && this.#clock.playing && !this.#clock.finished;
+    if (this.#dirty || animating) {
+      this.#render();
+      this.#dirty = false;
+    }
     this.#emit();
     this.#raf = requestAnimationFrame(this.#tick);
   };
+
+  /** Rolling frame-time average; every ~2 s the pixel ratio adapts to what the device sustains. */
+  #sampleFrame(ms: number): void {
+    this.#frameMs = this.#frameMs * 0.9 + Math.min(ms, 100) * 0.1;
+    this.#frames += 1;
+    if (this.#frames % ADAPT_EVERY !== 0 || this.#def === undefined) return;
+    if (document.visibilityState !== 'visible') return;
+    const current = this.#renderer.getPixelRatio();
+    const next = adaptPixelRatio(current, this.#frameMs, Math.min(window.devicePixelRatio, 2));
+    if (next === current) return;
+    this.#renderer.setPixelRatio(next);
+    this.resize();
+  }
+
+  /** Reuse a label texture across frames; cap the cache and dispose the least recently used. */
+  #texture(key: string, make: () => THREE.CanvasTexture | undefined): THREE.CanvasTexture | undefined {
+    const hit = this.#textures.get(key);
+    if (hit !== undefined) {
+      hit.frame = this.#frameNo;
+      return hit.texture;
+    }
+    const made = make();
+    if (made === undefined) return undefined;
+    this.#textures.set(key, { texture: made, frame: this.#frameNo });
+    while (this.#textures.size > TEXTURE_CACHE_LIMIT) {
+      const stale = [...this.#textures].find(([, entry]) => entry.frame !== this.#frameNo);
+      if (stale === undefined) break; // everything left belongs to the frame being drawn
+      this.#textures.delete(stale[0]);
+      stale[1].texture.dispose();
+    }
+    return made;
+  }
 
   #clearFrame(): void {
     this.#scene.clear();
@@ -164,7 +245,9 @@ export class Stage {
     return {
       scene: this.#scene,
       size: { width: this.#host.clientWidth, height: this.#host.clientHeight },
+      dpr: this.#renderer.getPixelRatio(),
       track: (...resources) => { for (const r of resources) this.#disposables.add(r); },
+      texture: (key, make) => this.#texture(key, make),
       report: (message) => { this.#reportOnce(message); },
     };
   }
@@ -196,6 +279,7 @@ export class Stage {
   }
 
   #render(): void {
+    this.#frameNo += 1;
     const def = this.#def;
     const camera = def?.camera === '3d' ? this.#cam3 : this.#cam2;
     if (camera === this.#cam3) {
@@ -262,6 +346,7 @@ export class Stage {
         this.#cam2.position.x = drag.camX - dx * worldPerPixel;
         this.#cam2.position.y = drag.camY + dy * worldPerPixel;
       }
+      this.#dirty = true;
     }, { signal });
 
     const end = (allowClick: boolean): void => {
@@ -283,6 +368,7 @@ export class Stage {
         this.#cam2.zoom = clamp(this.#cam2.zoom * Math.exp(-e.deltaY * 0.001), 0.25, 4);
         this.#cam2.updateProjectionMatrix();
       }
+      this.#dirty = true;
     }, { passive: false, signal });
 
     c.addEventListener('dblclick', () => {
@@ -292,6 +378,7 @@ export class Stage {
         this.#cam2.zoom = 1;
         this.#cam2.updateProjectionMatrix();
       }
+      this.#dirty = true;
     }, { signal });
   }
 }

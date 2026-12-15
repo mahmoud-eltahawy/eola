@@ -23,7 +23,7 @@ export default defineScene({
     drawVector3(g, [V[0] * a, V[1] * a], [W[0] * b, W[1] * b], COL.y, { alpha: 0.4, headLength: 0.16 });
     drawPolyline(g, [[0, W[1] * b], [x, y]], COL.muted, { dashed: true, alpha: 0.5 });
     drawVector3(g, [0, 0], [x, y], COL.v, { headLength: 0.22 });
-    addLabel(g, `p = (${x}, ${y})`, [-6.6, 6.4], css(COL.v), { fontSize: 34, scale: [2.8, 0.6] });
-    addLabel(g, `[p] = (${a.toFixed(2)}, ${b.toFixed(2)})`, [-6.6, 5.5], css(COL.accent), { fontSize: 34, scale: [3.2, 0.6] });
+    addLabel(g, `p = (${x}, ${y})`, [-6.5, 6.4], css(COL.v), { fontSize: 34, scale: [2.8, 0.6] });
+    addLabel(g, `[p] = (${a.toFixed(2)}, ${b.toFixed(2)})`, [-6.3, 5.5], css(COL.accent), { fontSize: 34, scale: [3.2, 0.6] });
   },
 });

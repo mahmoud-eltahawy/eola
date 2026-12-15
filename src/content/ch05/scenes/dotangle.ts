@@ -21,6 +21,6 @@ export default defineScene({
     for (let a = 0; a <= theta; a += 0.05) arc.push([1.4 * Math.cos(a), 1.4 * Math.sin(a)]);
     drawPolyline(g, arc, COL.muted, { alpha: 0.8 });
     addLabel(g, `θ = ${Math.round((theta * 180) / Math.PI)}°`, [1.8 * Math.cos(theta / 2), 1.8 * Math.sin(theta / 2)], css(COL.muted), { fontSize: 36 });
-    addLabel(g, `u·v = ${value.toFixed(1)}`, [-6.8, 6.4], css(value < 0 ? COL.y : COL.v), { fontSize: 38, scale: [2.8, 0.7] });
+    addLabel(g, `u·v = ${value.toFixed(1)}`, [-6.5, 6.4], css(value < 0 ? COL.y : COL.v), { fontSize: 38, scale: [2.8, 0.7] });
   },
 });

@@ -83,7 +83,9 @@ A chapter is three markdown files plus compiled scenes, all in `src/content/chNN
 build time by `scripts/compile-content.ts` (marked + MathJax, devDependencies) into a committed
 `compiled.ts` per chapter; the app never ships a markdown or math engine. Run
 `bun run content:compile` after editing markdown (`bun run content:watch` recompiles on save while
-`bun run dev` serves), and `bun run check` fails if `compiled.ts` is stale. A structural mistake fails the
+`bun run dev` serves), and `bun run check` fails if `compiled.ts` is stale. `bun run content:diff`
+regenerates in memory and prints a per-chapter review summary instead of the raw generated diff.
+A structural mistake fails the
 compile with a message naming the file and section. `{{term}}` / `{{term|inflected Arabic}}` is expanded
 everywhere (keys live in `core/terms.ts`).
 

@@ -1,10 +1,17 @@
-import { createMemo, createSignal, For, onCleanup, Show, untrack } from 'solid-js';
+import { createEffect, createMemo, createSignal, For, onCleanup, Show, untrack } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import type { Quiz } from '~/content/types';
-import { choicesOf, correctIndexOf, initialState, next, pick, prev, review, score, type QuizState } from './quizLogic';
+import { choicesOf, correctIndexOf, initialState, next, pick, prev, review, score, type QuizState, type Score } from './quizLogic';
 import { answerClass, answerIcon, answerKeyClass, BTN_BASE, BTN_GHOST, BTN_SOLID, type AnswerState } from './ui';
 
-export function QuizModal(props: { readonly quiz: Quiz; readonly onClose: () => void }): JSX.Element {
+interface QuizModalProps {
+  readonly quiz: Quiz;
+  /** Called once per attempt when the results screen appears (best score is persisted by the app). */
+  readonly onFinished: (score: Score) => void;
+  readonly onClose: () => void;
+}
+
+export function QuizModal(props: QuizModalProps): JSX.Element {
   const total = (): number => props.quiz.questions.length;
   // One-time read on purpose: a modal instance is created per open and its quiz never changes.
   const [s, setS] = createSignal<QuizState>(initialState(untrack(total)));
@@ -12,6 +19,17 @@ export function QuizModal(props: { readonly quiz: Quiz; readonly onClose: () => 
   const picked = (): number | undefined => s().picks[s().current];
   const tally = createMemo(() => score(s(), props.quiz));
   const answered = (): number => s().picks.filter((p) => p !== undefined).length;
+
+  // Report each attempt exactly once, when it reaches the results screen.
+  let reported = false;
+  createEffect(
+    () => s().phase,
+    (phase) => {
+      if (phase !== 'results' || reported) return;
+      reported = true;
+      props.onFinished(tally());
+    },
+  );
 
   // Keyboard: Esc closes, 1-9 answer, Enter / arrows move on. Lives as long as the modal does.
   const onKey = (e: KeyboardEvent): void => {
@@ -72,7 +90,7 @@ export function QuizModal(props: { readonly quiz: Quiz; readonly onClose: () => 
                 <Show when={tally().correct < tally().total}>
                   <button class={`${BTN_BASE} ${BTN_GHOST}`} onClick={() => { setS((st) => review(st, props.quiz)); }}>مراجعة الأخطاء</button>
                 </Show>
-                <button class={`${BTN_BASE} ${BTN_GHOST}`} onClick={() => { setS(initialState(total())); }}>إعادة المحاولة</button>
+                <button class={`${BTN_BASE} ${BTN_GHOST}`} onClick={() => { reported = false; setS(initialState(total())); }}>إعادة المحاولة</button>
                 <button class={`${BTN_BASE} ${BTN_SOLID}`} onClick={() => { props.onClose(); }}>رجوع إلى الدرس</button>
               </div>
             </div>

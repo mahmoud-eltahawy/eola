@@ -28,6 +28,6 @@ export default defineScene({
     const color = phase === 1 ? COL.x : phase === 2 ? COL.v : COL.accent;
     drawPolyline(g, circle.map((p) => apply(m, p)), color, { alpha: 0.95 });
     const label = phase === 1 ? 'Vᵀ: دوران' : phase === 2 ? 'Σ: تمدد' : 'U: دوران';
-    addLabel(g, label, [-6.6, 6.5], css(color), { fontSize: 40, scale: [3, 0.7] });
+    addLabel(g, label, [-6.4, 6.5], css(color), { fontSize: 40, scale: [3, 0.7] });
   },
 });
