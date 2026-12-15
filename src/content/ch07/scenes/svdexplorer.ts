@@ -5,7 +5,7 @@ import type { Pt } from '~/engine/types';
 
 /** The ellipse's longest and shortest radii are the singular values σ₁ ≥ σ₂. */
 export default defineScene({
-  id: 'ch07/svdexplorer', title: 'القيم الفردية · Singular values', duration: 10, camera: '2d',
+  id: 'ch07/svdexplorer', title: 'Singular values', duration: 10, camera: '2d',
   controls: [control('a', 'a', 2), control('b', 'b', 1), control('c', 'c', 1), control('d', 'd', 2)],
   draw(g, { params: { a, b, c, d } }) {
     drawGrid(g, { plane: 'xy', alpha: 0.3 });

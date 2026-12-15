@@ -20,7 +20,7 @@ export const CURRICULUM: readonly CurriculumEntry[] = [
   { id: 'ch04', title: 'Equations and the Inverse Matrix', ready: true, sections: 7, summary: 'Solving systems geometrically: intersections, inverses, column space, null space and rank.' },
   { id: 'ch05', title: 'Dot and Cross Products', ready: true, sections: 6, summary: 'The dot product measures projection and angle; the cross product gives a perpendicular vector and an area.' },
   { id: 'ch06', title: 'Eigenvalues and Eigenvectors', ready: true, sections: 5, summary: 'Directions that stay on their own line under a map, and the stretch factor that comes with them.' },
-  { id: 'ch07', title: 'Abstract Spaces and SVD', ready: false, sections: 6, summary: 'From abstract vector spaces to the singular value decomposition: what a matrix really does.' },
+  { id: 'ch07', title: 'Abstract Spaces and SVD', ready: true, sections: 6, summary: 'From abstract vector spaces to the singular value decomposition: what a matrix really does.' },
   { id: 'ch08', title: 'Non-square Matrices', ready: false, sections: 4, summary: 'From the plane to 3D and back: dimensions do not always match.' },
   { id: 'ch09', title: "Cramer's Rule", ready: false, sections: 3, summary: 'Solving a system with determinants: each unknown is a ratio of areas.' },
   { id: 'ch10', title: 'Change of Basis', ready: false, sections: 4, summary: 'The same map seen through different eyes: what changing the basis means.' },

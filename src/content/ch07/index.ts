@@ -15,5 +15,5 @@ const SCENES: Readonly<Record<string, Scene>> = { funcspace, poly, polybasis, sv
 
 /** The chapter chunk's entry point: bind the compiled markdown to its scenes. */
 export default function chapter(): Result<Chapter, string> {
-  return bindChapter(compiled, 'الفصل السابع', SCENES);
+  return bindChapter(compiled, 'Chapter 7', SCENES);
 }

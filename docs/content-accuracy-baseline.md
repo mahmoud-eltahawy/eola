@@ -15,6 +15,7 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 | ch04 · Equations and the Inverse Matrix | 7 | 7 | 6 | 48 | 0 |
 | ch05 · Dot and Cross Products | 6 | 6 | 6 | 25 | 0 |
 | ch06 · Eigenvalues and Eigenvectors | 5 | 5 | 6 | 21 | 0 |
+| ch07 · Abstract Spaces and SVD | 6 | 6 | 6 | 23 | 0 |
 
 **Automated problems in total: 0** (details under each chapter).
 
@@ -862,3 +863,124 @@ Convention: `[ ]` needs human review; `✓` in an answer list marks the recorded
 - [ ] {{trace}}: The sum of the diagonal entries: for a $2\times 2$ matrix it equals $\lambda_1 + \lambda_2$.
 - [ ] {{characteristicPoly}}: $\det(A - \lambda I)$: the polynomial whose roots are the eigenvalues.
 - [ ] {{diagonalMatrix}}: A matrix with zeros off the diagonal: its eigenvalues are the diagonal entries and its eigen-directions are the axes.
+
+## ch07 · Abstract Spaces and SVD
+
+### Automated check
+
+- ✓ Every referenced scene exists and its data is consistent (id, duration, control bounds).
+
+### Scene claims
+
+- [ ] Section 1 `funcspace`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 2 `poly`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 3 `polybasis`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 4 `svd`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 5 `svdexplorer`: check the figure against the scene code and its claims (id, duration, controls).
+- [ ] Section 6 `decomposition`: check the figure against the scene code and its claims (id, duration, controls).
+
+### Numeric claims (recompute each one)
+
+#### Section 1: What is a vector space? · scene ch07/funcspace
+
+- [ ] line 11: `x^2`
+
+#### Section 2: Functions and polynomials · scene ch07/poly
+
+- [ ] line 1: `a x^2 + b x + c`
+- [ ] line 1: `1, x, x^2`
+- [ ] line 1: `\begin{pmatrix} 3 \\ 2 \end{pmatrix}`
+- [ ] line 7: `2x^2 - x + 3`
+- [ ] line 7: `\{1, x, x^2\}`
+- [ ] line 8: `(3, -1, 2)`
+- [ ] line 9: `(2, -1, 3)`
+- [ ] line 10: `(-1, 2, 3)`
+- [ ] line 11: `(2, 1, 3)`
+- [ ] line 12: `-1`
+- [ ] line 12: `x^2`
+
+#### Section 3: Basis and dimension again · scene ch07/polybasis
+
+- [ ] line 1: `1, x, x^2`
+- [ ] line 6: `1, x`
+- [ ] line 6: `x^2`
+- [ ] line 7: `ax^3 + bx^2 + cx + d`
+- [ ] line 12: `1, x, x^2, x^3`
+
+#### Section 4: From circle to ellipse · scene ch07/svd
+
+- [ ] line 12: `\sigma_1`
+- [ ] line 12: `\sigma_2`
+
+#### Section 5: Singular values · scene ch07/svdexplorer
+
+- [ ] line 4: `\sigma_1`
+- [ ] line 4: `\sigma_2`
+- [ ] line 7: `\begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}`
+
+#### Section 6: A = UΣVᵀ · scene ch07/decomposition
+
+- [ ] line 20: `\sigma_1, \sigma_2`
+
+### Checkpoints
+
+- [ ] Section 1 (What is a vector space?):
+  Question: Is the set of all polynomials of degree 2 or less a vector space?
+    Answers: ✓ Yes: the sum or scalar multiple of two of them stays of degree 2 or less | · No, because $x^2$ is not a vector | · Yes, but only if the coefficients are integers | · No, because it needs 3 dimensions
+    Explanation: Closure under addition and scalar multiplication is the whole condition: the degree never exceeds 2.
+- [ ] Section 2 (Functions and polynomials):
+  Question: What are the coordinates of $2x^2 - x + 3$ relative to $\{1, x, x^2\}$?
+    Answers: ✓ $(3, -1, 2)$ | · $(2, -1, 3)$ | · $(-1, 2, 3)$ | · $(2, 1, 3)$
+    Explanation: The order is fixed: the constant term first (3), then the coefficient of $x$ ($-1$), then the coefficient of $x^2$ (2).
+- [ ] Section 3 (Basis and dimension again):
+  Question: What is the dimension of the space of polynomials of degree 3 or less ($ax^3 + bx^2 + cx + d$)?
+    Answers: ✓ 4 | · 3 | · 5 | · Infinite
+    Explanation: Its basis is $1, x, x^2, x^3$: four independent vectors.
+- [ ] Section 4 (From circle to ellipse):
+  Question: What do the singular values represent geometrically?
+    Answers: ✓ The semi-axis lengths of the ellipse produced from the unit circle | · The eigenvalues, always | · The determinant of the matrix | · The rotation angles only
+    Explanation: The circle becomes an ellipse, and its longer and shorter axes are $\sigma_1$ and $\sigma_2$.
+- [ ] Section 5 (Singular values):
+  Question: For the diagonal matrix $\begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}$, what are the singular values?
+    Answers: ✓ 3 and 2 | · 6 and 6 | · 5 and 1 | · 1 and 1
+    Explanation: A diagonal matrix stretches the axes by its diagonal entries, so the semi-axes are 3 and 2.
+- [ ] Section 6 (A = UΣVᵀ):
+  Question: In the factorization $A = U\Sigma V^T$, what does $\Sigma$ do?
+    Answers: ✓ It stretches the axes by the singular values | · It rotates the plane | · It always reflects | · It computes the determinant
+    Explanation: $\Sigma$ is diagonal with entries $\sigma_1, \sigma_2$: it stretches each axis by its factor, and the rotations are left to $U$ and $V^T$.
+
+### Quiz keys
+
+- [ ] Question 1:
+  Why is the set of vectors of length 1 not a vector space?
+    Answers: ✓ Because it does not contain the zero vector (length 0) | · Because it has too many vectors | · Because it contains negative vectors | · Because it is three-dimensional
+    Explanation: A vector space must contain the additive identity, which is the zero vector.
+- [ ] Question 2:
+  What is the dimension of the space of polynomials of degree 2 or less?
+    Answers: · 2 | · 4 | ✓ 3 | · Infinite
+    Explanation: Its basis is $1, x, x^2$: three independent vectors.
+- [ ] Question 3:
+  What are the coordinates of $x^2 - 2x + 1$ relative to $\{1, x, x^2\}$?
+    Answers: ✓ $(1, -2, 1)$ | · $(1, 2, 1)$ | · $(1, 1, -2)$ | · $(-2, 1, 1)$
+    Explanation: The constant term is 1, then the coefficient of $x$ ($-2$), then the coefficient of $x^2$ (1).
+- [ ] Question 4:
+  What are the singular values of the identity matrix $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$?
+    Answers: ✓ 1 and 1 | · 0 and 0 | · 2 and 0 | · They cannot be determined
+    Explanation: The identity does not change the circle, so its semi-axes have radius 1.
+- [ ] Question 5:
+  In $A = U\Sigma V^T$, in what order are the steps applied to a vector?
+    Answers: · $U$, then $\Sigma$, then $V^T$ | ✓ $V^T$, then $\Sigma$, then $U$ | · $\Sigma$, then $U$, then $V^T$ | · No order, because they are the same matrix
+    Explanation: The vector is multiplied by the rightmost factor first: $V^T$, then $\Sigma$, then $U$.
+- [ ] Question 6:
+  If the singular values are 3 and 2, what is $|\det|$?
+    Answers: · 5 | · 1 | ✓ 6 | · 9
+    Explanation: $|\det| = \sigma_1 \sigma_2 = 6$: the area scaling factor.
+
+### Terms
+
+- [ ] {{vectorSpace}}: A set whose elements obey the rules of addition and scalar multiplication (zero, opposites, distributivity…): arrows, functions and polynomials are examples.
+- [ ] {{subspace}}: A subset of a vector space that is itself a vector space, such as the span of some vectors.
+- [ ] {{singularValue}}: The semi-axis length of the ellipse obtained by mapping the unit circle: $\sigma_1 \geq \sigma_2$, and their product is $|\det|$.
+- [ ] {{polynomial}}: $ax^2 + bx + c$ and friends: they add and scale like vectors, and their coordinates are their coefficients.
+- [ ] {{ellipse}}: The image of a circle under a linear map: its axes point along the singular directions and their lengths are the singular values.
+- [ ] {{orthonormal}}: A basis whose vectors are mutually perpendicular and each of length 1: the matrices $U$ and $V$ in the SVD choose one.

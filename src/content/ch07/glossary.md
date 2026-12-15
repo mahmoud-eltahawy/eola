@@ -1,23 +1,23 @@
 ## {{vectorSpace}}
 
-مجموعة عناصر تطيع قواعد الجمع والضرب في عدد (صفر، معاكس، توزيع…): الأسهم والدوال وكثيرات الحدود أمثلة عليها.
+A set whose elements obey the rules of addition and scalar multiplication (zero, opposites, distributivity…): arrows, functions and polynomials are examples.
 
 ## {{subspace}}
 
-مجموعة جزئية من فضاء متجهي هي نفسها فضاء متجهي، مثل الفضاء المولَّد من بعض المتجهات.
+A subset of a vector space that is itself a vector space, such as the span of some vectors.
 
 ## {{singularValue}}
 
-طول نصف قطر المحور في القطع الناقص الناتج عن تحويل دائرة الوحدة: $\sigma_1 \geq \sigma_2$، وحاصل ضربهما $|\det|$.
+The semi-axis length of the ellipse obtained by mapping the unit circle: $\sigma_1 \geq \sigma_2$, and their product is $|\det|$.
 
 ## {{polynomial}}
 
-$ax^2 + bx + c$ وأمثالها: تجمع وتضرب في عدد كالمتجهات، وإحداثياتها معاملاتها.
+$ax^2 + bx + c$ and friends: they add and scale like vectors, and their coordinates are their coefficients.
 
 ## {{ellipse}}
 
-صورة دائرة تحت تحويل خطي: محوراها في اتجاهي المتجهين الفرديين وطولاهما القيمتان الفرديتان.
+The image of a circle under a linear map: its axes point along the singular directions and their lengths are the singular values.
 
 ## {{orthonormal}}
 
-أساس متجهاته عمودية على بعضها وطول كل منها 1: المصفوفتان $U$ و$V$ في SVD تختارانه.
+A basis whose vectors are mutually perpendicular and each of length 1: the matrices $U$ and $V$ in the SVD choose one.

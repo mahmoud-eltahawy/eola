@@ -5,8 +5,8 @@ import type { Pt } from '~/engine/types';
 
 /** A polynomial is a vector: its coordinates are its coefficients (constant, x, x²). */
 export default defineScene({
-  id: 'ch07/poly', title: 'كثيرة الحدود كمتجه · A polynomial is a vector', duration: 10, camera: '2d',
-  controls: [control('a', 'x²', 0, -2, 2), control('b', 'x', 1, -2, 2), control('c', 'ثابت', 0, -3, 3)],
+  id: 'ch07/poly', title: 'A polynomial is a vector', duration: 10, camera: '2d',
+  controls: [control('a', 'x²', 0, -2, 2), control('b', 'x', 1, -2, 2), control('c', 'constant', 0, -3, 3)],
   draw(g, { params: { a, b, c } }) {
     drawGrid(g, { plane: 'xy', alpha: 0.3 });
     const segs: Pt[] = [];
@@ -17,6 +17,6 @@ export default defineScene({
     }
     drawSegments(g, segs, COL.accent, { alpha: 0.95 });
     addLabel(g, `p(x) = ${a}x² + ${b}x + ${c}`, [-6.3, 6.4], css(COL.accent), { fontSize: 36, scale: [3.2, 0.7] });
-    addLabel(g, `الإحداثيات (c, b, a) = (${c}, ${b}, ${a})`, [-6.1, 5.5], css(COL.muted), { fontSize: 32, scale: [3.6, 0.7] });
+    addLabel(g, `Coordinates (c, b, a) = (${c}, ${b}, ${a})`, [-6.1, 5.5], css(COL.muted), { fontSize: 32, scale: [3.6, 0.7] });
   },
 });

@@ -19,7 +19,7 @@ function curve(g: G, fn: (x: number) => number, color: number, opts: { alpha: nu
 
 /** Functions are vectors too: add them point by point, scale them point by point. */
 export default defineScene({
-  id: 'ch07/funcspace', title: 'فضاء الدوال · Function space', duration: 11, camera: '2d',
+  id: 'ch07/funcspace', title: 'Function space', duration: 11, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.25 });
     if (t > 0.5) {

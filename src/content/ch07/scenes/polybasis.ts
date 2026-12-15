@@ -15,7 +15,7 @@ const curve = (g: G, fn: (x: number) => number, color: number, alpha: number, da
 
 /** 1, x, x² are independent and span every quadratic: dimension 3. */
 export default defineScene({
-  id: 'ch07/polybasis', title: 'أساس كثيرات الحدود · A basis of polynomials', duration: 11, camera: '2d',
+  id: 'ch07/polybasis', title: 'A basis of polynomials', duration: 11, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.25 });
     if (t > 0.5) curve(g, () => 1, COL.muted, 0.9);

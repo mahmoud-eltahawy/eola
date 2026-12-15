@@ -1,51 +1,51 @@
-# الفضاءات المجرّدة وSVD
+# Abstract vector spaces and the SVD
 
-حتى الآن كل «متجه» رأيناه كان سهمًا أو قائمة. لكن التعريف الحقيقي أوسع: أي شيء يطيع القواعد التي جمعناها في الفصل الأول. هذا الفصل يعطي هذا المعنى اسمه، ثم ينظر إلى أي مصفوفة كدوران وتمدد ودوران.
+So far every “vector” we saw was an arrow or a list. The real definition is broader: anything obeying the rules we collected in chapter 1. This chapter gives that meaning its name, then views any matrix as rotation, stretch, rotation.
 
-- ترى أن الدوال وكثيرات الحدود فضاءات متجهية حقيقية.
-- تحلّل أي مصفوفة إلى دوران وتمدد ودوران (SVD).
-- تفهم {{singularValue}} كأنصاف أقطار القطع الناقص.
+- See functions and polynomials as genuine vector spaces.
+- Factor any matrix into rotation, stretch, rotation (SVD).
+- Understand {{singularValue}} as the semi-axes of an ellipse.
 
-## ما هو الفضاء المتجهي؟
+## What is a vector space?
 <!-- scene: funcspace -->
-<!-- scene-alt: شبكة إحداثيات تظهر عليها منحنيات دالتين f وg، ثم منحنى جمعهما f + g، وأخيرًا المنحنى المتقطع 2f. كل منحنى يظهر تدريجيًا ليوضح الجمع والضرب نقطة بنقطة. -->
+<!-- scene-alt: A coordinate grid showing the curves of two functions f and g, then the curve of their sum f + g, and finally the dashed curve 2f. Each curve appears gradually to show point-by-point addition and scaling. -->
 
-في الفصل الأول لاحظنا أن الأسهم والدوال تطيع نفس القواعد. الآن نرسم الدوال كمتجهات: جمعها نقطة بنقطة، وضربها في عدد نقطة بنقطة.
+In chapter 1 we noticed that arrows and functions obey the same rules. Now we draw functions as vectors: add them point by point, scale them point by point.
 
-{{vectorSpace}} هو مجموعة عناصر تطيع تلك القواعد: جمع، وضرب في عدد، ومتجه صفري، ومعاكس لكل عنصر. وكل مجموعة جزئية منه تطيع القواعد نفسها تسمى {{subspace}}.
+A {{vectorSpace}} is a set whose elements obey those rules: addition, scalar multiplication, a zero vector, and an opposite for every element. Any subset that obeys the same rules is called a {{subspace}}.
 
 > [!TIP]
-> القواعد الثمانية التي سمعتها في الفصل الأول (تبادلية، توزيع، صفر، معاكس…) هي «بديهيات» الفضاء المتجهي: أي شيء يطيعها متجه.
+> The eight rules from chapter 1 (commutativity, distributivity, zero, opposites…) are the axioms of a vector space: anything that obeys them is a vector.
 
-القفزة الذهنية هنا كبيرة: ما نجمعه الآن ليس أرقامًا بل دوال. لكن القواعد لم تذكر شكل العنصر أبدًا، ولذلك تعمل هنا أيضًا.
+The mental leap is big: what we add now is not numbers but functions. Yet the rules never mentioned the shape of the element, so they still apply.
 
 <!-- check: question -->
-هل مجموعة كل كثيرات الحدود من الدرجة 2 أو أقل فضاء متجهي؟
+Is the set of all polynomials of degree 2 or less a vector space?
 
-- [x] نعم: مجموعها أو ضربها في عدد يبقى من الدرجة 2 أو أقل
-- [ ] لا، لأن $x^2$ ليس متجهًا
-- [ ] نعم فقط إذا كانت المعاملات صحيحة
-- [ ] لا، لأنها تحتاج 3 أبعاد
+- [x] Yes: the sum or scalar multiple of two of them stays of degree 2 or less
+- [ ] No, because $x^2$ is not a vector
+- [ ] Yes, but only if the coefficients are integers
+- [ ] No, because it needs 3 dimensions
 
 > [!NOTE]
-> الإغلاق تحت الجمع والضرب في عدد هو كل الشرط: الدرجة لا تزيد أبدًا عن 2.
+> Closure under addition and scalar multiplication is the whole condition: the degree never exceeds 2.
 
 > [!TIP]
-> «متجه» هنا ليس سهمًا، فالاختبار ليس شكله بل إغلاق المجموعة تحت الجمع والضرب في عدد.
+> “Vector” here is not an arrow, so the test is not the shape but whether the set is closed under addition and scaling.
 
-## دوال وكثيرات حدود
+## Functions and polynomials
 <!-- scene: poly -->
-<!-- scene-alt: شبكة إحداثيات عليها قطع مكافئ يتغير مع ثلاثة منزلقات تمثل معاملي x² وx والحد الثابت. تظهر معادلته وإحداثياته (c، b، a). -->
+<!-- scene-alt: A coordinate grid with a parabola changing as three sliders control the coefficients of x², x and the constant term. Its equation and the coordinates (c, b, a) appear. -->
 
-كل كثيرة حدود $a x^2 + b x + c$ هي متجه بإحداثيات $(c, b, a)$ بالنسبة لأساس $1, x, x^2$: تمامًا كما كانت $\begin{pmatrix} 3 \\ 2 \end{pmatrix}$ وصفة من $\hat{\imath}$ و$\hat{\jmath}$.
+Every polynomial $a x^2 + b x + c$ is a vector with coordinates $(c, b, a)$ relative to the basis $1, x, x^2$: exactly as $\begin{pmatrix} 3 \\ 2 \end{pmatrix}$ was a recipe from $\hat{\imath}$ and $\hat{\jmath}$.
 
 > [!TIP]
-> **ربط بالمدرسة:** كثيرات الحدود التي جمعتها وضربتها في المدرسة هي متجهات: جمعها حدًّا بحد، وضربها في عدد يضاعف كل الحدود.
+> The polynomials you added and scaled in school are vectors: add them term by term, and scaling multiplies every term.
 
-لاحظ أن معاملات كثيرة الحدود هي إحداثياتها: المتجه مخبأ داخل الشكل الذي ترسمه.
+Notice that the coefficients are the coordinates: the vector is hidden inside the shape you draw.
 
 <!-- check: question -->
-ما إحداثيات $2x^2 - x + 3$ بالنسبة إلى $\{1, x, x^2\}$؟
+What are the coordinates of $2x^2 - x + 3$ relative to $\{1, x, x^2\}$?
 
 - [x] $(3, -1, 2)$
 - [ ] $(2, -1, 3)$
@@ -53,112 +53,115 @@
 - [ ] $(2, 1, 3)$
 
 > [!NOTE]
-> الترتيب ثابت: الحد الثابت أولًا (3)، ثم معامل $x$ ($-1$)، ثم معامل $x^2$ (2).
+> The order is fixed: the constant term first (3), then the coefficient of $x$ ($-1$), then the coefficient of $x^2$ (2).
 
 > [!TIP]
-> لا تكتب المعاملات بالترتيب الذي تقرأ به الحدود عادةً؛ الأساس هو الذي يحدد الترتيب.
+> Don't write the coefficients in the order you usually read the terms; the basis decides the order.
 
-## الأساس والبُعد مجدّدًا
+## Basis and dimension again
 <!-- scene: polybasis -->
-<!-- scene-alt: شبكة إحداثيات تظهر عليها المنحنيات 1 وx وx² واحدًا بعد الآخر، ثم منحنى متقطع هو تركيبتها. تظهر تسمية البعد 3. -->
+<!-- scene-alt: A coordinate grid where the curves 1, x and x² appear one after another, then a dashed curve for their combination. The dimension label 3 appears. -->
 
-$1, x, x^2$ مستقلة (لا واحدة منها تركيبة من الأخريين) وتمدد كل كثيرات الحدود من الدرجة 2 أو أقل. إذن هي {{basis}}، والبعد {{dimension}} يساوي 3 — نفس مفاهيم الفصل الثاني في فضاء لا يشبه الأسهم.
+$1, x, x^2$ are independent (none is a combination of the others) and span every polynomial of degree 2 or less. So they are a {{basis}}, and the {{dimension}} is 3: the same ideas from chapter 2, in a space that does not look like arrows.
 
 > [!TIP]
-> البعد ليس «عدد الأرقام»: كثيرات الحدود من الدرجة ≤2 تكتب بثلاثة معاملات، فبعدها 3، وإن كانت الدالة تحتوي عددًا لا نهائيًا من القيم.
+> Dimension is not “the number of digits”: degree ≤2 polynomials have three coefficients, so their dimension is 3, even though the function contains infinitely many values.
 
-لماذا لا يكفي $1, x$؟ لأنهما يرسمان خطوطًا مستقيمة فقط، ولا يمكن الحصول على $x^2$ منهما.
+Why are $1, x$ not enough? They only draw straight lines, and $x^2$ cannot be made from them.
 
 <!-- check: question -->
-ما بُعد فضاء كثيرات الحدود من الدرجة 3 أو أقل ($ax^3 + bx^2 + cx + d$)؟
+What is the dimension of the space of polynomials of degree 3 or less ($ax^3 + bx^2 + cx + d$)?
 
 - [x] 4
 - [ ] 3
 - [ ] 5
-- [ ] لا نهائي
+- [ ] Infinite
 
 > [!NOTE]
-> أساسه $1, x, x^2, x^3$: أربعة متجهات مستقلة.
+> Its basis is $1, x, x^2, x^3$: four independent vectors.
 
 > [!TIP]
-> البعد عدد المعاملات المستقلة، والدرجة 3 تسمح بمعامل للحد الثابت وآخر لكل قوة حتى الثالثة.
+> Dimension is the number of independent coefficients, and degree 3 allows a constant term plus one for each power up to the third.
 
-## من الدائرة إلى القطع الناقص
+## From circle to ellipse
 <!-- scene: svd -->
-<!-- scene-alt: دائرة وحدة ونسختها المتحولة تحت مصفوفة تتحرك من المحايدة إلى M. يتشكل من الدائرة قطع ناقص، مع تسميتي vᵀ وA. -->
+<!-- scene-alt: The unit circle and its image under a matrix moving from the identity to M. An ellipse forms from the circle, with labels for vᵀ and A. -->
 
-كل مصفوفة تأخذ دائرة الوحدة إلى {{ellipse}}. أنصاف أقطارها هي {{singularValue}}، وهي تخبرك كم تمدد المصفوفة في كل اتجاه. حتى المصفوفة التي لا تشبه تمددًا بسيطًا تفعل هذا في اتجاهين متعامدين فقط.
+Every matrix sends the unit circle to an {{ellipse}}. Its semi-axes are the {{singularValue|singular values}}, which tell you how much the matrix stretches in each direction. Even a matrix that does not look like a simple stretch does this along just two orthogonal directions.
 
 > [!TIP]
-> الدائرة تتحول إلى قطع ناقص مهما كانت المصفوفة (ما دام محددها ليس صفرًا)؛ إن انعدم المحدد انضغطت إلى خط.
+> The circle becomes an ellipse for any matrix with a non-zero determinant; if the determinant is zero it is squeezed to a line.
 
-السر أن المصفوفة، مهما كانت، تمدد اتجاهين متعامدين فقط؛ ما عدا ذلك مجرد دوران.
+The secret is that any matrix stretches just two orthogonal directions; everything else is rotation.
 
 <!-- check: question -->
-ماذا تمثل القيم الفردية هندسيًا؟
+What do the singular values represent geometrically?
 
-- [x] أطوال أنصاف أقطار القطع الناقص الناتج عن دائرة الوحدة
-- [ ] القيم الذاتية دائمًا
-- [ ] محدد المصفوفة
-- [ ] زوايا الدوران فقط
+- [x] The semi-axis lengths of the ellipse produced from the unit circle
+- [ ] The eigenvalues, always
+- [ ] The determinant of the matrix
+- [ ] The rotation angles only
 
 > [!NOTE]
-> الدائرة تُصبح قطعًا ناقصًا، ومحوراه الأطول والأقصر هما $\sigma_1$ و$\sigma_2$.
+> The circle becomes an ellipse, and its longer and shorter axes are $\sigma_1$ and $\sigma_2$.
 
 > [!TIP]
-> تخيّل دائرة الوحدة تتشوه: القيم الفردية أطوال نصف قطرها في اتجاهاتها، وليست الأرقام التي على قطر المصفوفة.
+> Picture the unit circle deforming: the singular values are the lengths of its semi-axes in their directions, not the numbers on the diagonal of the matrix.
 
-## المتجهات والقيم الفردية
+## Singular values
 <!-- scene: svdexplorer -->
-<!-- scene-alt: شبكة إحداثيات مع منزلقات لعناصر مصفوفة. يُرسم القطع الناقص الناتج عن تحويل دائرة الوحدة، وسهمان على أطول نصف قطر وأقصره مع قيمتي σ₁ وσ₂. -->
+<!-- scene-alt: A coordinate grid with sliders for the matrix entries. The ellipse produced by mapping the unit circle is drawn, with two arrows on its longest and shortest semi-axes and the values σ₁ and σ₂. -->
 
-غيّر أرقام المصفوفة وراقب القطع الناقص ومحوريه. لأي مصفوفة، حاصل ضرب القيمتين الفرديتين يساوي $|\det|$: إن انضغطت المساحة صغرت القيم، وإن انهارت صارت إحداهما صفرًا.
+Change the matrix entries and watch the ellipse and its axes. For any matrix, the product of the two singular values equals $|\det|$: if area shrinks, the values shrink; if the map collapses, one of them is zero.
 
 > [!TIP]
-> $\sigma_1$ و$\sigma_2$ هما أقصى وأدنى تمدد: لأي متجه وحدة، طول صورته بينهما.
+> $\sigma_1$ and $\sigma_2$ are the maximum and minimum stretch: for any unit vector, the length of its image lies between them.
 
-حرّك عنصرًا واحدًا في كل مرة وراقب أي محور يتأثر أكثر.
+Move one entry at a time and watch which axis reacts most.
 
 <!-- check: question -->
-للمصفوفة القطرية $\begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}$، ما القيمتان الفرديتان؟
+For the diagonal matrix $\begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}$, what are the singular values?
 
-- [x] 3 و2
-- [ ] 6 و6
-- [ ] 5 و1
-- [ ] 1 و1
+- [x] 3 and 2
+- [ ] 6 and 6
+- [ ] 5 and 1
+- [ ] 1 and 1
 
 > [!NOTE]
-> مصفوفة قطرية تمدّ المحورين بنسبة عنصري القطر، فالمحوران 3 و2.
+> A diagonal matrix stretches the axes by its diagonal entries, so the semi-axes are 3 and 2.
 
 > [!TIP]
-> المصفوفة القطرية تمدد المحورين مباشرة؛ لا تضرب العناصر ولا تجمعها. فكّر في أنصاف أقطار القطع الناقص.
+> A diagonal matrix stretches the axes directly; don't multiply or add the entries. Think about the semi-axes of the ellipse.
 
 ## A = UΣVᵀ
 <!-- scene: decomposition -->
-<!-- scene-alt: دائرة تتحول على ثلاث مراحل ملوّنة: دوران أولي، ثم تمدد أفقي، ثم دوران أخير. تظهر تسمية المرحلة الحالية Vᵀ أو Σ أو U. -->
+<!-- scene-alt: A circle transformed in three coloured stages: an initial rotation, then a horizontal stretch, then a final rotation. The current stage is labelled Vᵀ, Σ or U. -->
 
-يمكن تحليل أي مصفوفة إلى ثلاث خطوات: دوران $V^T$، ثم تمدد على المحاور $\Sigma$، ثم دوران آخر $U$. في الشكل: الشكل يتدور ثم يتمدد ثم يتدور إلى موضعه النهائي.
+Any matrix can be factored into three steps: a rotation $V^T$, a stretch along the axes $\Sigma$, and another rotation $U$. In the figure the shape rotates, stretches, then rotates to its final position.
 
-هذا هو سبب كون SVD أداة عالمية: كل تحويل = «دوّر، مدّد، دوّر».
+That is why the SVD is a universal tool: every map is “rotate, stretch, rotate”.
 
 > [!TIP]
-> $V$ يختار اتجاهات متعامدة في المدخل، و$U$ يختار صورها المتعامدة في المخرج، و$\Sigma$ يمدها. لهذا يعمل SVD لأي مصفوفة، حتى إن لم تكن متماثلة.
+> $V$ chooses orthogonal directions in the input, $U$ chooses their orthogonal images in the output, and $\Sigma$ stretches along them. That is why the SVD works for any matrix, even a non-symmetric one.
 
-والشكل النهائي قد يكون مفلطحًا أو مقلوبًا: SVD يصف ذلك كله بالخطوات الثلاث نفسها.
+The final shape may be flat or flipped: the SVD describes all of that with the same three steps.
+
+> [!WARNING]
+> Common misconception: singular values are not eigenvalues in general. They coincide for nice symmetric positive matrices, but in general they are the non-negative semi-axes of the ellipse.
 
 > [!THINK]
-> فكّر: لماذا نحتاج ثلاثة أرقام لوصف كثيرة حدود من الدرجة الثانية؟
+> Why does the SVD need two rotations and one stretch, rather than just one rotation?
 
 <!-- check: question -->
-في التحليل $A = U\Sigma V^T$، ماذا تفعل $\Sigma$؟
+In the factorization $A = U\Sigma V^T$, what does $\Sigma$ do?
 
-- [x] تمدد المحاور بنسب القيم الفردية
-- [ ] تدوّر المستوى
-- [ ] تعكس دائمًا
-- [ ] تحسب المحدد
+- [x] It stretches the axes by the singular values
+- [ ] It rotates the plane
+- [ ] It always reflects
+- [ ] It computes the determinant
 
 > [!NOTE]
-> $\Sigma$ مصفوفة قطرية عناصرها $\sigma_1, \sigma_2$: تمدد كل محور بنسبته، والدوران موكول إلى $U$ و$V^T$.
+> $\Sigma$ is diagonal with entries $\sigma_1, \sigma_2$: it stretches each axis by its factor, and the rotations are left to $U$ and $V^T$.
 
 > [!TIP]
-> $\Sigma$ قطرية: ماذا تفعل مصفوفة قطرية بمتجه؟ ابدأ من هذا قبل أن تنسب الدوران إليها.
+> $\Sigma$ is diagonal: what does a diagonal matrix do to a vector? Start there before attributing rotation to it.

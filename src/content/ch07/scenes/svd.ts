@@ -13,7 +13,7 @@ const apply = (m: Mat2, p: Pt): Pt => [m[0] * p[0] + m[1] * p[1], m[2] * p[0] + 
 
 /** A matrix turns the unit circle into an ellipse: its axes are the singular directions. */
 export default defineScene({
-  id: 'ch07/svd', title: 'دائرة إلى قطع ناقص · Circle to ellipse', duration: 10, camera: '2d',
+  id: 'ch07/svd', title: 'Circle to ellipse', duration: 10, camera: '2d',
   draw(g, { t }) {
     drawGrid(g, { plane: 'xy', alpha: 0.25 });
     const k = easeInOutCubic(progress(t, 1, 5));
