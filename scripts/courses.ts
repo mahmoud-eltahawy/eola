@@ -4,6 +4,7 @@
  */
 import { chromium, type Page } from '@playwright/test';
 import { SCHEMA_VERSION, STORAGE_KEY } from '~/app/persistence';
+import { COURSES } from '~/content/courses';
 import { CURRICULUM } from '~/content/curriculum';
 
 const BASE = process.env['COURSES_BASE'] ?? 'http://127.0.0.1:4177';
@@ -55,6 +56,8 @@ async function main(): Promise<number> {
     const plain = await browser.newPage({ viewport, reducedMotion: 'reduce' });
     if (await open(plain, '/?overview=1')) {
       check('overview hides the chapter strip', await plain.locator('nav.episodes').count() === 0);
+      check('one card per course', await plain.locator('[data-course-card]').count() === COURSES.length);
+      check('one thumbnail per course', await plain.locator('[data-course-card] img').count() === COURSES.length);
       check('no recommendation without completion', await plain.locator('[data-course-recommendation]').count() === 0);
     } else failures.push('overview did not load');
     await plain.close();
